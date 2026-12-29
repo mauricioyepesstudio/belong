@@ -1,5 +1,13 @@
 # ESTADO — BELONG
 
+## 2026-12-29 — Tienda animada /drop (aprobada por Mauricio, se publica por PR desde `feat/drop-experience`)
+
+- `public/drop/` es el artefacto «BELONG — Unzip the drop» con cambios mínimos: botones de compra a Fourthwall, foto real de lo que se envía, imagen para compartir `og.jpg`.
+- `/drop` sirve la experiencia, `/shop` redirige a `/drop`, y la landing tiene enlace "Shop" arriba y abajo.
+- Fourthwall: se hicieron públicos "Belonging Is a Verb Logo Tee" ($32) y "Made by People Violet Tee" ($32), que coinciden con el arte del drop. Las versiones crema (tote Oyster, tee Ivory) siguen ocultas por la regla de no beige; el drop ahora muestra blanco y negro.
+- Verificado en local: 16 enlaces 200, sin desbordes ni errores en móvil y escritorio, compra hasta el formulario de pago sin comprar, `tsc` limpio. Sin verificar: costo de envío.
+- Siguiente: publicar el video vertical del drop en redes (pendiente de aprobación) y enlazar la tienda en la bio.
+
 ## 2026-10-23 — Mauricio reactiva el desarrollo continuo
 
 - Mauricio pidió el desarrollo continuo de la website y su crecimiento, alineados a una red con propósito universal de crecimiento social. Esto levanta el congelamiento del 20-oct para Desarrollo; se mantiene la meta de 1 organización interesada por escrito al 19-nov.

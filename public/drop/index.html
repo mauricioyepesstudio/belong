@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/drop/">
+<meta property="og:title" content="BELONG — Unzip the drop">
+<meta property="og:description" content="Wear what you stand for.">
+<meta property="og:image" content="https://www.belongasone.com/drop/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="BELONG merch. Wear what you stand for.">
+<link rel="icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BELONG — Unzip the drop</title>
+<style>
+@font-face{font-family:Anton;src:url(https://cdn.jsdelivr.net/npm/@fontsource/anton@5/files/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--v:#8b5cf6;--ink:#f4f1ea}
+html,body{background:#0b0910;color:var(--ink);font-family:ui-sans-serif,system-ui,sans-serif}
+body{overflow-x:clip}
+h1,h2,.d{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+.track{height:320vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2b1b55 0%,#130d24 48%,#0b0910 100%)}
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px);z-index:6}
+header b{font:400 22px Anton,Impact,sans-serif;letter-spacing:.14em}
+header span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.word{position:absolute;left:0;right:0;top:9vh;text-align:center;font-size:clamp(90px,27vw,430px);color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.16);pointer-events:none;white-space:nowrap}
+.lead{position:absolute;left:0;right:0;top:12vh;text-align:center;padding:0 16px}
+.lead h2{font-size:clamp(34px,5.4vw,78px)}
+.lead p{margin-top:8px;opacity:.7;font-size:14px}
+.rail{position:absolute;left:0;right:0;bottom:6vh;display:flex;justify-content:center;gap:2vw;padding:0 3vw;align-items:flex-start;height:58vh}
+.rail:before{content:"";position:absolute;left:2%;right:2%;top:5px;height:6px;border-radius:6px;background:linear-gradient(#e9e9ee,#55535c)}
+.hang{flex:0 1 22vw;max-width:min(330px,42vh);position:relative;background:none;border:0;color:inherit;cursor:pointer;transform-origin:50% 0;transition:filter .25s,translate .35s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
+.hang:hover,.hang:focus-visible{translate:0 -14px;filter:drop-shadow(0 45px 36px rgba(139,92,246,.45));outline:none}
+.hang:focus-visible .tag{background:var(--v)}
+.shirt{position:relative;display:block;width:100%;container-type:inline-size}
+.shirt img{display:block;width:100%;height:auto}
+.print{position:absolute;left:25%;right:25%;top:34%;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:8.4cqw;line-height:1.04;text-align:center;color:#fff}
+.print small{display:block;font:600 2.7cqw ui-sans-serif,system-ui;letter-spacing:.24em;margin-top:2.4cqw;opacity:.75}
+.hoodie .print{top:47%;font-size:7.4cqw}
+.cream .print{color:#141016}
+.tag{display:inline-block;margin-top:12px;padding:6px 12px;border:1px solid rgba(244,241,234,.3);border-radius:99px;font-size:12px;white-space:nowrap;transition:background .25s}
+.half{position:absolute;inset:0;background:url(zip.webp) 50% 0/cover no-repeat;pointer-events:none;z-index:4;will-change:transform,clip-path}
+.pull{position:absolute;left:50%;z-index:5;width:26px;height:62px;margin-left:-13px;border-radius:7px 7px 13px 13px;background:linear-gradient(90deg,#8d8c93,#fff 45%,#77757e);box-shadow:0 8px 18px #000a;pointer-events:none}
+.pull:after{content:"";position:absolute;left:8px;right:8px;bottom:9px;height:24px;border-radius:5px;background:var(--v)}
+.intro{position:absolute;left:0;right:0;bottom:7vh;z-index:5;text-align:center;pointer-events:none;text-shadow:0 2px 20px #000}
+.intro h1{font-size:clamp(64px,15vw,230px);letter-spacing:.04em}
+.intro p{font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin-top:8px}
+.intro i{display:block;width:1px;height:36px;margin:10px auto 0;background:var(--ink);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.marq{overflow:hidden;background:var(--v);color:#fff;padding:14px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:run 28s linear infinite;font:400 clamp(22px,3vw,40px) Anton,Impact,sans-serif;text-transform:uppercase}
+@keyframes run{to{transform:translateX(-50%)}}
+footer{padding:14vh 16px 40px;text-align:center}
+footer p{max-width:34ch;margin:0 auto 28px;font-size:clamp(18px,2vw,24px);line-height:1.5}
+footer a{color:var(--ink);border-bottom:2px solid var(--v);text-decoration:none;padding-bottom:3px}
+footer h2{font-size:clamp(80px,26vw,420px);margin-top:8vh}
+dialog{width:100%;height:100%;max-width:100%;max-height:100%;border:0;background:radial-gradient(90% 90% at 35% 30%,#3a2474,#0b0910 75%);color:var(--ink)}
+dialog[open]{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2vw;padding:64px clamp(16px,5vw,80px) 32px}
+.view{perspective:1100px;touch-action:none;cursor:grab;justify-self:center;width:min(100%,62vh)}
+.view .shirt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 40px 40px rgba(0,0,0,.6))}
+.info h2{font-size:clamp(36px,5vw,76px)}
+.info .price{font-size:24px;margin:14px 0 22px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-width:48px;height:48px;padding:0 14px;border:1px solid rgba(244,241,234,.35);background:none;color:var(--ink);border-radius:99px;font-size:14px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:#0b0910}
+.soon{display:block;width:100%;max-width:340px;margin-top:22px;height:54px;border:0;border-radius:99px;background:var(--v);color:#fff;font-weight:700}
+.x{position:absolute;top:14px;right:16px}
+header a{color:inherit;text-decoration:none}
+.buy{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;margin-top:16px;min-height:54px;border-radius:99px;background:var(--v);color:#fff;font-weight:700;text-decoration:none}
+.real{display:flex;gap:12px;align-items:center;font-size:13px;line-height:1.4;max-width:340px}.real img{width:92px;border-radius:12px;background:#000}
+.all{display:inline-block;margin-top:36px}
+.nav{display:flex;gap:8px;margin-top:22px}
+.hint{font-size:12px;opacity:.6;text-align:center;margin-top:8px}
+@media(max-width:760px){
+ .rail{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16vw;gap:6vw;height:56vh}
+ .rail:before{position:fixed;display:none}
+ .hang{flex:0 0 68vw;scroll-snap-align:center}
+ .lead{top:11vh}
+ dialog[open]{grid-template-columns:1fr;align-content:start}
+ .view{width:min(100%,44vh)}
+}
+@media(prefers-reduced-motion:reduce){.marq div,.intro i{animation:none}.view .shirt{transition:none}}
+.hang{filter:none}.hang:before{content:"";display:block;width:3px;height:26px;margin:0 auto;background:#bbb9c2;border-radius:2px}
+.hang .shirt img,.view img{border-radius:14px;box-shadow:0 30px 50px #000a;-webkit-user-drag:none}
+.hang:hover,.hang:focus-visible{filter:none}.hang:hover img,.hang:focus-visible img{box-shadow:0 40px 60px rgba(139,92,246,.55)}
+.hang{max-width:min(330px,38vh)}.view .shirt{filter:none}
+.moment{color:#c4a8ff;font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px}
+.note{opacity:.8;margin-top:10px;font-size:18px}
+.earn{padding:16vh 16px;text-align:center;background:radial-gradient(60% 70% at 50% 50%,#2b1b55,#0b0910)}
+.earn h2{font-size:clamp(70px,16vw,220px);color:transparent;-webkit-text-stroke:1.5px #c4a8ff}
+.earn p:last-child{max-width:36ch;margin:16px auto 0;font-size:20px;line-height:1.5}
+@media(max-width:760px){.hang{flex-basis:70vw}.view{width:min(100%,36vh)}}
+.logo{display:flex;align-items:center;gap:10px}.logo img{height:34px;width:auto}
+.intro img{height:clamp(96px,20vh,200px);width:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 0 30px rgba(139,92,246,.8))}
+.cut img{border-radius:0;box-shadow:none}
+.shirt.cut{background:radial-gradient(90% 70% at 50% 40%,#f4f2ff,#c4b5fd);border-radius:18px;overflow:hidden;box-shadow:0 30px 50px #000a}
+.hang:hover .cut img,.hang:focus-visible .cut img,.view .cut img{box-shadow:none}
+.sec{padding:12vh clamp(16px,5vw,72px);text-align:center}
+.sec>h2{font-size:clamp(48px,9vw,140px)}.sec>p{opacity:.75;margin-top:10px;font-size:18px}
+.bring{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,64px);align-items:center;max-width:1120px;margin:0 auto;text-align:left}
+.bring h2{font-size:clamp(48px,7.4vw,116px)}.bring p{opacity:.8;margin-top:14px;font-size:18px;max-width:34ch;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.chip{font:400 clamp(20px,2.4vw,34px) Anton,Impact,sans-serif;text-transform:uppercase;padding:12px 24px;border-radius:99px;border:2px solid rgba(244,241,234,.4);background:none;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.chip[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
+.go{height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--ink);color:#0b0910;font-weight:700;cursor:pointer}
+.stagebring{position:relative;justify-self:center;width:min(100%,500px);background:none;border:0;cursor:pointer}
+.stagebring .shirt{display:block}.pop{animation:pop .45s cubic-bezier(.2,.9,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.93) rotate(-2deg)}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;max-width:1280px;margin:48px auto 0}
+.grid .hang{max-width:none;width:100%}.grid .hang:before{display:none}
+@media(max-width:760px){.bring{grid-template-columns:1fr;text-align:center}.chips{justify-content:center}.bring p{margin-inline:auto}.grid{grid-template-columns:1fr 1fr;gap:20px 12px}.grid .tag{white-space:normal;border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="track" id="track"><div class="stage" id="stage">
+  <header><a href="/"><b class="logo"><img src="b.webp" alt="">BELONG</b></a><span>The moment drop</span></header>
+  <div class="word d" aria-hidden="true">BELONG</div>
+  <div class="lead" id="lead"><h2>Wear what you stand for</h2><p>Art for the moment we are living. Tap a piece.</p></div>
+  <div class="rail" id="rail"></div>
+  <div class="half" id="L"></div><div class="half" id="R"></div>
+  <div class="pull" id="pull"></div>
+  <div class="intro" id="intro"><img src="b.webp" alt="BELONG logo"><h1>BELONG</h1><p>Scroll to unzip</p><i></i></div>
+</div></div>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+<section class="sec"><div class="bring">
+  <div><p class="moment">Everyone brings something</p><h2>What do you bring?</h2><p>Money, time, skill or contacts. Pick yours and wear it. Same honor, same voice.</p>
+    <div class="chips" id="chips" role="group" aria-label="What you bring"></div><button class="go" id="mine">See my piece</button></div>
+  <button class="stagebring" id="bringview" aria-label="Open this piece"></button>
+</div></section>
+<section class="sec"><p class="moment">The word line</p><h2>Say it out loud</h2><p>Lines for a loud moment. Tap a piece.</p><div class="grid" id="grid"></div></section>
+<section class="earn"><p class="moment">The one you can't buy</p><h2>Verified</h2><p>Not for sale at any price. It is earned by doing something real that others can verify.</p></section>
+<footer>
+  <p>BELONG connects people who want to build something that matters, across every difference.</p>
+  <a href="/">belongasone.com</a><br><a class="all" href="https://belong-shop.fourthwall.com/collections/all" rel="noopener">Shop every piece</a>
+  <h2>BELONG</h2>
+</footer>
+</main>
+<dialog id="dlg" aria-labelledby="pname">
+  <button class="btn x" id="close" aria-label="Close">✕</button>
+  <div><div class="view" id="view"></div><p class="hint">Drag to move it</p></div>
+  <div class="info"><p class="moment" id="moment"></p><h2 id="pname"></h2><p class="note" id="note"></p><p class="price" id="price"></p>
+    <div class="real"><img id="realimg" src="p/a1.webp" alt=""><span id="realtxt"></span></div>
+    <a class="buy" id="buy" href="https://belong-shop.fourthwall.com" rel="noopener"></a>
+    <div class="nav"><button class="btn" id="prev" aria-label="Previous piece">←</button><button class="btn" id="next" aria-label="Next piece">→</button></div>
+  </div>
+</dialog>
+<script>
+const P=[
+ {img:"a1.webp",name:"Everyone brings something",type:"Back-print hoodie",price:58,note:"Money, time, skill or contacts. Same honor.",moment:"Prices are up. Nobody gets through it alone."},
+ {img:"a2.webp",name:"Build the middle",type:"Oversized tee",price:34,note:"Start from your side. Meet halfway.",moment:"For a divided year."},
+ {img:"a3.webp",name:"Neighbors before sides",type:"Canvas tote",price:34,one:1,note:"The vote ends. The street stays.",moment:"After the elections."},
+ {img:"a4.webp",name:"Made by people, for people",type:"Washed tee",price:32,note:"Hands that teach, fix, feed and care.",moment:"In the age of AI."},
+ {img:"verb.webp",cut:1,name:"Belonging is a verb",type:"Tee",price:32,note:"Show up. Contribute. Grow together.",moment:"The word line."},
+ {img:"audience.webp",cut:1,name:"Community isn't an audience",type:"Back-print hoodie",price:58,note:"It's people who show up.",moment:"Beyond the feed."},
+ {img:"disagree.webp",cut:1,name:"Disagree. Still show up.",type:"Tee",price:34,note:"Neighbors before sides.",moment:"For a divided year."},
+ {img:"logoff.webp",cut:1,name:"Log off. Show up.",type:"Tee",price:34,note:"Made by people, for people.",moment:"In the age of AI."},
+ {img:"metrics.webp",cut:1,name:"More than your metrics",type:"Back-print hoodie",price:58,note:"Reach opens the door. Action creates impact.",moment:"Likes are not a life."},
+ {img:"proof.webp",cut:1,one:"One size",name:"Proof over likes",type:"Canvas tote",price:34,note:"Show what you did.",moment:"Receipts, not reactions."},
+ {img:"cap.webp",cut:1,one:"One size",name:"The B",type:"Cap",price:28,note:"No words needed.",moment:"The mark."},
+ {img:"poster.webp",cut:1,name:"Todos aportamos",type:"Tee",price:34,note:"Dinero, tiempo, habilidad, contactos. Mismo honor, misma voz.",moment:"Todos."},
+ ...[["time","Time","One hour counts."],["skill","Skill","What you know builds."],["money","Money","Every amount, same honor."],["contacts","Contacts","One introduction can do it."]].map(([k,w,n])=>({img:"bring-"+k+".webp",cut:1,key:w,name:"I bring "+w.toLowerCase(),type:"Tee",price:34,note:n,moment:"Everyone brings something."}))];
+const SHOP="https://belong-shop.fourthwall.com/products/",SLUG={"a1": "everyone-brings-something-illustrated-hoodie", "a2": "build-the-middle-illustrated-tee", "a3": "neighbors-before-sides-black-tote", "a4": "made-by-people-for-people-tee", "verb": "belonging-is-a-verb-tee", "audience": "community-isnt-an-audience-hoodie", "disagree": "disagree-still-show-up-tee-2", "logoff": "log-off-show-up-tee-2", "metrics": "more-than-your-metrics-hoodie", "proof": "proof-over-likes-tote", "cap": "belong-b-black-cap", "poster": "todos-aportamos-tee-2", "bring-time": "i-bring-time-tee-2", "bring-skill": "i-bring-skill-tee-2", "bring-money": "i-bring-money-tee-2", "bring-contacts": "i-bring-contacts-tee-2"};
+const $=id=>document.getElementById(id);
+const shirt=p=>`<span class="shirt${p.cut?" cut":""}"><img src="${p.img}" width="800" height="1000" alt="${p.type}: ${p.name}" draggable="false"></span>`;
+const rail=$("rail");
+const card=(p,i,into)=>{const b=document.createElement("button");b.className="hang";b.id="item"+i;b.innerHTML=shirt(p)+`<span class="tag">${p.type} · $${p.price}</span>`;b.setAttribute("aria-label",p.name+", "+p.type);b.onclick=()=>open(i);into.appendChild(b)};
+P.forEach((p,i)=>{if(i<4)card(p,i,rail);else if(!p.key)card(p,i,$("grid"))});
+let mine=P.findIndex(p=>p.key);
+function pick(i){mine=i;$("bringview").innerHTML=shirt(P[i]);$("bringview").firstChild.classList.add("pop");[...$("chips").children].forEach(c=>c.setAttribute("aria-pressed",+c.dataset.i===i))}
+P.forEach((p,i)=>{if(!p.key)return;const c=document.createElement("button");c.className="chip";c.dataset.i=i;c.textContent=p.key;c.onclick=()=>pick(i);$("chips").appendChild(c)});
+pick(mine);$("mine").onclick=$("bringview").onclick=()=>open(mine);
+$("marq").innerHTML=("Belonging is a verb ✦ Disagree. Still show up. ✦ Log off. Show up. ✦ Proof over likes ✦ Todos aportamos ✦ ").repeat(2);
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const L=$("L"),R=$("R"),pull=$("pull"),stage=$("stage"),track=$("track");
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>v*v*(3-2*v);
+let open_=0,lastY=scrollY,swing=0;
+function draw(){
+  const h=stage.offsetHeight,p=clamp(-track.getBoundingClientRect().top/(track.offsetHeight-h));
+  const a=ease(clamp(p/.55)),b=ease(clamp((p-.5)/.42));open_=b;
+  const y=4+a*100,g=a*30;
+  L.style.clipPath=`polygon(0 0,${50-g}% 0,${50-g*.45}% ${y*.5}%,50.15% ${y}%,50.15% 100%,0 100%)`;
+  R.style.clipPath=`polygon(100% 0,${50+g}% 0,${50+g*.45}% ${y*.5}%,49.85% ${y}%,49.85% 100%,100% 100%)`;
+  L.style.transform=`translateX(${-b*104}%) rotate(${-b*5}deg)`;
+  R.style.transform=`translateX(${b*104}%) rotate(${b*5}deg)`;
+  L.style.visibility=R.style.visibility=b>=.999?"hidden":"visible";
+  pull.style.top=`calc(${Math.min(y,103)}% - 8px)`;pull.style.opacity=1-clamp(a*3-2);
+  $("intro").style.opacity=1-clamp(p*6);
+  $("lead").style.opacity=b;rail.style.transform=`scale(${.9+.1*b})`;
+  rail.inert=b<.6;
+}
+addEventListener("scroll",()=>{swing=Math.max(-7,Math.min(7,swing+(scrollY-lastY)*.02));lastY=scrollY;draw()},{passive:true});
+addEventListener("resize",draw);
+rail.addEventListener("pointermove",e=>{swing=Math.max(-7,Math.min(7,swing+e.movementX*.03))});
+let t=0;
+(function loop(){t+=.02;swing*=.965;if(!still)[...rail.children].forEach((c,i)=>{c.style.rotate=(Math.sin(t*2.2+i*1.3)*(.35+Math.abs(swing)*.5)+swing*.25)+"deg"});requestAnimationFrame(loop)})();
+let cur=0,rx=0,ry=0,down=null;
+function show(i){cur=(i+P.length)%P.length;const p=P[cur];$("view").innerHTML=shirt(p);$("pname").textContent=p.name;$("price").textContent=p.type+" — $"+p.price;$("moment").textContent=p.moment;$("note").textContent=p.note;
+  const k=p.img.replace(".webp","");$("realimg").src="p/"+k+".webp";$("realimg").alt="Store photo: "+p.name;$("realtxt").textContent="What ships: the store photo. Choose size and color there.";$("buy").href=SHOP+SLUG[k];$("buy").textContent="Buy the "+p.type.toLowerCase().replace("back-print ","").replace("oversized ","").replace("washed ","").replace("canvas ","")+" — from $"+p.price;
+  tilt(0,still?0:-18);setTimeout(()=>tilt(0,0),60)}
+function tilt(x,y){rx=x;ry=y;const s=$("view").firstChild;if(s)s.style.transform=`rotateX(${x}deg) rotateY(${y}deg)`}
+function open(i){show(i);$("dlg").showModal()}
+$("close").onclick=()=>$("dlg").close();$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
+const v=$("view");
+v.onpointerdown=e=>{down=[e.clientX,e.clientY];v.setPointerCapture(e.pointerId)};
+v.onpointermove=e=>{if(down)tilt(Math.max(-15,Math.min(15,(down[1]-e.clientY)/10)),Math.max(-42,Math.min(42,(e.clientX-down[0])/4)))};
+v.onpointerup=v.onpointercancel=()=>{down=null;tilt(0,0)};
+draw();
+</script>
+</body>
+</html>

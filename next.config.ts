@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // /drop is a self-contained static storefront in public/drop.
+  async rewrites() {
+    return [{ source: "/drop", destination: "/drop/index.html" }];
+  },
+  async redirects() {
+    return [{ source: "/shop", destination: "/drop", permanent: false }];
+  },
   experimental: {
     // Next.js defaults Server Action request bodies to 1MB, but this app
     // uploads media (images up to 5MB, social videos up to 50MB, see

@@ -11,6 +11,7 @@ import {
   Sparkles,
   Settings,
   ShoppingBag,
+  Store,
   User,
   UserPlus,
   Users,
@@ -25,6 +26,7 @@ export const mainNav: NavItem[] = [
   { label: "Projects", href: "/projects", icon: FolderKanban },
   { label: "Opportunities", href: "/opportunities", icon: Sparkles },
   { label: "Events", href: "/events", icon: Calendar },
+  { label: "Shop", href: "/drop", icon: Store },
   { label: "Resources", href: "/marketplace", icon: ShoppingBag },
   { label: "Messages", href: "/messages", icon: MessageSquare },
   { label: "Notifications", href: "/notifications", icon: Bell },
@@ -54,6 +56,7 @@ export const homeTopNav: NavItem[] = [
   { label: "Communities", href: "/community", icon: Building2 },
   { label: "Opportunities", href: "/opportunities", icon: Sparkles },
   { label: "Events", href: "/events", icon: Calendar },
+  { label: "Shop", href: "/drop", icon: Store },
   { label: "Resources", href: "/marketplace", icon: ShoppingBag },
 ];
 
@@ -66,6 +69,7 @@ export const mobileMoreNav: NavItem[] = [
   { label: "Projects", href: "/projects", icon: FolderKanban },
   { label: "Organizations", href: "/organizations", icon: Building2 },
   { label: "Events", href: "/events", icon: Calendar },
+  { label: "Shop", href: "/drop", icon: Store },
   { label: "Resources", href: "/marketplace", icon: ShoppingBag },
   { label: "Creator", href: "/creator", icon: Crown },
   { label: "Settings", href: "/settings", icon: Settings },

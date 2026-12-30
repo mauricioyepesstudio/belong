@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { AuthCard } from "@/components/auth/auth-card";
 import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { Button, ErrorMessage, Input, Label } from "@/components/ui";
@@ -15,6 +16,7 @@ const AUTH_ERRORS: Record<string, string> = {
 };
 
 export default function LoginForm() {
+  const t = useT();
   const searchParams = useSearchParams();
   const next = searchParams.get("next");
   const authError = searchParams.get("error");
@@ -24,7 +26,7 @@ export default function LoginForm() {
   const displayedError =
     error ||
     (authError
-      ? errorDescription ?? AUTH_ERRORS[authError] ?? "Sign in failed. Please try again."
+      ? errorDescription ?? AUTH_ERRORS[authError] ?? t("Sign in failed. Please try again.")
       : "");
 
   const handleSubmit = (formData: FormData) => {
@@ -40,30 +42,30 @@ export default function LoginForm() {
 
   return (
     <AuthCard
-      title="Welcome back"
-      description="Sign in to continue building with your community."
+      title={t("Welcome back")}
+      description={t("Sign in to continue building with your community.")}
       footer={
         <>
-          Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-brand hover:underline">Create one</Link>
+          {t("Don't have an account?")}{" "}
+          <Link href="/register" className="text-brand hover:underline">{t("Create one")}</Link>
         </>
       }
     >
       <form action={handleSubmit} className="space-y-5">
         {displayedError && <ErrorMessage>{displayedError}</ErrorMessage>}
         <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="you@example.com" required autoComplete="email" />
+          <Label htmlFor="email">{t("Email")}</Label>
+          <Input id="email" name="email" type="email" placeholder={t("you@example.com")} required autoComplete="email" />
         </div>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor="password">Password</Label>
-            <Link href="/forgot-password" className="text-xs text-brand hover:underline">Forgot password?</Link>
+            <Label htmlFor="password">{t("Password")}</Label>
+            <Link href="/forgot-password" className="text-xs text-brand hover:underline">{t("Forgot password?")}</Link>
           </div>
           <Input id="password" name="password" type="password" placeholder="••••••••" required autoComplete="current-password" />
         </div>
         <Button type="submit" className="w-full" size="lg" isLoading={pending}>
-          Sign in
+          {t("Sign in")}
         </Button>
       </form>
       <div className="mt-5">

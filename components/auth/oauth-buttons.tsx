@@ -1,10 +1,12 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { Button } from "@/components/ui";
 import { createClient } from "@/lib/supabase/client";
 import { useState } from "react";
 
 export function OAuthButtons() {
+  const t = useT();
   const [error, setError] = useState("");
   const [pendingProvider, setPendingProvider] = useState<"google" | "apple" | null>(null);
 
@@ -22,7 +24,7 @@ export function OAuthButtons() {
     });
 
     if (oauthError || !data.url) {
-      setError(oauthError?.message ?? "Could not start sign in. Please try again.");
+      setError(oauthError?.message ?? t("Could not start sign in. Please try again."));
       setPendingProvider(null);
       return;
     }
@@ -42,7 +44,7 @@ export function OAuthButtons() {
           <span className="w-full border-t border-border-subtle" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-bg-overlay px-2 text-fg-faint">Or continue with</span>
+          <span className="bg-bg-overlay px-2 text-fg-faint">{t("Or continue with")}</span>
         </div>
       </div>
 
@@ -55,7 +57,7 @@ export function OAuthButtons() {
         onClick={() => handleOAuth("google")}
       >
         <GoogleIcon />
-        Google
+        {t("Google")}
       </Button>
 
       <Button
@@ -67,7 +69,7 @@ export function OAuthButtons() {
         onClick={() => handleOAuth("apple")}
       >
         <AppleIcon />
-        Apple
+        {t("Apple")}
       </Button>
     </div>
   );

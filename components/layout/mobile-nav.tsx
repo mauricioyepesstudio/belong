@@ -1,5 +1,7 @@
 "use client";
 
+import { LanguageSwitch } from "@/components/i18n/language";
+import { useT } from "@/components/i18n/language";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,6 +24,7 @@ export function MobileNav({
   unreadNotifications?: number;
   unreadMessages?: number;
 }) {
+  const t = useT();
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -35,7 +38,7 @@ export function MobileNav({
         <button
           type="button"
           className="fixed inset-0 z-40 bg-black/40 lg:hidden"
-          aria-label="Close menu"
+          aria-label={t("Close menu")}
           onClick={() => setMoreOpen(false)}
         />
       )}
@@ -45,7 +48,8 @@ export function MobileNav({
           className="fixed inset-x-0 z-50 border-t border-border-subtle bg-bg-elevated p-4 lg:hidden"
           style={{ bottom: "calc(var(--mobile-nav-height) + var(--mobile-nav-safe-bottom))" }}
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-fg-muted">More</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-fg-muted">{t("More")}</p>
+          <LanguageSwitch className="mb-3" />
           <ul className="grid grid-cols-2 gap-2">
             {moreItems.map((item) => {
               const Icon = item.icon;
@@ -61,7 +65,7 @@ export function MobileNav({
                     )}
                   >
                     <Icon className="h-5 w-5 shrink-0" aria-hidden />
-                    <span className="font-medium">{item.label}</span>
+                    <span className="font-medium">{t(item.label)}</span>
                     {item.badge && (
                       <span className="ml-auto rounded-full bg-brand px-1.5 py-0.5 text-[10px] font-bold text-white">
                         {item.badge}
@@ -78,7 +82,7 @@ export function MobileNav({
       <nav
         className="fixed inset-x-0 bottom-0 z-50 border-t border-border-subtle bg-bg-elevated/90 backdrop-blur-2xl lg:hidden"
         style={{ paddingBottom: "var(--mobile-nav-safe-bottom)" }}
-        aria-label="Mobile navigation"
+        aria-label={t("Mobile navigation")}
       >
         <div className="relative grid h-[var(--mobile-nav-height)] grid-cols-5 items-stretch px-1">
           {nav.map((item) => {
@@ -90,13 +94,13 @@ export function MobileNav({
                 <Link
                   key={item.href}
                   href={item.href}
-                  aria-label="Build"
+                  aria-label={t("Build")}
                   className="relative flex flex-col items-center justify-center"
                 >
                   <span className="absolute -top-6 flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-violet-500 to-cyan-400 shadow-[0_0_28px_rgba(139,92,246,.55)] transition-transform active:scale-95">
                     <Icon className="h-6 w-6 text-white" aria-hidden strokeWidth={2.25} />
                   </span>
-                  <span className="mt-8 text-[10px] font-semibold text-fg-primary">Build</span>
+                  <span className="mt-8 text-[10px] font-semibold text-fg-primary">{t("Build")}</span>
                 </Link>
               );
             }
@@ -107,7 +111,7 @@ export function MobileNav({
                   key={item.href}
                   type="button"
                   aria-expanded={moreOpen}
-                  aria-label="More navigation"
+                  aria-label={t("More navigation")}
                   onClick={() => setMoreOpen((open) => !open)}
                   className={cn(
                     "relative flex flex-col items-center justify-center gap-1 transition-colors",
@@ -118,7 +122,7 @@ export function MobileNav({
                     <span className="absolute top-0 h-0.5 w-8 rounded-full bg-brand" aria-hidden />
                   )}
                   <Icon className="h-[22px] w-[22px]" strokeWidth={moreActive || moreOpen ? 2.25 : 1.75} aria-hidden />
-                  <span className="text-[10px] font-medium">{item.label}</span>
+                  <span className="text-[10px] font-medium">{t(item.label)}</span>
                 </button>
               );
             }
@@ -146,7 +150,7 @@ export function MobileNav({
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] font-medium">{item.label}</span>
+                <span className="text-[10px] font-medium">{t(item.label)}</span>
               </Link>
             );
           })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { DiscoveryPerson } from "@/engines/opportunity";
 import {
   sendConnectionRequest,
@@ -20,6 +21,7 @@ import type { UserConnectionState } from "@/lib/core/connection-state";
  * behind /people/discover) — no separate matching logic lives here.
  */
 export function HomeSuggestionsCarousel({ people }: { people: DiscoveryPerson[] }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -36,7 +38,7 @@ export function HomeSuggestionsCarousel({ people }: { people: DiscoveryPerson[] 
         setOverrides((prev) => new Map(prev).set(personId, { id: result.id ?? null, state: "pending-sent" }));
         const person = people.find((item) => item.id === personId);
         toast(
-          `Connection request sent to ${person?.fullName ?? "this builder"}`,
+          t("Connection request sent to {name}", { name: person?.fullName ?? t("this builder") }),
           "success"
         );
       }
@@ -61,9 +63,9 @@ export function HomeSuggestionsCarousel({ people }: { people: DiscoveryPerson[] 
           <IconTile icon={Users} className="shrink-0" />
           <div>
             <h2 id="suggestions-heading" className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-primary sm:text-base">
-              Suggestions for You
+              {t("Suggestions for You")}
             </h2>
-            <p className="mt-1 text-[11px] leading-4 text-fg-muted">People aligned with your purpose and energy.</p>
+            <p className="mt-1 text-[11px] leading-4 text-fg-muted">{t("People aligned with your purpose and energy.")}</p>
           </div>
         </div>
         {people.length > 0 && (
@@ -71,7 +73,7 @@ export function HomeSuggestionsCarousel({ people }: { people: DiscoveryPerson[] 
             href="/people/discover"
             className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand hover:underline"
           >
-            View all <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            {t("View all")}{" "}<ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         )}
       </div>
@@ -82,8 +84,8 @@ export function HomeSuggestionsCarousel({ people }: { people: DiscoveryPerson[] 
             href="/people/discover"
             className="inline-flex min-h-9 items-center justify-center rounded-xl border border-violet-300/25 bg-violet-500/15 px-4 text-xs font-semibold text-violet-100 transition-colors hover:border-violet-300/40 hover:bg-violet-500/25 focus-ring sm:min-h-10 sm:px-5 sm:text-sm"
           >
-            <span className="hidden sm:inline">Explore People</span>
-            <span className="sm:hidden">Explore people →</span>
+            <span className="hidden sm:inline">{t("Explore People")}</span>
+            <span className="sm:hidden">{t("Explore people →")}</span>
           </Link>
         </GlassCard>
       ) : (
@@ -109,10 +111,10 @@ export function HomeSuggestionsCarousel({ people }: { people: DiscoveryPerson[] 
 
                   <div className="mt-2.5 min-w-0">
                     <p className="truncate text-sm font-semibold text-fg-primary">{person.fullName}</p>
-                    <p className="truncate text-micro text-fg-muted">{person.role ?? "Builder"}</p>
+                    <p className="truncate text-micro text-fg-muted">{person.role ?? t("Builder")}</p>
                     {person.nearYou && (
                       <p className="mt-1 flex items-center gap-1 text-micro text-emerald-300">
-                        <MapPin className="h-3 w-3" aria-hidden /> Near you
+                        <MapPin className="h-3 w-3" aria-hidden />{" "}{t("Near you")}
                       </p>
                     )}
                   </div>
@@ -130,7 +132,7 @@ export function HomeSuggestionsCarousel({ people }: { people: DiscoveryPerson[] 
                     </div>
                   )}
                   <p className="mt-2 text-xs font-semibold text-fg-primary">
-                    {person.affinityScore}% affinity
+                    {person.affinityScore}{t("% affinity")}
                   </p>
                   {person.matchReasons[0] && (
                     <p className="mt-1 line-clamp-2 text-micro text-fg-muted">{person.matchReasons[0]}</p>
@@ -143,7 +145,7 @@ export function HomeSuggestionsCarousel({ people }: { people: DiscoveryPerson[] 
                       size="sm"
                       variant="ghost"
                       onClick={() => setPassedIds((previous) => new Set(previous).add(person.id))}
-                      aria-label={`Pass on ${person.fullName}`}
+                      aria-label={t("Pass on {name}", { name: person.fullName })}
                     >
                       <X className="h-3.5 w-3.5" aria-hidden />
                     </Button>
@@ -178,6 +180,7 @@ function ConnectAction({
   onMessage: () => void;
   fullName: string;
 }) {
+  const t = useT();
   if (state === "connected") {
     return (
       <Button
@@ -188,7 +191,7 @@ function ConnectAction({
         className="w-full justify-center"
       >
         <MessageSquare className="h-3.5 w-3.5" aria-hidden />
-        Message
+        {t("Message")}
       </Button>
     );
   }
@@ -197,7 +200,7 @@ function ConnectAction({
     return (
       <Button size="sm" variant="secondary" disabled className="w-full justify-center">
         <Clock className="h-3.5 w-3.5" aria-hidden />
-        Request sent
+        {t("Request sent")}
       </Button>
     );
   }
@@ -209,10 +212,10 @@ function ConnectAction({
       disabled={disabled}
       onClick={onConnect}
       className="w-full justify-center"
-      aria-label={`Connect with ${fullName}`}
+      aria-label={t("Connect with {name}", { name: fullName })}
     >
       <Plus className="h-3.5 w-3.5" aria-hidden />
-      Connect
+      {t("Connect")}
     </Button>
   );
 }

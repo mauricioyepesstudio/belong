@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import { WorldJourney } from "@/components/marketing/world-journey";
 import { siteConfig } from "@/config/site";
 import { HUMAN_NEEDS } from "@/engines/belong/purpose";
@@ -84,7 +85,8 @@ const features = [
   },
 ];
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const t = await getT();
   return (
     <>
       <WorldJourney />
@@ -92,13 +94,12 @@ export default function LandingPage() {
       <section id="why" className="border-t border-border-subtle px-4 py-20 md:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <p className="text-label text-brand">Why BELONG exists</p>
+            <p className="text-label text-brand">{t("Why BELONG exists")}</p>
             <h2 className="mt-3 text-2xl font-semibold text-fg-primary md:text-3xl">
-              People need each other to grow
+              {t("People need each other to grow")}
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-fg-muted">
-              Connection, growth and contribution are universal needs. BELONG is built around all
-              three.
+              {t("Connection, growth and contribution are universal needs. BELONG is built around all three.")}
             </p>
           </div>
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
@@ -106,16 +107,16 @@ export default function LandingPage() {
               <li key={need.id}>
                 <Card className="h-full border-border-subtle bg-bg-elevated">
                   <CardContent className="pt-6">
-                    <p className="text-3xl font-semibold text-brand">{need.stat}</p>
-                    <p className="mt-2 text-fg-primary">{need.statement}</p>
-                    <p className="mt-4 text-sm text-fg-muted">{need.answer}</p>
+                    <p className="text-3xl font-semibold text-brand">{t(need.stat)}</p>
+                    <p className="mt-2 text-fg-primary">{t(need.statement)}</p>
+                    <p className="mt-4 text-sm text-fg-muted">{t(need.answer)}</p>
                     <a
                       href={need.source.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-4 inline-block text-xs text-fg-muted underline underline-offset-2 hover:text-fg-secondary"
                     >
-                      Source: {need.source.name}, {need.source.year}
+                      {t("Source:")}{" "}{need.source.name}, {need.source.year}
                     </a>
                   </CardContent>
                 </Card>
@@ -128,9 +129,9 @@ export default function LandingPage() {
       <section id="how-it-works" className="border-t border-border-subtle px-4 py-20 md:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <p className="text-label text-brand">How it works</p>
+            <p className="text-label text-brand">{t("How it works")}</p>
             <h2 className="mt-3 text-2xl font-semibold text-fg-primary md:text-3xl">
-              From idea to impact in three steps
+              {t("From idea to impact in three steps")}
             </h2>
           </div>
           <ol className="mt-12 grid gap-6 md:grid-cols-3">
@@ -144,8 +145,8 @@ export default function LandingPage() {
                       </span>
                       <step.icon className="h-5 w-5 text-brand" aria-hidden />
                     </div>
-                    <h3 className="mt-4 font-semibold text-fg-primary">{step.title}</h3>
-                    <p className="mt-2 text-sm text-fg-muted">{step.description}</p>
+                    <h3 className="mt-4 font-semibold text-fg-primary">{t(step.title)}</h3>
+                    <p className="mt-2 text-sm text-fg-muted">{t(step.description)}</p>
                   </CardContent>
                 </Card>
               </li>
@@ -160,12 +161,12 @@ export default function LandingPage() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <p className="text-label text-brand">Inside BELONG</p>
+            <p className="text-label text-brand">{t("Inside BELONG")}</p>
             <h2 className="mt-3 text-2xl font-semibold text-fg-primary md:text-3xl">
-              Everything you need to build with others
+              {t("Everything you need to build with others")}
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-fg-muted">
-              Built to create value, not to keep you scrolling.
+              {t("Built to create value, not to keep you scrolling.")}
             </p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -175,8 +176,8 @@ export default function LandingPage() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10">
                     <feature.icon className="h-5 w-5 text-brand" aria-hidden />
                   </div>
-                  <h3 className="mt-4 font-semibold text-fg-primary">{feature.title}</h3>
-                  <p className="mt-2 text-sm text-fg-muted">{feature.description}</p>
+                  <h3 className="mt-4 font-semibold text-fg-primary">{t(feature.title)}</h3>
+                  <p className="mt-2 text-sm text-fg-muted">{t(feature.description)}</p>
                 </CardContent>
               </Card>
             ))}
@@ -187,9 +188,9 @@ export default function LandingPage() {
       <section id="pricing" className="border-t border-border-subtle px-4 py-20 md:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <p className="text-label text-brand">Pricing</p>
+            <p className="text-label text-brand">{t("Pricing")}</p>
             <h2 className="mt-3 text-2xl font-semibold text-fg-primary md:text-3xl">
-              Start free. Upgrade when you are ready.
+              {t("Start free. Upgrade when you are ready.")}
             </h2>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -203,17 +204,17 @@ export default function LandingPage() {
                 }
               >
                 <CardContent className="flex h-full flex-col pt-6">
-                  <h3 className="font-semibold text-fg-primary">{tier.name}</h3>
+                  <h3 className="font-semibold text-fg-primary">{t(tier.name)}</h3>
                   <p className="mt-2">
                     <span className="text-3xl font-semibold text-fg-primary">{tier.price}</span>
-                    {tier.priceCents > 0 && <span className="text-sm text-fg-muted"> / month</span>}
+                    {tier.priceCents > 0 && <span className="text-sm text-fg-muted"> {t("/ month")}</span>}
                   </p>
-                  <p className="mt-2 text-sm text-fg-muted">{tier.description}</p>
+                  <p className="mt-2 text-sm text-fg-muted">{t(tier.description)}</p>
                   <ul className="mt-6 flex-1 space-y-2">
                     {tier.features.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-fg-secondary">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
-                        {item}
+                        {t(item)}
                       </li>
                     ))}
                   </ul>
@@ -221,7 +222,7 @@ export default function LandingPage() {
                     href="/register"
                     className={`mt-8 w-full ${tier.highlighted ? ctaBrand : ctaSecondary}`}
                   >
-                    {tier.priceCents > 0 ? `Start with ${tier.name}` : "Join free"}
+                    {tier.priceCents > 0 ? t("Start with {name}", { name: t(tier.name) }) : t("Join free")}
                   </Link>
                 </CardContent>
               </Card>
@@ -234,13 +235,13 @@ export default function LandingPage() {
         <div className="mx-auto max-w-3xl rounded-3xl border border-brand/20 bg-gradient-to-br from-brand/10 to-transparent p-10 text-center">
           <Sparkles className="mx-auto h-8 w-8 text-brand" aria-hidden />
           <h2 className="mt-4 text-2xl font-semibold text-fg-primary">
-            Your people are already building
+            {t("Your people are already building")}
           </h2>
           <p className="mt-3 text-fg-secondary">
-            Create your profile, pick a community and start your first project today.
+            {t("Create your profile, pick a community and start your first project today.")}
           </p>
           <Link href="/register" className={`mt-8 ${ctaBrand}`}>
-            Join BELONG free
+            {t("Join BELONG free")}
           </Link>
         </div>
       </section>

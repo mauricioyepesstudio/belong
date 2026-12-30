@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { AuthCard } from "@/components/auth/auth-card";
 import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { Button, ErrorMessage, Input, Label } from "@/components/ui";
@@ -14,6 +15,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 
 export default function RegisterForm() {
+  const t = useT();
   const [error, setError] = useState("");
   const [emailSent, setEmailSent] = useState(false);
   const [pendingEmail, setPendingEmail] = useState("");
@@ -48,17 +50,17 @@ export default function RegisterForm() {
   if (emailSent) {
     return (
       <AuthCard
-        title="Check your email"
+        title={t("Check your email")}
         description={`We sent a confirmation link to ${pendingEmail}. Click it to activate your account, then sign in to continue.`}
         footer={
           <>
-            Already confirmed?{" "}
-            <Link href="/login" className="text-brand hover:underline">Sign in</Link>
+            {t("Already confirmed?")}{" "}
+            <Link href="/login" className="text-brand hover:underline">{t("Sign in")}</Link>
           </>
         }
       >
         <p className="text-body text-fg-secondary">
-          After confirming, you&apos;ll complete a short onboarding to personalize BELONG for your goals.
+          {t("After confirming, you'll complete a short onboarding to personalize BELONG for your goals.")}
         </p>
       </AuthCard>
     );
@@ -66,31 +68,31 @@ export default function RegisterForm() {
 
   return (
     <AuthCard
-      title="Join BELONG"
-      description="Start building meaningful connections today."
+      title={t("Join BELONG")}
+      description={t("Start building meaningful connections today.")}
       footer={
         <>
-          Already have an account?{" "}
-          <Link href="/login" className="text-brand hover:underline">Sign in</Link>
+          {t("Already have an account?")}{" "}
+          <Link href="/login" className="text-brand hover:underline">{t("Sign in")}</Link>
         </>
       }
     >
       <form action={handleSubmit} className="space-y-5">
         {error && <ErrorMessage>{error}</ErrorMessage>}
         <div className="space-y-2">
-          <Label htmlFor="name">Full name</Label>
-          <Input id="name" name="name" type="text" placeholder="Your name" required autoComplete="name" />
+          <Label htmlFor="name">{t("Full name")}</Label>
+          <Input id="name" name="name" type="text" placeholder={t("Your name")} required autoComplete="name" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="you@example.com" required autoComplete="email" />
+          <Label htmlFor="email">{t("Email")}</Label>
+          <Input id="email" name="email" type="email" placeholder={t("you@example.com")} required autoComplete="email" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password">{t("Password")}</Label>
           <Input id="password" name="password" type="password" placeholder="••••••••" required autoComplete="new-password" minLength={8} />
         </div>
         <Button type="submit" className="w-full" size="lg" isLoading={pending}>
-          Create account
+          {t("Create account")}
         </Button>
       </form>
       <div className="mt-5">

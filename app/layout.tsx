@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
+import { LocaleProvider } from "@/components/i18n/language";
+import { getLocale } from "@/lib/i18n/server";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -27,17 +29,20 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/images/share.jpg"] },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLocale();
   return (
     <html
-      lang="en"
+      lang={locale}
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-bg-base text-fg-primary">
-        <AppProviders>{children}</AppProviders>
+        <LocaleProvider locale={locale}>
+          <AppProviders>{children}</AppProviders>
+        </LocaleProvider>
       </body>
     </html>
   );

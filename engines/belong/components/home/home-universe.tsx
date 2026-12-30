@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { HomeEngineData } from "@/engines/belong/data";
 import type { DiscoveryPerson } from "@/engines/opportunity";
 import type { UserConnectionState } from "@/lib/core/connection-state";
@@ -155,11 +156,12 @@ function MemberConnectAction({
   onConnect: () => void;
   onMessage: () => void;
 }) {
+  const t = useT();
   if (state === "connected") {
     return (
       <Button size="sm" variant="secondary" disabled={pending} onClick={onMessage} className="flex-1 justify-center">
         <MessageSquare className="h-3.5 w-3.5" aria-hidden />
-        Message
+        {t("Message")}
       </Button>
     );
   }
@@ -168,7 +170,7 @@ function MemberConnectAction({
     return (
       <Button size="sm" variant="secondary" disabled className="flex-1 justify-center">
         <Clock className="h-3.5 w-3.5" aria-hidden />
-        Request sent
+        {t("Request sent")}
       </Button>
     );
   }
@@ -180,10 +182,10 @@ function MemberConnectAction({
       disabled={pending}
       onClick={onConnect}
       className="flex-1 justify-center"
-      aria-label={`Connect with ${fullName}`}
+      aria-label={t("Connect with {name}", { name: fullName })}
     >
       <Plus className="h-3.5 w-3.5" aria-hidden />
-      Connect
+      {t("Connect")}
     </Button>
   );
 }
@@ -193,6 +195,7 @@ export function HomeUniverse({
   onPostUpdate,
   onStartMission,
 }: UniverseProps) {
+  const t = useT();
   const router = useRouter();
   const reducedMotion = useReducedMotion();
   const { toast } = useToast();
@@ -211,24 +214,24 @@ export function HomeUniverse({
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [activePersonId]);
-  const firstName = data.profile.full_name?.split(" ")[0] ?? "Builder";
+  const firstName = data.profile.full_name?.split(" ")[0] ?? t("Builder");
   const mission = data.missionEngine.lifeMission;
-  const missionTitle = mission?.title ?? data.primaryMission?.title ?? "Define your north star";
+  const missionTitle = mission?.title ?? data.primaryMission?.title ?? t("Define your north star");
   const missionProgress = clampPercent(
     data.missionEngine.lifeMissionProgress?.completionPercent ?? data.weeklyProgress
   );
   const buildGoal = getBuildGoalOption(data.profile.build_goal);
-  const journeyChapter = buildGoal?.label ?? "Discovery";
+  const journeyChapter = buildGoal?.label ?? t("Discovery");
   const greeting = formatGreeting();
   const mobileGreeting =
-    greeting === "Good morning" ? "Buenos días" : greeting === "Good afternoon" ? "Buenas tardes" : "Buenas noches";
+    t(greeting);
 
   const streakPercent = clampPercent((data.momentum.current_streak / 7) * 100);
   const energyScore = clampPercent(
     (missionProgress + data.weeklyProgress + streakPercent + clampPercent(data.impactEngine.progressToNext)) / 4
   );
   const energyTier =
-    energyScore >= 70 ? "You're on fire this week!" : energyScore >= 35 ? "Building steady momentum." : "Every action adds energy.";
+    energyScore >= 70 ? t("You're on fire this week!") : energyScore >= 35 ? t("Building steady momentum.") : t("Every action adds energy.");
 
   const activeGoal = data.weeklyGoals.find((goal) => goal.status === "active");
   const openMilestone = mission?.milestones.find((m) => !m.completedAt);
@@ -294,7 +297,7 @@ export function HomeUniverse({
         return;
       }
       setConnectionOverrides((prev) => new Map(prev).set(person.id, { id: result.id ?? null, state: "pending-sent" }));
-      toast(`Connection request sent to ${person.fullName}`, "success");
+      toast(t("Connection request sent to {name}", { name: person.fullName }), "success");
       playTone("connect");
       setPulsingPersonId(person.id);
       window.setTimeout(() => {
@@ -318,48 +321,48 @@ export function HomeUniverse({
     <div className={styles.universe}>
       <div className={styles.aurora} aria-hidden />
       <div className={styles.dashboardGrid}>
-        <aside className={`grid content-start gap-4 md:grid-cols-3 xl:grid-cols-1 ${styles.asideContext}`} aria-label="Your day and momentum">
-          <Panel eyebrow={formatGreeting()} title={`${firstName} 👋`} icon={Orbit}>
+        <aside className={`grid content-start gap-4 md:grid-cols-3 xl:grid-cols-1 ${styles.asideContext}`} aria-label={t("Your day and momentum")}>
+          <Panel eyebrow={t(formatGreeting())} title={`${firstName} 👋`} icon={Orbit}>
             <p className="text-xs leading-5 text-white/55">
-              You&apos;re in the {journeyChapter} chapter of your journey.
+              {t("You're in the")}{" "}{journeyChapter}{" "}{t("chapter of your journey.")}
             </p>
-            <Link href="/profile?tab=missions" className={styles.panelLink}>View my journey <span aria-hidden>→</span></Link>
+            <Link href="/profile?tab=missions" className={styles.panelLink}>{t("View my journey")}{" "}<span aria-hidden>→</span></Link>
           </Panel>
 
-          <Panel eyebrow="The pulse" title="Right now" icon={TrendingUp}>
+          <Panel eyebrow={t("The pulse")} title={t("Right now")} icon={TrendingUp}>
             <ul className={styles.pulseList}>
               <li className={styles.pulseRow}>
                 <span className={styles.pulseIcon} aria-hidden><Rocket className="h-3.5 w-3.5" /></span>
                 <span>
                   <span className={styles.pulseValue}>{activeProjectsCount}</span>{" "}
-                  <span className={styles.pulseLabel}>active projects</span>
+                  <span className={styles.pulseLabel}>{t("active projects")}</span>
                 </span>
               </li>
               <li className={styles.pulseRow}>
                 <span className={styles.pulseIcon} aria-hidden><UserPlus className="h-3.5 w-3.5" /></span>
                 <span>
                   <span className={styles.pulseValue}>{data.stats.pendingConnections}</span>{" "}
-                  <span className={styles.pulseLabel}>connection requests</span>
+                  <span className={styles.pulseLabel}>{t("connection requests")}</span>
                 </span>
               </li>
               <li className={styles.pulseRow}>
                 <span className={styles.pulseIcon} aria-hidden><Bell className="h-3.5 w-3.5" /></span>
                 <span>
                   <span className={styles.pulseValue}>{data.recentNotifications.length}</span>{" "}
-                  <span className={styles.pulseLabel}>new notifications</span>
+                  <span className={styles.pulseLabel}>{t("new notifications")}</span>
                 </span>
               </li>
               <li className={styles.pulseRow}>
                 <span className={styles.pulseIcon} aria-hidden><CalendarDays className="h-3.5 w-3.5" /></span>
                 <span>
                   <span className={styles.pulseValue}>{data.upcomingEvents.length}</span>{" "}
-                  <span className={styles.pulseLabel}>events this week</span>
+                  <span className={styles.pulseLabel}>{t("events this week")}</span>
                 </span>
               </li>
             </ul>
           </Panel>
 
-          <Panel eyebrow="Your energy" title="Momentum score" icon={Sparkles}>
+          <Panel eyebrow={t("Your energy")} title={t("Momentum score")} icon={Sparkles}>
             <div className={styles.energyRingWrap}>
               <svg className={styles.energyRingSvg} viewBox="0 0 96 96" aria-hidden>
                 <defs>
@@ -384,7 +387,7 @@ export function HomeUniverse({
             {nextMilestoneTitle && (
               <div className="mt-3">
                 <div className="flex items-center justify-between text-[10px] text-white/40">
-                  <span>Next milestone</span>
+                  <span>{t("Next milestone")}</span>
                   <span>{nextMilestoneTitle}</span>
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/5">
@@ -399,32 +402,32 @@ export function HomeUniverse({
           <header className={styles.heroCopy}>
             <h1 className={styles.heroTitle}>
               <span className={styles.desktopOnly}>
-                This is your world.
+                {t("This is your world.")}
                 <br />
-                <span>Build it. Together.</span>
+                <span>{t("Build it. Together.")}</span>
               </span>
               <span className={styles.mobileOnly}>
-                This is your world.
+                {t("This is your world.")}
                 <br />
-                <span>Build it. Together.</span>
+                <span>{t("Build it. Together.")}</span>
               </span>
             </h1>
             <p className={styles.heroSubtitle}>
               <span className={styles.desktopOnly}>
-                People, projects and opportunities
-                <br className="hidden sm:block" /> connected to your purpose.
+                {t("People, projects and opportunities")}
+                <br className="hidden sm:block" />{" "}{t("connected to your purpose.")}
               </span>
               <span className={styles.mobileOnly}>
-                People, projects, and opportunities connected to your purpose.
+                {t("People, projects, and opportunities connected to your purpose.")}
               </span>
             </p>
           </header>
 
-          <div className={styles.heroActions} aria-label="Build your world">
+          <div className={styles.heroActions} aria-label={t("Build your world")}>
             <button type="button" onClick={onPostUpdate} className={styles.primaryButton}>
               <PenSquare className="h-4 w-4" aria-hidden />
-              <span className={styles.desktopOnly}>Post an update</span>
-              <span className={styles.mobileOnly}>Post an update</span>
+              <span className={styles.desktopOnly}>{t("Post an update")}</span>
+              <span className={styles.mobileOnly}>{t("Post an update")}</span>
             </button>
             <button
               type="button"
@@ -432,16 +435,16 @@ export function HomeUniverse({
               className={`${styles.secondaryButton} ${styles.missionButton}`}
             >
               <Rocket className="h-4 w-4" aria-hidden />
-              <span className={styles.desktopOnly}>Start Mission</span>
-              <span className={styles.mobileOnly}>Start mission</span>
+              <span className={styles.desktopOnly}>{t("Start Mission")}</span>
+              <span className={styles.mobileOnly}>{t("Start mission")}</span>
             </button>
             <Link
               href="/people/discover"
               className={`${styles.secondaryButton} ${styles.peopleButton}`}
             >
               <UserPlus className="h-4 w-4" aria-hidden />
-              <span className={styles.desktopOnly}>Find People</span>
-              <span className={styles.mobileOnly}>Discover people</span>
+              <span className={styles.desktopOnly}>{t("Find People")}</span>
+              <span className={styles.mobileOnly}>{t("Discover people")}</span>
             </Link>
           </div>
 
@@ -551,16 +554,16 @@ export function HomeUniverse({
                 />
               </div>
             </div>
-            <span className="sr-only">Platform progress: {missionProgress}% toward {missionTitle}</span>
+            <span className="sr-only">{t("Platform progress:")}{" "}{missionProgress}{t("% toward")}{" "}{missionTitle}</span>
             <div className={styles.identityCaption}>
-              <span className={styles.youBadge}>You</span>
+              <span className={styles.youBadge}>{t("You")}</span>
               <h2 id="belong-world-title" className="mt-2 text-base font-semibold text-white">
-                <span className={styles.desktopOnly}>{firstName}&apos;s world</span>
-                <span className={styles.mobileOnly}>{firstName.toUpperCase()}&apos;S WORLD</span>
+                <span className={styles.desktopOnly}>{firstName}{t("'s world")}</span>
+                <span className={styles.mobileOnly}>{firstName.toUpperCase()}{t("'S WORLD")}</span>
               </h2>
               <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-violet-200/60">
-                <span className={styles.desktopOnly}>Connected by purpose</span>
-                <span className={styles.mobileOnly}>Connected by purpose</span>
+                <span className={styles.desktopOnly}>{t("Connected by purpose")}</span>
+                <span className={styles.mobileOnly}>{t("Connected by purpose")}</span>
               </p>
             </div>
           </FadeIn>
@@ -573,7 +576,7 @@ export function HomeUniverse({
               there is no real-time presence data behind it. */}
           <StaggerList className={styles.nodesLayer} stagger={0.07} reveal={reducedMotion ? false : true}>
             {memberNodes.map(({ person, leftPct, topPct }) => {
-              const firstNameOnly = person.fullName?.split(" ")[0] ?? "Builder";
+              const firstNameOnly = person.fullName?.split(" ")[0] ?? t("Builder");
               const relationship = connectionOverrides.get(person.id) ?? person.connectionState;
               return (
                 <div
@@ -594,7 +597,7 @@ export function HomeUniverse({
                       onClick={() => setActivePersonId((current) => (current === person.id ? null : person.id))}
                       aria-haspopup="dialog"
                       aria-expanded={activePersonId === person.id}
-                      aria-label={`${person.fullName} — ${relationship.state === "connected" ? "connected" : relationship.state.startsWith("pending") ? "request pending" : "recommended for you"}`}
+                      aria-label={`${person.fullName} — ${relationship.state === "connected" ? t("connected") : relationship.state.startsWith("pending") ? t("request pending") : t("recommended for you")}`}
                     >
                       <span
                         className={`${styles.memberNodeAvatarWrap} ${pulsingPersonId === person.id ? styles.memberNodePulse : ""}`}
@@ -628,13 +631,13 @@ export function HomeUniverse({
               className={styles.memberPopover}
               role="dialog"
               aria-modal="true"
-              aria-label={`${activePerson.fullName} recommendation`}
+              aria-label={`${activePerson.fullName} ${t("recommendation")}`}
             >
               <button
                 type="button"
                 className={styles.memberPopoverClose}
                 onClick={() => setActivePersonId(null)}
-                aria-label="Close"
+                aria-label={t("Close")}
               >
                 <X className="h-4 w-4" aria-hidden />
               </button>
@@ -646,16 +649,16 @@ export function HomeUniverse({
                 />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-white">{activePerson.fullName}</p>
-                  <p className="truncate text-xs text-white/55">{activePerson.role ?? "Builder"}</p>
+                  <p className="truncate text-xs text-white/55">{activePerson.role ?? t("Builder")}</p>
                   {activePerson.location && <p className="mt-0.5 truncate text-[11px] text-white/45">{activePerson.location}</p>}
                 </div>
               </div>
               <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-200/70">
                 {(connectionOverrides.get(activePerson.id) ?? activePerson.connectionState).state === "connected"
-                  ? "Connected"
+                  ? t("Connected")
                   : (connectionOverrides.get(activePerson.id) ?? activePerson.connectionState).state.startsWith("pending")
-                    ? "Pending"
-                    : "Recommended"}
+                    ? t("Pending")
+                    : t("Recommended")}
               </p>
               {activePerson.tags.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1">
@@ -664,14 +667,14 @@ export function HomeUniverse({
                   ))}
                 </div>
               )}
-              <p className="mt-2.5 text-xs font-semibold text-violet-200">{activePerson.affinityScore}% affinity</p>
-              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/65">Why this person?</p>
+              <p className="mt-2.5 text-xs font-semibold text-violet-200">{activePerson.affinityScore}{t("% affinity")}</p>
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/65">{t("Why this person?")}</p>
               <p className="mt-1 text-[11px] leading-4 text-white/50">
-                {activePerson.matchReasons[0] ?? "Recommendation signals will improve as profiles grow."}
+                {activePerson.matchReasons[0] ?? t("Recommendation signals will improve as profiles grow.")}
               </p>
               <div className="mt-4 flex items-center gap-2">
                 <Link href={`/people/${activePerson.id}`} className={styles.memberPopoverSecondary}>
-                  View Profile
+                  {t("View Profile")}
                 </Link>
                 <MemberConnectAction
                   state={(connectionOverrides.get(activePerson.id) ?? activePerson.connectionState).state}
@@ -685,10 +688,10 @@ export function HomeUniverse({
           </>
         )}
 
-        <div className={styles.mobileHeroActions} aria-label="Build your world">
+        <div className={styles.mobileHeroActions} aria-label={t("Build your world")}>
           <button type="button" onClick={onPostUpdate} className={styles.primaryButton}>
             <PenSquare className="h-4 w-4" aria-hidden />
-            Post an update
+            {t("Post an update")}
           </button>
           <button
             type="button"
@@ -696,38 +699,38 @@ export function HomeUniverse({
             className={`${styles.secondaryButton} ${styles.missionButton}`}
           >
             <Rocket className="h-4 w-4" aria-hidden />
-            Start mission
+            {t("Start mission")}
           </button>
           <Link href="/people/discover" className={`${styles.secondaryButton} ${styles.peopleButton}`}>
             <UserPlus className="h-4 w-4" aria-hidden />
-            Discover people
+            {t("Discover people")}
           </Link>
         </div>
 
-        <section className={styles.mobileJourneySummary} aria-label="Your journey summary">
-          <p className={styles.mobileJourneyEyebrow}>Your journey today</p>
+        <section className={styles.mobileJourneySummary} aria-label={t("Your journey summary")}>
+          <p className={styles.mobileJourneyEyebrow}>{t("Your journey today")}</p>
           <div className={styles.mobileJourneyHeader}>
             <div>
               <p className={styles.mobileJourneyGreeting}>{mobileGreeting}, {firstName}</p>
-              <p className={styles.mobileJourneyChapter}>You are in the {journeyChapter} stage</p>
+              <p className={styles.mobileJourneyChapter}>{t("You are in the")}{" "}{journeyChapter} stage</p>
             </div>
           </div>
           <div className={styles.mobileJourneyStats}>
-            <span><strong>{energyScore}%</strong> Momentum</span>
-            <span>{activeProjectsCount} active projects</span>
+            <span><strong>{energyScore}%</strong>{" "}{t("Momentum")}</span>
+            <span>{activeProjectsCount}{" "}{t("active projects")}</span>
             <span>{data.recentNotifications.length} notifications</span>
           </div>
           <div className={styles.mobileJourneyNext}>
-            <span>Next step</span>
+            <span>{t("Next step")}</span>
             <strong>{data.primaryRecommendation.actionLabel}</strong>
           </div>
           <Link href="/profile?tab=missions" className={styles.mobileJourneyLink}>
-            View my journey <span aria-hidden>→</span>
+            {t("View my journey")}{" "}<span aria-hidden>→</span>
           </Link>
         </section>
 
-        <aside className={`grid content-start gap-4 md:grid-cols-3 xl:grid-cols-1 ${styles.asideCompanion}`} aria-label="Focus, story and AI companion">
-          <Panel eyebrow="Today's focus" title={missionTitle} icon={Target}>
+        <aside className={`grid content-start gap-4 md:grid-cols-3 xl:grid-cols-1 ${styles.asideCompanion}`} aria-label={t("Focus, story and AI companion")}>
+          <Panel eyebrow={t("Today's focus")} title={missionTitle} icon={Target}>
             {checklist.length > 0 ? (
               <ul className={styles.checklist}>
                 {checklist.map((item) => (
@@ -744,14 +747,14 @@ export function HomeUniverse({
                 ))}
               </ul>
             ) : (
-              <p className="text-xs leading-5 text-white/45">No missions queued yet — start one to see your checklist here.</p>
+              <p className="text-xs leading-5 text-white/45">{t("No missions queued yet — start one to see your checklist here.")}</p>
             )}
             <Link href={nextPendingMission?.action_href ?? "/profile?tab=missions"} className={styles.panelLink}>
-              Continue focus <span aria-hidden>→</span>
+              {t("Continue focus")}{" "}<span aria-hidden>→</span>
             </Link>
           </Panel>
 
-          <Panel eyebrow="Daily story" title="Beta" icon={Rocket}>
+          <Panel eyebrow={t("Daily story")} title={t("Beta")} icon={Rocket}>
             {storyPoints ? (
               <svg className={styles.storyLine} viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden>
                 <defs>
@@ -766,17 +769,16 @@ export function HomeUniverse({
                 ))}
               </svg>
             ) : (
-              <p className="text-xs leading-5 text-white/45">Your impact story will take shape as you build.</p>
+              <p className="text-xs leading-5 text-white/45">{t("Your impact story will take shape as you build.")}</p>
             )}
             <p className="mt-3 text-xs leading-5 text-white/55">
-              You&apos;ve connected with {data.stats.connections} {data.stats.connections === 1 ? "person" : "people"} and
-              joined {data.communities.length} {data.communities.length === 1 ? "community" : "communities"} on BELONG.
+              {t("You've connected with")}{" "}{data.stats.connections} {data.stats.connections === 1 ? "person" : "people"}{" "}{t("and joined")}{" "}{data.communities.length} {data.communities.length === 1 ? "community" : "communities"}{" "}{t("on BELONG.")}
             </p>
-            <Link href="/profile?tab=impact" className={styles.panelLink}>See my full story <span aria-hidden>→</span></Link>
+            <Link href="/profile?tab=impact" className={styles.panelLink}>{t("See my full story")}{" "}<span aria-hidden>→</span></Link>
           </Panel>
 
-          <Panel eyebrow="AI companion" title="Next best move" icon={Bot} id="ai-companion">
-            <p className="text-xs leading-5 text-white/55">Hey {firstName}! Here&apos;s what I found for you:</p>
+          <Panel eyebrow={t("AI companion")} title={t("Next best move")} icon={Bot} id="ai-companion">
+            <p className="text-xs leading-5 text-white/55">{t("Hey")}{" "}{firstName}{t("! Here's what I found for you:")}</p>
             {companionRecommendations.length > 0 ? (
               <div className={`${styles.aiList} mt-3`}>
                 {companionRecommendations.map((item) => {
@@ -793,17 +795,17 @@ export function HomeUniverse({
               <p className="mt-3 text-xs leading-5 text-white/45">{data.primaryRecommendation.description}</p>
             )}
             <form onSubmit={handleAsk} className="mt-3">
-              <label htmlFor="ai-ask-input" className="sr-only">Ask me anything</label>
+              <label htmlFor="ai-ask-input" className="sr-only">{t("Ask me anything")}</label>
               <div className="flex items-center gap-2">
                 <input
                   id="ai-ask-input"
                   type="text"
                   value={askQuery}
                   onChange={(event) => setAskQuery(event.target.value)}
-                  placeholder="Ask me anything…"
+                  placeholder={t("Ask me anything…")}
                   className={styles.askInput}
                 />
-                <button type="submit" className={styles.panelIcon} aria-label="Send">
+                <button type="submit" className={styles.panelIcon} aria-label={t("Send")}>
                   <Send className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -814,7 +816,7 @@ export function HomeUniverse({
         <div className={styles.ecosystemStatus}>
           <span className={styles.networkDot} aria-hidden />
           <Globe2 className="h-3.5 w-3.5" aria-hidden />
-          Your network · {data.stats.connections + data.communities.length + data.stats.projects} connections & communities
+          {t("Your network ·")}{" "}{data.stats.connections + data.communities.length + data.stats.projects}{" "}{t("connections & communities")}
         </div>
       </div>
     </div>
@@ -822,11 +824,12 @@ export function HomeUniverse({
 }
 
 export function HomeMobileCompanionPanels({ data }: { data: HomeEngineData }) {
+  const t = useT();
   const router = useRouter();
   const [askQuery, setAskQuery] = useState("");
-  const firstName = data.profile.full_name?.split(" ")[0] ?? "Builder";
+  const firstName = data.profile.full_name?.split(" ")[0] ?? t("Builder");
   const missionTitle =
-    data.missionEngine.lifeMission?.title ?? data.primaryMission?.title ?? "Define your north star";
+    data.missionEngine.lifeMission?.title ?? data.primaryMission?.title ?? t("Define your north star");
   const checklist = data.missionEngine.dailyMissions.slice(0, 4);
   const nextPendingMission = checklist.find((item) => item.status === "pending");
   const companionRecommendations = selectCompactRecommendations(data.opportunityRecommendations, 3);
@@ -853,8 +856,8 @@ export function HomeMobileCompanionPanels({ data }: { data: HomeEngineData }) {
   };
 
   return (
-    <aside className={styles.mobileCompanionPanels} aria-label="Focus, story and AI companion">
-      <Panel eyebrow="Today's focus" title={missionTitle} icon={Target}>
+    <aside className={styles.mobileCompanionPanels} aria-label={t("Focus, story and AI companion")}>
+      <Panel eyebrow={t("Today's focus")} title={missionTitle} icon={Target}>
         {checklist.length > 0 ? (
           <ul className={styles.checklist}>
             {checklist.map((item) => (
@@ -867,14 +870,14 @@ export function HomeMobileCompanionPanels({ data }: { data: HomeEngineData }) {
             ))}
           </ul>
         ) : (
-          <p className="text-xs leading-5 text-white/45">No missions queued yet — start one to see your checklist here.</p>
+          <p className="text-xs leading-5 text-white/45">{t("No missions queued yet — start one to see your checklist here.")}</p>
         )}
         <Link href={nextPendingMission?.action_href ?? "/profile?tab=missions"} className={styles.panelLink}>
-          Continue focus <span aria-hidden>→</span>
+          {t("Continue focus")}{" "}<span aria-hidden>→</span>
         </Link>
       </Panel>
 
-      <Panel eyebrow="Daily story" title="Beta" icon={Rocket}>
+      <Panel eyebrow={t("Daily story")} title={t("Beta")} icon={Rocket}>
         {storyPoints ? (
           <svg className={styles.storyLine} viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden>
             <defs>
@@ -889,19 +892,18 @@ export function HomeMobileCompanionPanels({ data }: { data: HomeEngineData }) {
             ))}
           </svg>
         ) : (
-          <p className="text-xs leading-5 text-white/45">Your impact story will take shape as you build.</p>
+          <p className="text-xs leading-5 text-white/45">{t("Your impact story will take shape as you build.")}</p>
         )}
         <p className="mt-3 text-xs leading-5 text-white/55">
-          You&apos;ve connected with {data.stats.connections} {data.stats.connections === 1 ? "person" : "people"} and
-          joined {data.communities.length} {data.communities.length === 1 ? "community" : "communities"} on BELONG.
+          {t("You've connected with")}{" "}{data.stats.connections} {data.stats.connections === 1 ? "person" : "people"}{" "}{t("and joined")}{" "}{data.communities.length} {data.communities.length === 1 ? "community" : "communities"}{" "}{t("on BELONG.")}
         </p>
         <Link href="/profile?tab=impact" className={styles.panelLink}>
-          See my full story <span aria-hidden>→</span>
+          {t("See my full story")}{" "}<span aria-hidden>→</span>
         </Link>
       </Panel>
 
-      <Panel eyebrow="AI companion" title="Next best move" icon={Bot} id="ai-companion-mobile">
-        <p className="text-xs leading-5 text-white/55">Hey {firstName}! Here&apos;s what I found for you:</p>
+      <Panel eyebrow={t("AI companion")} title={t("Next best move")} icon={Bot} id="ai-companion-mobile">
+        <p className="text-xs leading-5 text-white/55">{t("Hey")}{" "}{firstName}{t("! Here's what I found for you:")}</p>
         {companionRecommendations.length > 0 ? (
           <div className={`${styles.aiList} mt-3`}>
             {companionRecommendations.map((item) => {
@@ -918,17 +920,17 @@ export function HomeMobileCompanionPanels({ data }: { data: HomeEngineData }) {
           <p className="mt-3 text-xs leading-5 text-white/45">{data.primaryRecommendation.description}</p>
         )}
         <form onSubmit={handleAsk} className="mt-3">
-          <label htmlFor="ai-ask-input-mobile" className="sr-only">Ask me anything</label>
+          <label htmlFor="ai-ask-input-mobile" className="sr-only">{t("Ask me anything")}</label>
           <div className="flex items-center gap-2">
             <input
               id="ai-ask-input-mobile"
               type="text"
               value={askQuery}
               onChange={(event) => setAskQuery(event.target.value)}
-              placeholder="Ask me anything…"
+              placeholder={t("Ask me anything…")}
               className={styles.askInput}
             />
-            <button type="submit" className={styles.panelIcon} aria-label="Send">
+            <button type="submit" className={styles.panelIcon} aria-label={t("Send")}>
               <Send className="h-3.5 w-3.5" />
             </button>
           </div>

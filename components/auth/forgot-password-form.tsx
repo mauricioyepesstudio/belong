@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { AuthCard } from "@/components/auth/auth-card";
 import { Button, ErrorMessage, Input, Label } from "@/components/ui";
 import { resetPassword } from "@/lib/actions/auth";
@@ -7,6 +8,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 
 export default function ForgotPasswordForm() {
+  const t = useT();
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -28,16 +30,16 @@ export default function ForgotPasswordForm() {
   if (sent) {
     return (
       <AuthCard
-        title="Check your email"
-        description="We sent a password reset link to your email address."
+        title={t("Check your email")}
+        description={t("We sent a password reset link to your email address.")}
         footer={
-          <Link href="/login" className="text-brand hover:underline">Back to sign in</Link>
+          <Link href="/login" className="text-brand hover:underline">{t("Back to sign in")}</Link>
         }
       >
         <p className="text-sm text-fg-muted leading-relaxed">
-          Did not receive it? Check your spam folder or{" "}
+          {t("Did not receive it? Check your spam folder or")}{" "}
           <button type="button" onClick={() => setSent(false)} className="text-brand hover:underline">
-            try again
+            {t("try again")}
           </button>
           .
         </p>
@@ -47,23 +49,23 @@ export default function ForgotPasswordForm() {
 
   return (
     <AuthCard
-      title="Reset password"
-      description="Enter your email and we will send you a reset link."
+      title={t("Reset password")}
+      description={t("Enter your email and we will send you a reset link.")}
       footer={
         <>
-          Remember your password?{" "}
-          <Link href="/login" className="text-brand hover:underline">Sign in</Link>
+          {t("Remember your password?")}{" "}
+          <Link href="/login" className="text-brand hover:underline">{t("Sign in")}</Link>
         </>
       }
     >
       <form action={handleSubmit} className="space-y-5">
         {error && <ErrorMessage>{error}</ErrorMessage>}
         <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="you@example.com" required autoComplete="email" />
+          <Label htmlFor="email">{t("Email")}</Label>
+          <Input id="email" name="email" type="email" placeholder={t("you@example.com")} required autoComplete="email" />
         </div>
         <Button type="submit" className="w-full" size="lg" isLoading={pending}>
-          Send reset link
+          {t("Send reset link")}
         </Button>
       </form>
     </AuthCard>

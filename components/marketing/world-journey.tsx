@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   motion,
   useMotionValueEvent,
@@ -72,19 +73,21 @@ const ghost =
   "inline-flex h-12 items-center justify-center rounded-xl border border-white/20 bg-black/30 px-6 text-[15px] font-medium text-white backdrop-blur transition-colors hover:bg-white/10";
 
 function Actions() {
+  const t = useT();
   return (
     <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
       <Link href="/register" className={cta}>
-        Join BELONG free
+        {t("Join BELONG free")}
       </Link>
       <Link href="#how-it-works" className={ghost}>
-        See how it works
+        {t("See how it works")}
       </Link>
     </div>
   );
 }
 
 export function WorldJourney() {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -203,7 +206,7 @@ export function WorldJourney() {
               className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-violet-300/50 bg-[#030014]/85 px-3 py-1.5 text-xs font-medium text-white shadow-[0_0_24px_var(--brand-glow)] md:text-sm"
               style={{ left: `${p.x}%`, top: `${p.y}%` }}
             >
-              {p.label}
+              {t(p.label)}
             </span>
           ))}
           <span className="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2">
@@ -226,24 +229,24 @@ export function WorldJourney() {
               inert={active !== i}
             >
               {i === 0 && <Image src="/drop/b.webp" alt="" width={72} height={72} className="mb-5" />}
-              <p className="rounded-full bg-[#030014]/70 px-3 py-1 text-label text-violet-200 backdrop-blur">{scene.eyebrow}</p>
+              <p className="rounded-full bg-[#030014]/70 px-3 py-1 text-label text-violet-200 backdrop-blur">{t(scene.eyebrow)}</p>
               <Title className="mt-4 max-w-4xl text-3xl font-semibold leading-tight text-white drop-shadow-[0_4px_24px_rgba(3,0,20,0.9)] sm:text-5xl lg:text-6xl">
-                {scene.title}
+                {t(scene.title)}
               </Title>
-              <p className="mt-5 max-w-xl text-base text-white/80 md:text-lg">{scene.text}</p>
+              <p className="mt-5 max-w-xl text-base text-white/80 md:text-lg">{t(scene.text)}</p>
               {scene.id === "build" && (
                 <ol className="mt-7 w-full max-w-xs space-y-2 text-left">
-                  <li className="text-xs uppercase tracking-widest text-white/50">Example project</li>
-                  {tasks.map((task, t) => (
+                  <li className="text-xs uppercase tracking-widest text-white/50">{t("Example project")}</li>
+                  {tasks.map((task, n) => (
                     <motion.li
                       key={task}
                       className="rounded-xl border border-violet-300/30 bg-[#030014]/80 px-4 py-3 text-sm text-white"
                       initial={false}
                       animate={{ opacity: active === i ? 1 : 0, x: active === i ? 0 : -40 }}
-                      transition={{ delay: 0.25 + t * 0.2 }}
+                      transition={{ delay: 0.25 + n * 0.2 }}
                     >
                       <span className="mr-3 text-violet-300">✦</span>
-                      {task}
+                      {t(task)}
                     </motion.li>
                   ))}
                 </ol>

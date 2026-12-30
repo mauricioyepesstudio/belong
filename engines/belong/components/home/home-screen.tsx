@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { HomeEngineData } from "@/engines/belong/data";
 import type { SocialPublishingContext } from "@/engines/social";
 import { applyImpactScoreInsert } from "@/engines/impact";
@@ -19,6 +20,7 @@ import { HomeSpotlight } from "./home-spotlight";
 import { HomeShopBanner } from "./home-shop-banner";
 
 export function HomeScreen(data: HomeEngineData) {
+  const t = useT();
   const searchParams = useSearchParams();
   const composerRef = useRef<HTMLDivElement>(null);
   const { profile, communities, discoverCommunities, recentProjects } = data;
@@ -88,8 +90,8 @@ export function HomeScreen(data: HomeEngineData) {
       <Modal
         open={composerOpen}
         onClose={() => setComposerOpen(false)}
-        title="Post an update"
-        description="What's happening in your world?"
+        title={t("Post an update")}
+        description={t("What's happening in your world?")}
         size="xl"
       >
         <div ref={composerRef}>

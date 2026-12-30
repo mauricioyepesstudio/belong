@@ -1,5 +1,7 @@
 "use client";
 
+import { LanguageSwitch } from "@/components/i18n/language";
+import { useT } from "@/components/i18n/language";
 import { Avatar, Logo, Separator } from "@/components/ui";
 import { mainNav, secondaryNav, isNavActive, withNotificationBadge } from "@/systems/navigation";
 import { signOut } from "@/lib/actions/auth";
@@ -22,6 +24,7 @@ type SidebarProps = {
 };
 
 export function Sidebar({ profile, unreadNotifications = 0, unreadMessages = 0 }: SidebarProps) {
+  const t = useT();
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
 
@@ -40,14 +43,14 @@ export function Sidebar({ profile, unreadNotifications = 0, unreadMessages = 0 }
   return (
     <aside
       className="hidden lg:flex lg:w-[var(--sidebar-width)] lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 border-r border-border-subtle bg-bg-elevated/80 backdrop-blur-xl"
-      aria-label="Main navigation"
+      aria-label={t("Main navigation")}
     >
       <div className="flex h-[var(--header-height)] items-center justify-between px-6">
         <Logo href="/dashboard" />
       </div>
 
-      <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-2" aria-label="Platform">
-        <p className="mb-2 px-3 text-micro font-semibold uppercase tracking-wider">Platform</p>
+      <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-2" aria-label={t("Platform")}>
+        <p className="mb-2 px-3 text-micro font-semibold uppercase tracking-wider">{t("Platform")}</p>
         {navWithBadges.map((item) => {
           const active = isActive(pathname, item.href);
           const Icon = item.icon;
@@ -68,7 +71,7 @@ export function Sidebar({ profile, unreadNotifications = 0, unreadMessages = 0 }
                   )}
                 >
                   <Icon className={cn("h-[17px] w-[17px]", active ? "text-brand" : "text-fg-faint")} aria-hidden />
-                  <span className="flex-1">{item.label}</span>
+                  <span className="flex-1">{t(item.label)}</span>
                   {item.badge && (
                     <span className="rounded-full bg-brand-subtle px-1.5 py-0.5 text-[10px] font-semibold text-brand">
                       {item.badge}
@@ -81,7 +84,7 @@ export function Sidebar({ profile, unreadNotifications = 0, unreadMessages = 0 }
         })}
 
         <Separator className="my-4" />
-        <p className="mb-2 px-3 text-micro font-semibold uppercase tracking-wider">Account</p>
+        <p className="mb-2 px-3 text-micro font-semibold uppercase tracking-wider">{t("Account")}</p>
         {secondaryNav.map((item) => {
           const active = isActive(pathname, item.href);
           const Icon = item.icon;
@@ -94,7 +97,7 @@ export function Sidebar({ profile, unreadNotifications = 0, unreadMessages = 0 }
                 )}
               >
                 <Icon className={cn("h-[17px] w-[17px]", active ? "text-brand" : "text-fg-faint")} aria-hidden />
-                {item.label}
+                {t(item.label)}
               </span>
             </Link>
           );
@@ -102,10 +105,11 @@ export function Sidebar({ profile, unreadNotifications = 0, unreadMessages = 0 }
       </nav>
 
       <div className="border-t border-border-subtle p-3 space-y-1">
+        <LanguageSwitch className="px-2.5" />
         <Link href="/profile" className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-bg-hover">
           <Avatar fallback={initials} size="sm" className="rounded-lg" src={profile?.avatar_url ?? undefined} />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-medium text-fg-primary">{profile?.full_name ?? "Your profile"}</p>
+            <p className="truncate text-[13px] font-medium text-fg-primary">{profile?.full_name ?? t("Your profile")}</p>
             <p className="truncate text-[11px] text-fg-faint">{profile?.role ?? profile?.email}</p>
           </div>
         </Link>
@@ -116,7 +120,7 @@ export function Sidebar({ profile, unreadNotifications = 0, unreadMessages = 0 }
           className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] text-fg-muted transition-colors hover:bg-bg-hover hover:text-fg-secondary disabled:opacity-60"
         >
           <LogOut className="h-4 w-4" aria-hidden />
-          {pending ? "Signing out…" : "Sign out"}
+          {pending ? t("Signing out…") : t("Sign out")}
         </button>
       </div>
     </aside>

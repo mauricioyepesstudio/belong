@@ -1,3 +1,4 @@
+import { LanguageSwitch } from "@/components/i18n/language";
 import { Logo } from "@/components/ui";
 
 export function AuthCard({
@@ -16,6 +17,7 @@ export function AuthCard({
       <div className="mb-10 animate-fade-up">
         <Logo href="/login" size="lg" />
       </div>
+      <LanguageSwitch className="mb-4" />
       <div className="w-full max-w-[420px] animate-fade-up">
         <div className="surface-glass rounded-2xl p-8 shadow-lg">
           <div className="mb-8">

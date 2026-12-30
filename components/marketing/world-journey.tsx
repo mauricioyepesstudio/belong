@@ -10,7 +10,7 @@ import {
 } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const scenes = [
   {
@@ -39,14 +39,22 @@ const scenes = [
   },
 ];
 
-// Camera path over the artwork: one stop per scene.
-const stops = [0, 0.3, 0.62, 1];
+// One level of the world per scene, stacked so scrolling travels down through them.
+const art = [
+  "/images/home-world.webp",
+  "/images/home-people.webp",
+  "/images/home-build.webp",
+  "/images/home-impact.webp",
+];
+
+// Panels are at least one screen tall and overlap so their edges melt together.
+const OVERLAP = 0.18;
 
 const people = [
-  { x: 16, y: 73, label: "Time" },
-  { x: 33, y: 82, label: "Skill" },
-  { x: 68, y: 81, label: "Contacts" },
-  { x: 84, y: 73, label: "Money" },
+  { x: 18, y: 16, label: "Time" },
+  { x: 36, y: 9, label: "Skill" },
+  { x: 64, y: 9, label: "Contacts" },
+  { x: 82, y: 16, label: "Money" },
 ];
 
 const tasks = ["Set the goal", "Split the tasks", "Ship the first step"];
@@ -83,12 +91,24 @@ export function WorldJourney() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
 
-  const scale = useTransform(progress, stops, [1.04, 1.4, 1.6, 1.08]);
-  const x = useTransform(progress, stops, ["0%", "14%", "-16%", "0%"]);
-  const y = useTransform(progress, stops, ["0%", "-8%", "-12%", "4%"]);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = viewRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) =>
+      setView({ w: entry.contentRect.width, h: entry.contentRect.height }),
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [reduced]);
+
+  const panel = Math.max(view.h, view.w * 0.9);
+  const step = panel * (1 - OVERLAP);
+  const y = useTransform(progress, (p) => -(p * (art.length - 1) * step + (panel - view.h) / 2));
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
-    setActive(Math.min(scenes.length - 1, Math.floor(value * scenes.length)));
+    setActive(Math.round(value * (scenes.length - 1)));
   });
 
   if (reduced) {
@@ -104,11 +124,41 @@ export function WorldJourney() {
 
   return (
     <section ref={ref} className="relative h-[420svh]">
-      <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">
-        <motion.div style={{ scale, x, y }} className="absolute inset-0 will-change-transform">
-          <Image src="/images/home-world.webp" alt="" fill priority sizes="200vw" className="object-cover" />
+      <div ref={viewRef} className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden bg-[#030014]">
+        <motion.div style={{ y }} className="absolute inset-x-0 top-0 will-change-transform" aria-hidden>
+          {art.map((src, i) => (
+            <div
+              key={src}
+              className="relative w-full overflow-hidden"
+              style={{
+                height: panel || "100svh",
+                marginTop: i === 0 ? 0 : -panel * OVERLAP,
+                maskImage: i === 0 ? undefined : `linear-gradient(to bottom, transparent, black ${OVERLAP * 100}%)`,
+              }}
+            >
+              <motion.div
+                className="absolute inset-0"
+                initial={false}
+                animate={{ scale: active === i ? 1.08 : 1 }}
+                transition={{ duration: 6, ease: "easeOut" }}
+              >
+                <Image src={src} alt="" fill priority={i === 0} loading={i === 0 ? undefined : "eager"} sizes="(max-aspect-ratio: 2/3) 160vw, 100vw" className="object-cover" />
+              </motion.div>
+            </div>
+          ))}
         </motion.div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,0,20,0.72)_0%,rgba(3,0,20,0.35)_55%,rgba(3,0,20,0.92)_100%)]" aria-hidden />
+        <motion.div
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,0,20,0.7)_0%,rgba(3,0,20,0.25)_60%,rgba(3,0,20,0.75)_100%)]"
+          initial={false}
+          animate={{ opacity: active === 0 ? 1 : 0 }}
+          aria-hidden
+        />
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-t from-[#030014] from-5% via-[#030014]/70 via-40% to-transparent to-70%"
+          initial={false}
+          animate={{ opacity: active === 0 ? 0 : 1 }}
+          aria-hidden
+        />
 
         {/* Lanterns rising */}
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -137,7 +187,7 @@ export function WorldJourney() {
                 x1={p.x}
                 y1={p.y}
                 x2="50"
-                y2="88"
+                y2="30"
                 stroke="#a78bfa"
                 strokeWidth="1.5"
                 vectorEffect="non-scaling-stroke"
@@ -156,7 +206,7 @@ export function WorldJourney() {
               {p.label}
             </span>
           ))}
-          <span className="absolute bottom-[12%] left-1/2 -translate-x-1/2 translate-y-1/2">
+          <span className="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2">
             <Image src="/drop/b.webp" alt="" width={64} height={64} />
           </span>
         </motion.div>
@@ -167,15 +217,16 @@ export function WorldJourney() {
           return (
             <motion.div
               key={scene.id}
-              className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center"
+              className={`absolute inset-0 flex flex-col items-center px-5 text-center ${i === 0 ? "justify-center" : "justify-end pb-14"}`}
               initial={false}
               animate={{ opacity: active === i ? 1 : 0, y: active === i ? 0 : 36 }}
-              transition={{ duration: 0.5 }}
+              // The outgoing text leaves before the next one arrives, so they never overlap.
+              transition={active === i ? { duration: 0.4, delay: 0.25 } : { duration: 0.2 }}
               // Inactive scenes must not be clickable or focusable.
               inert={active !== i}
             >
               {i === 0 && <Image src="/drop/b.webp" alt="" width={72} height={72} className="mb-5" />}
-              <p className="text-label text-violet-300">{scene.eyebrow}</p>
+              <p className="rounded-full bg-[#030014]/70 px-3 py-1 text-label text-violet-200 backdrop-blur">{scene.eyebrow}</p>
               <Title className="mt-4 max-w-4xl text-3xl font-semibold leading-tight text-white drop-shadow-[0_4px_24px_rgba(3,0,20,0.9)] sm:text-5xl lg:text-6xl">
                 {scene.title}
               </Title>

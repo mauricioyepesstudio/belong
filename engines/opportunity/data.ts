@@ -1,4 +1,4 @@
-import { isTestPerson } from "@/lib/core/test-content";
+import { isDemoCommunity, isTestPerson } from "@/lib/core/test-content";
 import { fetchDiscoverCommunities } from "@/lib/core/communities";
 import { fetchDiscoverOrganizations } from "@/lib/core/organizations";
 import type { SupabaseServerClient } from "@/lib/core/types";
@@ -170,7 +170,12 @@ async function fetchProjectCandidates(
 
   const { data } = await query;
 
-  return (data ?? []).map((project) => {
+  const real = (data ?? []).filter((project) => {
+    const community = Array.isArray(project.communities) ? project.communities[0] : project.communities;
+    return !isDemoCommunity(community ?? {}) && !/ Demo$/.test(project.name);
+  });
+
+  return real.map((project) => {
     const community = project.communities as {
       name?: string;
       slug?: string;

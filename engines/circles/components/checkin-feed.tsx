@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
@@ -84,6 +85,7 @@ type CheckinRowProps = {
 };
 
 function CheckinRow({ checkin, canDelete }: CheckinRowProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -126,7 +128,7 @@ function CheckinRow({ checkin, canDelete }: CheckinRowProps) {
               disabled={isPending}
               onClick={handleDelete}
             >
-              Confirm
+              {t("Confirm")}
             </Button>
             <Button
               variant="ghost"
@@ -134,7 +136,7 @@ function CheckinRow({ checkin, canDelete }: CheckinRowProps) {
               disabled={isPending}
               onClick={() => setConfirming(false)}
             >
-              Cancel
+              {t("Cancel")}
             </Button>
           </div>
         ) : (
@@ -144,8 +146,8 @@ function CheckinRow({ checkin, canDelete }: CheckinRowProps) {
             className="shrink-0"
             disabled={isPending}
             onClick={() => setConfirming(true)}
-            aria-label="Delete check-in"
-            title="Delete check-in"
+            aria-label={t("Delete check-in")}
+            title={t("Delete check-in")}
           >
             <X className="h-4 w-4" aria-hidden />
           </Button>

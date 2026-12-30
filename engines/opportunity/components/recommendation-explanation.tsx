@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ExplanationBullet, ScoredRecommendation } from "@/engines/opportunity";
 import { confidenceLabel, confidenceVariant } from "@/engines/opportunity";
 import { Badge } from "@/systems/design-system";
@@ -15,13 +16,14 @@ export function RecommendationExplanation({
   className?: string;
   limit?: number;
 }) {
+  const t = useT();
   const bullets = limit ? item.explanation.bullets.slice(0, limit) : item.explanation.bullets;
 
   return (
     <div className={cn("space-y-3", className)}>
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="brand" className="text-micro">
-          {item.score}% compatibility
+          {item.score}{t("% compatibility")}
         </Badge>
         <Badge variant={confidenceVariant(item.explanation.confidence)} className="text-micro">
           {confidenceLabel(item.explanation.confidence)} confidence
@@ -30,7 +32,7 @@ export function RecommendationExplanation({
 
       <div>
         <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
-          Why this recommendation?
+          {t("Why this recommendation?")}
         </p>
         <ul className="mt-2 space-y-1.5">
           {bullets.map((bullet) => (

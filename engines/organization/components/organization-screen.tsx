@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { createOrganization, joinOrganization } from "@/lib/actions/organizations";
 import type { DiscoverOrganization, UserOrganization } from "@/lib/core/organizations";
 import {
@@ -29,6 +30,7 @@ export function OrganizationScreen({
   joined: UserOrganization[];
   discover: DiscoverOrganization[];
 }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [tab, setTab] = useState("joined");
@@ -61,7 +63,7 @@ export function OrganizationScreen({
       });
       if (result.error) toast(result.error, "error");
       else if (result.slug) {
-        toast("Organization created", "success");
+        toast(t("Organization created"), "success");
         setCreateOpen(false);
         router.push(`/organizations/${result.slug}`);
         router.refresh();
@@ -74,7 +76,7 @@ export function OrganizationScreen({
       const result = await joinOrganization(organizationId);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Joined organization", "success");
+        toast(t("Joined organization"), "success");
         router.refresh();
       }
     });
@@ -85,28 +87,28 @@ export function OrganizationScreen({
   return (
     <>
       <FeatureScreen
-        label="Organizations"
-        title="Teams that build together"
-        description="The highest level in BELONG — communities, projects, missions, and impact under one roof."
+        label={t("Organizations")}
+        title={t("Teams that build together")}
+        description={t("The highest level in BELONG — communities, projects, missions, and impact under one roof.")}
         action={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="h-4 w-4" aria-hidden />
-            Create organization
+            {t("Create organization")}
           </Button>
         }
       >
         <SearchField
           value={query}
           onChange={setQuery}
-          placeholder="Search organizations..."
+          placeholder={t("Search organizations...")}
           className="max-w-md"
         />
 
         <div className="mt-6 overflow-x-auto">
           <Tabs
             tabs={[
-              { id: "joined", label: "Your organizations", count: joined.length },
-              { id: "discover", label: "Discover", count: discover.length },
+              { id: "joined", label: t("Your organizations"), count: joined.length },
+              { id: "discover", label: t("Discover"), count: discover.length },
             ]}
             active={tab}
             onChange={setTab}
@@ -116,15 +118,15 @@ export function OrganizationScreen({
         {list.length === 0 ? (
           <EmptyState
             icon={Building2}
-            title={tab === "joined" ? "No organizations yet" : "Nothing to discover"}
+            title={tab === "joined" ? t("No organizations yet") : t("Nothing to discover")}
             description={
               tab === "joined"
-                ? "Create an organization to unite your communities and projects."
-                : "Try a different search."
+                ? t("Create an organization to unite your communities and projects.")
+                : t("Try a different search.")
             }
             action={
               tab === "joined"
-                ? { label: "Create organization", onClick: () => setCreateOpen(true) }
+                ? { label: t("Create organization"), onClick: () => setCreateOpen(true) }
                 : undefined
             }
             className="mt-8 py-12"
@@ -157,7 +159,7 @@ export function OrganizationScreen({
                             handleJoin(org.id);
                           }}
                         >
-                          Join
+                          {t("Join")}
                         </Button>
                       ) : undefined
                     }
@@ -172,28 +174,28 @@ export function OrganizationScreen({
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Create organization"
-        description="Organizations own communities, projects, missions, and team impact."
+        title={t("Create organization")}
+        description={t("Organizations own communities, projects, missions, and team impact.")}
       >
         <form action={handleCreate} className="space-y-4">
           <div>
-            <Label htmlFor="org-create-name">Name</Label>
-            <Input id="org-create-name" name="name" required placeholder="Acme Builders" />
+            <Label htmlFor="org-create-name">{t("Name")}</Label>
+            <Input id="org-create-name" name="name" required placeholder={t("Acme Builders")} />
           </div>
           <div>
-            <Label htmlFor="org-create-desc">Description</Label>
-            <Textarea id="org-create-desc" name="description" rows={3} placeholder="What does your team build?" />
+            <Label htmlFor="org-create-desc">{t("Description")}</Label>
+            <Textarea id="org-create-desc" name="description" rows={3} placeholder={t("What does your team build?")} />
           </div>
           <div>
-            <Label htmlFor="org-create-website">Website (optional)</Label>
+            <Label htmlFor="org-create-website">{t("Website (optional)")}</Label>
             <Input id="org-create-website" name="website" placeholder="https://" />
           </div>
           <div className="flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={() => setCreateOpen(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" variant="brand" isLoading={isPending}>
-              Create
+              {t("Create")}
             </Button>
           </div>
         </form>

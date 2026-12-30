@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ScoredRecommendation } from "@/engines/opportunity";
 import { confidenceLabel, confidenceVariant } from "@/engines/opportunity";
 import { Modal } from "@/components/ui/modal";
@@ -49,6 +50,7 @@ export function RecommendationDetailsDrawer({
   open: boolean;
   onClose: () => void;
 }) {
+  const t = useT();
   if (!item) return null;
 
   const { explanation } = item;
@@ -64,7 +66,7 @@ export function RecommendationDetailsDrawer({
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Close
+            {t("Close")}
           </Button>
           <Link
             href={item.href}
@@ -82,9 +84,9 @@ export function RecommendationDetailsDrawer({
           )}
           <CompatibilityScoreRing score={item.score} />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-fg-primary">Compatibility score</p>
+            <p className="text-sm font-semibold text-fg-primary">{t("Compatibility score")}</p>
             <p className="mt-1 text-caption text-fg-muted">
-              Based on shared skills, interests, and community overlap.
+              {t("Based on shared skills, interests, and community overlap.")}
             </p>
             <Badge
               variant={confidenceVariant(explanation.confidence)}
@@ -99,29 +101,29 @@ export function RecommendationDetailsDrawer({
 
         <div className="grid gap-5 sm:grid-cols-2">
           <DetailSection
-            title="Shared skills"
+            title={t("Shared skills")}
             items={explanation.details.sharedSkills}
             empty="No direct skill overlap detected"
           />
           <DetailSection
-            title="Shared interests"
+            title={t("Shared interests")}
             items={explanation.details.sharedInterests}
             empty="No shared interests detected"
           />
           <DetailSection
-            title="Shared communities"
+            title={t("Shared communities")}
             items={explanation.details.sharedCommunities}
             empty="Not in the same communities yet"
           />
           <DetailSection
-            title="Mutual collaborators"
+            title={t("Mutual collaborators")}
             items={explanation.details.mutualCollaborators}
             empty="No mutual collaborators identified"
           />
         </div>
 
         <DetailSection
-          title="Current opportunities"
+          title={t("Current opportunities")}
           items={explanation.details.currentOpportunities}
           empty="No active opportunities surfaced"
         />

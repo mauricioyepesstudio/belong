@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   createProjectPost,
   joinProject,
@@ -103,6 +104,7 @@ export function ProjectDetailScreen({
   initialTab,
   focusPostId,
 }: ProjectDetailScreenProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [tab, setTab] = useState(
@@ -311,7 +313,7 @@ export function ProjectDetailScreen({
       const result = await joinProject(project.id);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Joined project", "success");
+        toast(t("Joined project"), "success");
         setMembership({ role: "member", joinedAt: new Date().toISOString() });
         setMemberCount((count) => count + 1);
         if (!members.some((m) => m.userId === currentUser.id)) {
@@ -337,7 +339,7 @@ export function ProjectDetailScreen({
       const result = await leaveProject(project.id);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Left project", "success");
+        toast(t("Left project"), "success");
         setMembership(null);
         setMemberCount((count) => Math.max(0, count - 1));
         setMembers((prev) => prev.filter((m) => m.userId !== currentUser.id));
@@ -353,7 +355,7 @@ export function ProjectDetailScreen({
       const result = await createProjectPost(project.id, postBody.trim(), postImageUrl);
       if (result.error) toast(result.error, "error");
       else if (result.post) {
-        toast("Update published", "success");
+        toast(t("Update published"), "success");
         setPostBody("");
         setPostImageUrl(null);
         setPosts((prev) => [result.post!, ...prev]);
@@ -374,7 +376,7 @@ export function ProjectDetailScreen({
       if (result.error) toast(result.error, "error");
       else if (result.url) {
         setPostImageUrl(result.url);
-        toast("Image attached", "success");
+        toast(t("Image attached"), "success");
       }
     });
   };
@@ -392,7 +394,7 @@ export function ProjectDetailScreen({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Project updated", "success");
+        toast(t("Project updated"), "success");
         setEditOpen(false);
         router.refresh();
         void syncFromServer();
@@ -410,7 +412,7 @@ export function ProjectDetailScreen({
         toast(result.error, "error");
         setStatus(previousStatus);
       } else {
-        toast("Status updated", "success");
+        toast(t("Status updated"), "success");
         router.refresh();
       }
     });
@@ -419,7 +421,7 @@ export function ProjectDetailScreen({
   const handleEnableFunding = (formData: FormData) => {
     const goal = parseFloat(formData.get("goal") as string);
     if (Number.isNaN(goal) || goal < 5) {
-      toast("Enter a valid funding goal of at least $5", "error");
+      toast(t("Enter a valid funding goal of at least $5"), "error");
       return;
     }
     const cents = Math.round(goal * 100);
@@ -427,7 +429,7 @@ export function ProjectDetailScreen({
       const result = await enableProjectFunding(project.id, cents);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Funding enabled", "success");
+        toast(t("Funding enabled"), "success");
         setFundOpen(false);
         setFundingEnabled(true);
         router.refresh();
@@ -439,14 +441,14 @@ export function ProjectDetailScreen({
   return (
     <>
       <FeatureScreen
-        label="Project"
+        label={t("Project")}
         title={project.name}
         description={project.description ?? undefined}
         action={
           <Link href="/projects">
             <Button variant="ghost" className="w-full sm:w-auto">
               <ArrowLeft className="h-4 w-4" aria-hidden />
-              All projects
+              {t("All projects")}
             </Button>
           </Link>
         }
@@ -475,25 +477,25 @@ export function ProjectDetailScreen({
                         {membership.role}
                       </Badge>
                     )}
-                    {!membership && <Badge variant="outline">Visitor</Badge>}
-                    {fundingEnabled && <Badge variant="brand">Funding</Badge>}
+                    {!membership && <Badge variant="outline">{t("Visitor")}</Badge>}
+                    {fundingEnabled && <Badge variant="brand">{t("Funding")}</Badge>}
                     <Link href={`/community/${community.slug}`}>
                       <Badge variant="outline">{community.name}</Badge>
                     </Link>
                   </div>
                   <p className="mt-2 text-caption text-fg-muted">
                     {memberCount} member{memberCount === 1 ? "" : "s"}
-                    {owner && <> · Owned by {owner.full_name ?? "Builder"}</>}
+                    {owner && <>{" "}{t("· Owned by")}{" "}{owner.full_name ?? t("Builder")}</>}
                     {project.deadline && (
-                      <> · Due {new Date(project.deadline).toLocaleDateString()}</>
+                      <>{" "}{t("· Due")}{" "}{new Date(project.deadline).toLocaleDateString()}</>
                     )}
                   </p>
                   <ProgressBar value={progress} animate={false} className="mt-4 max-w-sm" />
                   {fundingEnabled && project.funding_goal_cents && (
                     <div className="mt-3 max-w-xs space-y-1">
                       <div className="flex justify-between text-xs text-fg-muted">
-                        <span>Raised {formatCents(project.funding_raised_cents ?? 0)}</span>
-                        <span>Goal {formatCents(project.funding_goal_cents)}</span>
+                        <span>{t("Raised")}{" "}{formatCents(project.funding_raised_cents ?? 0)}</span>
+                        <span>{t("Goal")}{" "}{formatCents(project.funding_goal_cents)}</span>
                       </div>
                       <ProgressBar value={fundingProgress} animate={false} />
                     </div>
@@ -505,7 +507,7 @@ export function ProjectDetailScreen({
                 {isOwner && (
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm" variant="secondary" onClick={() => setEditOpen(true)}>
-                      Edit details
+                      {t("Edit details")}
                     </Button>
                     {statusOptions.map((option) => (
                       <Button
@@ -523,13 +525,13 @@ export function ProjectDetailScreen({
                 <div className="flex flex-wrap gap-2">
                   {!isMember && isCommunityMember && (
                     <Button disabled={isPending} onClick={handleJoin} className="w-full sm:w-auto">
-                      Join project
+                      {t("Join project")}
                     </Button>
                   )}
                   {!isMember && !isCommunityMember && (
                     <Link href={`/community/${community.slug}`} className="w-full sm:w-auto">
                       <Button variant="brand" className="w-full sm:w-auto">
-                        Join {community.name} first
+                        {t("Join")}{" "}{community.name} first
                       </Button>
                     </Link>
                   )}
@@ -540,7 +542,7 @@ export function ProjectDetailScreen({
                       onClick={handleLeave}
                       className="w-full sm:w-auto"
                     >
-                      Leave
+                      {t("Leave")}
                     </Button>
                   )}
                   {isOwner && !fundingEnabled && (
@@ -550,7 +552,7 @@ export function ProjectDetailScreen({
                       onClick={() => setFundOpen(true)}
                       className="w-full sm:w-auto"
                     >
-                      Enable funding
+                      {t("Enable funding")}
                     </Button>
                   )}
                   {!isOwner && fundingEnabled && (
@@ -561,7 +563,7 @@ export function ProjectDetailScreen({
                       className="w-full sm:w-auto"
                     >
                       <DollarSign className="h-4 w-4" aria-hidden />
-                      Back project
+                      {t("Back project")}
                     </Button>
                   )}
                 </div>
@@ -571,7 +573,7 @@ export function ProjectDetailScreen({
         </Card>
 
         {isMember && (
-          <SegmentErrorBoundary title="Copilot unavailable">
+          <SegmentErrorBoundary title={t("Copilot unavailable")}>
             <CopilotPanel
               contextType="project"
               contextId={project.id}
@@ -589,10 +591,10 @@ export function ProjectDetailScreen({
             className="flex flex-col gap-2 rounded-2xl border border-brand/15 bg-brand/[0.04] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <div>
-              <p className="text-sm font-medium text-fg-primary">You are viewing this project as a visitor</p>
+              <p className="text-sm font-medium text-fg-primary">{t("You are viewing this project as a visitor")}</p>
               <p className="mt-0.5 text-caption text-fg-muted">
                 {isCommunityMember
-                  ? "Join the project to collaborate on tasks, files, discussions, and goals."
+                  ? t("Join the project to collaborate on tasks, files, discussions, and goals.")
                   : `Join ${community.name} first, then return to become a project member.`}
               </p>
             </div>
@@ -601,7 +603,7 @@ export function ProjectDetailScreen({
               onClick={isCommunityMember ? handleJoin : undefined}
               className="shrink-0 text-xs font-semibold text-brand hover:underline focus-ring"
             >
-              {isCommunityMember ? "Join project" : `Open ${community.name}`} →
+              {isCommunityMember ? t("Join project") : `Open ${community.name}`} →
             </Link>
           </div>
         )}
@@ -610,14 +612,14 @@ export function ProjectDetailScreen({
           <div className="min-w-max">
             <Tabs
               tabs={[
-                { id: "overview", label: "Overview" },
-                { id: "activity", label: "Activity", count: workspace.activity.length },
-                { id: "tasks", label: "Tasks", count: workspace.tasks.length },
-                { id: "members", label: "Members", count: memberCount },
-                { id: "files", label: "Files", count: workspace.files.length },
-                { id: "discussions", label: "Discussions", count: workspace.discussions.length },
-                { id: "goals", label: "Goals", count: workspace.goals.length },
-                { id: "analytics", label: "Analytics" },
+                { id: "overview", label: t("Overview") },
+                { id: "activity", label: t("Activity"), count: workspace.activity.length },
+                { id: "tasks", label: t("Tasks"), count: workspace.tasks.length },
+                { id: "members", label: t("Members"), count: memberCount },
+                { id: "files", label: t("Files"), count: workspace.files.length },
+                { id: "discussions", label: t("Discussions"), count: workspace.discussions.length },
+                { id: "goals", label: t("Goals"), count: workspace.goals.length },
+                { id: "analytics", label: t("Analytics") },
               ]}
               active={tab}
               onChange={setTab}
@@ -710,12 +712,12 @@ export function ProjectDetailScreen({
       <Modal
         open={fundOpen}
         onClose={() => setFundOpen(false)}
-        title="Enable project funding"
-        description="Set a funding goal and accept contributions via Stripe."
+        title={t("Enable project funding")}
+        description={t("Set a funding goal and accept contributions via Stripe.")}
       >
         <form action={handleEnableFunding} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="detail-funding-goal">Funding goal (USD)</Label>
+            <Label htmlFor="detail-funding-goal">{t("Funding goal (USD)")}</Label>
             <Input
               id="detail-funding-goal"
               name="goal"
@@ -728,10 +730,10 @@ export function ProjectDetailScreen({
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setFundOpen(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" variant="brand" isLoading={isPending}>
-              Enable
+              {t("Enable")}
             </Button>
           </div>
         </form>
@@ -740,12 +742,12 @@ export function ProjectDetailScreen({
       <Modal
         open={editOpen}
         onClose={() => setEditOpen(false)}
-        title="Edit project"
-        description="Update name, description, and deadline."
+        title={t("Edit project")}
+        description={t("Update name, description, and deadline.")}
       >
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="edit-project-name">Name</Label>
+            <Label htmlFor="edit-project-name">{t("Name")}</Label>
             <Input
               id="edit-project-name"
               value={editName}
@@ -753,7 +755,7 @@ export function ProjectDetailScreen({
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="edit-project-description">Description</Label>
+            <Label htmlFor="edit-project-description">{t("Description")}</Label>
             <Textarea
               id="edit-project-description"
               value={editDescription}
@@ -762,7 +764,7 @@ export function ProjectDetailScreen({
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="edit-project-deadline">Deadline</Label>
+            <Label htmlFor="edit-project-deadline">{t("Deadline")}</Label>
             <Input
               id="edit-project-deadline"
               type="date"
@@ -772,10 +774,10 @@ export function ProjectDetailScreen({
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setEditOpen(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button variant="brand" isLoading={isPending} onClick={handleSaveProjectEdit}>
-              Save changes
+              {t("Save changes")}
             </Button>
           </div>
         </div>

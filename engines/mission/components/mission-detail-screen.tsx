@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { completeDailyMission, joinDailyMission } from "@/lib/actions/mission-engine";
 import type { DailyMissionDetailData } from "@/engines/mission/types";
 import {
@@ -34,6 +35,7 @@ const statusVariant: Record<string, "brand" | "outline" | "default"> = {
 };
 
 export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -56,7 +58,7 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
       const result = await completeDailyMission(mission.id);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Mission complete", "success");
+        toast(t("Mission complete"), "success");
         router.refresh();
       }
     });
@@ -67,7 +69,7 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
       const result = await joinDailyMission(mission.id);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Joined mission", "success");
+        toast(t("Joined mission"), "success");
         router.refresh();
       }
     });
@@ -75,14 +77,14 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
 
   return (
     <FeatureScreen
-      label="Mission"
+      label={t("Mission")}
       title={mission.title}
       description={mission.description ?? undefined}
       action={
         <Link href="/dashboard">
           <Button variant="ghost">
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            Back to dashboard
+            {t("Back to dashboard")}
           </Button>
         </Link>
       }
@@ -106,14 +108,13 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
 
               <div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-fg-muted">Progress</span>
+                  <span className="text-fg-muted">{t("Progress")}</span>
                   <span className="font-medium tabular-nums">{progress.percent}%</span>
                 </div>
                 <ProgressBar value={progress.percent} className="mt-2" />
                 {progress.milestonesTotal > 0 && (
                   <p className="mt-2 text-caption text-fg-muted">
-                    {progress.milestonesCompleted} of {progress.milestonesTotal} life mission
-                    milestones complete
+                    {progress.milestonesCompleted} of {progress.milestonesTotal}{" "}{t("life mission milestones complete")}
                   </p>
                 )}
               </div>
@@ -122,21 +123,21 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
                 {isOwner && mission.status === "pending" && (
                   <Button variant="brand" disabled={isPending} onClick={handleComplete}>
                     <Check className="h-4 w-4" aria-hidden />
-                    Mark complete
+                    {t("Mark complete")}
                   </Button>
                 )}
                 {!isParticipant && (
                   <Button variant="brand" disabled={isPending} onClick={handleJoin}>
                     <Users className="h-4 w-4" aria-hidden />
-                    Join mission
+                    {t("Join mission")}
                   </Button>
                 )}
                 {isParticipant && !isOwner && (
-                  <Badge variant="brand">You joined this mission</Badge>
+                  <Badge variant="brand">{t("You joined this mission")}</Badge>
                 )}
                 {mission.action_href && mission.action_href !== `/missions/${mission.id}` && (
                   <Link href={mission.action_href}>
-                    <Button variant="outline">Go to action</Button>
+                    <Button variant="outline">{t("Go to action")}</Button>
                   </Link>
                 )}
               </div>
@@ -147,14 +148,14 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
             <CardContent className="pt-6">
               <div className="mb-4 flex items-center gap-2">
                 <Target className="h-5 w-5 text-brand" aria-hidden />
-                <h2 className="text-sm font-semibold text-fg-primary">Objectives</h2>
+                <h2 className="text-sm font-semibold text-fg-primary">{t("Objectives")}</h2>
               </div>
 
               {objectives.length === 0 ? (
                 <EmptyState
                   icon={Target}
-                  title="No objectives yet"
-                  description="The mission owner has not defined life mission milestones. Objectives appear from their primary mission."
+                  title={t("No objectives yet")}
+                  description={t("The mission owner has not defined life mission milestones. Objectives appear from their primary mission.")}
                   className="border-0 bg-transparent py-6"
                 />
               ) : (
@@ -176,7 +177,7 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
                         )}
                         {objective.targetDate && (
                           <p className="mt-1 text-micro text-fg-faint">
-                            Target {new Date(objective.targetDate).toLocaleDateString()}
+                            {t("Target")}{" "}{new Date(objective.targetDate).toLocaleDateString()}
                           </p>
                         )}
                       </div>
@@ -193,12 +194,12 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
             <CardContent className="pt-6">
               <div className="mb-4 flex items-center gap-2">
                 <Award className="h-5 w-5 text-brand" aria-hidden />
-                <h2 className="text-sm font-semibold text-fg-primary">Rewards</h2>
+                <h2 className="text-sm font-semibold text-fg-primary">{t("Rewards")}</h2>
               </div>
               <p className="text-3xl font-semibold tabular-nums text-brand">
                 +{rewards.impactPoints}
               </p>
-              <p className="mt-1 text-caption">Impact points on completion</p>
+              <p className="mt-1 text-caption">{t("Impact points on completion")}</p>
             </CardContent>
           </Card>
 
@@ -207,7 +208,7 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Users className="h-5 w-5 text-brand" aria-hidden />
-                  <h2 className="text-sm font-semibold text-fg-primary">Participants</h2>
+                  <h2 className="text-sm font-semibold text-fg-primary">{t("Participants")}</h2>
                 </div>
                 <span className="text-caption text-fg-muted">{participants.length}</span>
               </div>
@@ -222,7 +223,7 @@ export function MissionDetailScreen({ data }: { data: DailyMissionDetailData }) 
                     />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium text-fg-primary">
-                        {participant.fullName ?? "Builder"}
+                        {participant.fullName ?? t("Builder")}
                       </p>
                       <p className="text-micro capitalize text-fg-muted">{participant.role}</p>
                     </div>

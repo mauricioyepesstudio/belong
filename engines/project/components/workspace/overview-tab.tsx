@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ProjectDetail } from "@/lib/core";
 import { Badge, Button, Card, CardContent, ProgressBar } from "@/systems/design-system";
 import {
@@ -24,6 +25,7 @@ export function ProjectOverviewTab({
   isMember: boolean;
   onNavigate: (destination: ContributionDestination) => void;
 }) {
+  const t = useT();
   const { project, owner, workspace } = data;
   const { mission, milestones, impactGenerated } = workspace;
   const openTasks = workspace.tasks.filter((task) => task.status !== "done").length;
@@ -32,25 +34,25 @@ export function ProjectOverviewTab({
     {
       destination: "tasks" as const,
       icon: ListChecks,
-      label: openTasks > 0 ? `${openTasks} open task${openTasks === 1 ? "" : "s"}` : "Create the first task",
+      label: openTasks > 0 ? `${openTasks} open task${openTasks === 1 ? "" : "s"}` : t("Create the first task"),
       detail: "Choose work and move it forward",
     },
     {
       destination: "discussions" as const,
       icon: MessageSquare,
-      label: workspace.discussions.length > 0 ? "Join the discussion" : "Start a discussion",
+      label: workspace.discussions.length > 0 ? t("Join the discussion") : t("Start a discussion"),
       detail: "Align decisions with the team",
     },
     {
       destination: "activity" as const,
       icon: Radio,
-      label: "Share an update",
+      label: t("Share an update"),
       detail: "Make progress visible",
     },
     {
       destination: "files" as const,
       icon: FileUp,
-      label: workspace.files.length > 0 ? "Open shared files" : "Upload a resource",
+      label: workspace.files.length > 0 ? t("Open shared files") : t("Upload a resource"),
       detail: "Contribute an asset or document",
     },
   ];
@@ -62,10 +64,10 @@ export function ProjectOverviewTab({
           <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand/10 blur-3xl" aria-hidden />
           <CardContent className="relative pt-6">
             <div className="max-w-2xl">
-              <p className="text-micro font-semibold uppercase tracking-[0.18em] text-brand">Contribution launchpad</p>
-              <h3 className="mt-2 text-lg font-semibold text-fg-primary">Move this project forward</h3>
+              <p className="text-micro font-semibold uppercase tracking-[0.18em] text-brand">{t("Contribution launchpad")}</p>
+              <h3 className="mt-2 text-lg font-semibold text-fg-primary">{t("Move this project forward")}</h3>
               <p className="mt-1 text-sm text-fg-muted">
-                Pick one meaningful action. Every task, discussion, update, and shared resource becomes visible team progress.
+                {t("Pick one meaningful action. Every task, discussion, update, and shared resource becomes visible team progress.")}
               </p>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -93,19 +95,19 @@ export function ProjectOverviewTab({
 
       <Card>
         <CardContent className="space-y-4 pt-6">
-          <h3 className="text-sm font-medium text-fg-muted">Description</h3>
+          <h3 className="text-sm font-medium text-fg-muted">{t("Description")}</h3>
           <p className="text-body text-fg-secondary">
-            {project.description ?? "No description yet."}
+            {project.description ?? t("No description yet.")}
           </p>
           <div className="border-t border-border-subtle pt-4">
-            <p className="text-caption text-fg-muted">Owner</p>
-            <p className="mt-1 font-medium text-fg-primary">{owner.full_name ?? "Builder"}</p>
+            <p className="text-caption text-fg-muted">{t("Owner")}</p>
+            <p className="mt-1 font-medium text-fg-primary">{owner.full_name ?? t("Builder")}</p>
           </div>
           <ProgressBar value={project.progress} />
           <div className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-brand" aria-hidden />
             <span className="text-sm text-fg-secondary">
-              Reputation contribution: <strong className="text-brand">+{impactGenerated}</strong> impact
+              {t("Reputation contribution:")}{" "}<strong className="text-brand">+{impactGenerated}</strong> impact
             </span>
           </div>
         </CardContent>
@@ -115,7 +117,7 @@ export function ProjectOverviewTab({
         <CardContent className="space-y-4 pt-6">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-brand" aria-hidden />
-            <h3 className="text-sm font-medium text-fg-muted">Linked mission</h3>
+            <h3 className="text-sm font-medium text-fg-muted">{t("Linked mission")}</h3>
           </div>
           {mission ? (
             <>
@@ -125,11 +127,11 @@ export function ProjectOverviewTab({
               )}
               <Badge variant="outline" className="capitalize">{mission.state}</Badge>
               <Link href="/settings?tab=profile" className="text-sm text-brand hover:underline">
-                Edit life mission →
+                {t("Edit life mission →")}
               </Link>
             </>
           ) : (
-            <p className="text-caption">No life mission linked. Owner can define one on the dashboard.</p>
+            <p className="text-caption">{t("No life mission linked. Owner can define one on the dashboard.")}</p>
           )}
         </CardContent>
       </Card>
@@ -138,10 +140,10 @@ export function ProjectOverviewTab({
         <CardContent className="pt-6">
           <div className="mb-4 flex items-center gap-2">
             <Trophy className="h-4 w-4 text-brand" aria-hidden />
-            <h3 className="text-sm font-medium text-fg-muted">Milestones</h3>
+            <h3 className="text-sm font-medium text-fg-muted">{t("Milestones")}</h3>
           </div>
           {milestones.length === 0 ? (
-            <p className="text-caption">No milestones yet. Add them from project settings or ask the owner.</p>
+            <p className="text-caption">{t("No milestones yet. Add them from project settings or ask the owner.")}</p>
           ) : (
             <ul className="divide-y divide-border-subtle">
               {milestones.map((m) => (
@@ -152,11 +154,11 @@ export function ProjectOverviewTab({
                     </p>
                     {m.targetDate && (
                       <p className="text-micro text-fg-faint">
-                        Target {new Date(m.targetDate).toLocaleDateString()}
+                        {t("Target")}{" "}{new Date(m.targetDate).toLocaleDateString()}
                       </p>
                     )}
                   </div>
-                  {m.completedAt && <Badge variant="success">Done</Badge>}
+                  {m.completedAt && <Badge variant="success">{t("Done")}</Badge>}
                 </li>
               ))}
             </ul>

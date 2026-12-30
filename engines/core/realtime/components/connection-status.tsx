@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useConnectionStatus } from "../hooks/use-connection-status";
 import { cn } from "@/lib/utils";
 import { Wifi, WifiOff } from "lucide-react";
@@ -29,6 +30,7 @@ const stateConfig = {
 
 export function ConnectionStatus({ className }: { className?: string }) {
   const state = useConnectionStatus();
+  const t = useT();
   const config = stateConfig[state];
   const Icon = config.icon;
 
@@ -39,10 +41,10 @@ export function ConnectionStatus({ className }: { className?: string }) {
         config.className,
         className
       )}
-      title={`Realtime ${config.label.toLowerCase()}`}
+      title={t(config.label)}
     >
       <Icon className="h-3 w-3" aria-hidden />
-      {config.label}
+      {t(config.label)}
     </span>
   );
 }

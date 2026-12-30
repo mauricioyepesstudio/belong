@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { SocialFeedPage, SocialPost, SocialPublishingContext } from "@/engines/social";
 import { Button } from "@/systems/design-system";
 import { Compass, RefreshCw, Users } from "lucide-react";
@@ -37,6 +38,7 @@ export function SocialFeed({
    */
   fetchNextPage?: (cursor: string) => Promise<FetchNextPageResult>;
 }) {
+  const t = useT();
   const [prevPage, setPrevPage] = useState(page);
   const [posts, setPosts] = useState<SocialPost[]>(page.posts);
   const [nextCursor, setNextCursor] = useState(page.nextCursor);
@@ -83,7 +85,7 @@ export function SocialFeed({
       .then((result) => {
         const nextPage = result.page;
         if (result.error || !nextPage) {
-          setLoadError(result.error ?? "Could not load more posts.");
+          setLoadError(result.error ?? t("Could not load more posts."));
           return;
         }
         setPosts((value) => {
@@ -98,7 +100,7 @@ export function SocialFeed({
         loadingRef.current = false;
         setLoadingMore(false);
       });
-  }, [fetchNextPage, nextCursor]);
+  }, [fetchNextPage, nextCursor, t]);
 
   useEffect(() => {
     if (!fetchNextPage || !nextCursor) return;
@@ -122,19 +124,19 @@ export function SocialFeed({
         <div className="rounded-[22px] border border-white/8 bg-white/[0.025] px-5 py-12 text-center">
           <p className="text-lg font-semibold text-fg-primary">{emptyTitle}</p>
           <p className="mx-auto mt-2 max-w-md text-sm text-fg-muted">
-            Connect with purposeful people and join communities to shape what appears here.
+            {t("Connect with purposeful people and join communities to shape what appears here.")}
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <Link href="/people/discover">
               <Button variant="brand">
                 <Users className="h-4 w-4" aria-hidden />
-                Discover people
+                {t("Discover people")}
               </Button>
             </Link>
             <Link href="/community">
               <Button variant="secondary">
                 <Compass className="h-4 w-4" aria-hidden />
-                Join a community
+                {t("Join a community")}
               </Button>
             </Link>
           </div>
@@ -170,7 +172,7 @@ export function SocialFeed({
                 onClick={loadMore}
                 className="underline underline-offset-2 focus-ring"
               >
-                Retry
+                {t("Retry")}
               </button>
             </div>
           )}
@@ -184,7 +186,7 @@ export function SocialFeed({
               {loadingMore ? (
                 <>
                   <RefreshCw className="h-4 w-4 animate-spin" aria-hidden />
-                  Loading...
+                  {t("Loading...")}
                 </>
               ) : (
                 "Load more"
@@ -194,7 +196,7 @@ export function SocialFeed({
             <Link
               href={`${loadMoreHref}${loadMoreHref.includes("?") ? "&" : "?"}cursor=${encodeURIComponent(nextCursor)}`}
             >
-              <Button variant="secondary">Load more</Button>
+              <Button variant="secondary">{t("Load more")}</Button>
             </Link>
           )}
         </div>

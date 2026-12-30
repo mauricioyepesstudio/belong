@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { createDonationCheckout } from "@/lib/actions/billing";
 import {
   Button,
@@ -31,6 +32,7 @@ export function PayModal({
   recipientName,
   mode = "donation",
 }: PayModalProps) {
+  const t = useT();
   const { toast } = useToast();
   const [amount, setAmount] = useState("10");
   const [kind, setKind] = useState<"donation" | "creator_tip">(
@@ -47,7 +49,7 @@ export function PayModal({
     e.preventDefault();
     const dollars = parseFloat(amount);
     if (Number.isNaN(dollars) || dollars <= 0) {
-      toast("Enter a valid amount", "error");
+      toast(t("Enter a valid amount"), "error");
       return;
     }
     const cents = Math.round(dollars * 100);
@@ -64,13 +66,13 @@ export function PayModal({
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={title} description="Secure payment via Stripe.">
+    <Modal open={open} onClose={onClose} title={title} description={t("Secure payment via Stripe.")}>
       <form onSubmit={handleSubmit} className="space-y-4">
         {mode === "donation" && (
           <Tabs
             tabs={[
-              { id: "donation", label: "Donate" },
-              { id: "creator_tip", label: "Tip" },
+              { id: "donation", label: t("Donate") },
+              { id: "creator_tip", label: t("Tip") },
             ]}
             active={kind}
             onChange={(id) => setKind(id as "donation" | "creator_tip")}
@@ -92,7 +94,7 @@ export function PayModal({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="amount">Amount (USD)</Label>
+          <Label htmlFor="amount">{t("Amount (USD)")}</Label>
           <Input
             id="amount"
             type="number"
@@ -106,10 +108,10 @@ export function PayModal({
 
         <div className="flex justify-end gap-2 pt-2">
           <Button type="button" variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" variant="brand" isLoading={isPending}>
-            Continue to checkout
+            {t("Continue to checkout")}
           </Button>
         </div>
       </form>

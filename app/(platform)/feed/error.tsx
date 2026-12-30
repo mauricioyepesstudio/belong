@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { ErrorFallback } from "@/components/error/error-fallback";
 
 export default function FeedError({
@@ -9,11 +10,12 @@ export default function FeedError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useT();
   return (
     <ErrorFallback
       error={error}
       reset={reset}
-      title="Could not load the feed"
+      title={t("Could not load the feed")}
     />
   );
 }

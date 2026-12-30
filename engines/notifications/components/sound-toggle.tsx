@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { isSoundMuted, PREFERENCES_EVENT, toggleSoundMuted } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import { Volume2, VolumeX } from "lucide-react";
@@ -25,6 +26,7 @@ function getServerSnapshot() {
 // event (e.g. if toggled from another tab/component) without hydration
 // mismatches — server snapshot is always "unmuted".
 export function SoundToggle({ className }: SoundToggleProps) {
+  const t = useT();
   const muted = useSyncExternalStore(subscribe, isSoundMuted, getServerSnapshot);
   const handleToggle = useCallback(() => {
     toggleSoundMuted();
@@ -38,9 +40,9 @@ export function SoundToggle({ className }: SoundToggleProps) {
         "flex h-7 w-7 items-center justify-center rounded-lg text-fg-faint transition-colors hover:bg-bg-hover hover:text-fg-secondary",
         className
       )}
-      aria-label={muted ? "Unmute notification sounds" : "Mute notification sounds"}
+      aria-label={muted ? t("Unmute notification sounds") : t("Mute notification sounds")}
       aria-pressed={muted}
-      title={muted ? "Sound off" : "Sound on"}
+      title={muted ? t("Sound off") : t("Sound on")}
     >
       {muted ? <VolumeX className="h-3.5 w-3.5" aria-hidden /> : <Volume2 className="h-3.5 w-3.5" aria-hidden />}
     </button>

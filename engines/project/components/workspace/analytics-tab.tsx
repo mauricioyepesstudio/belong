@@ -1,37 +1,39 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ProjectAnalytics } from "@/lib/core/project-workspace";
 import { Card, CardContent, ProgressBar } from "@/systems/design-system";
 import { Activity, CheckCircle2, Target, TrendingUp, Users } from "lucide-react";
 
 export function ProjectAnalyticsTab({ analytics }: { analytics: ProjectAnalytics }) {
+  const t = useT();
   const stats = [
     {
-      label: "Project health",
+      label: t("Project health"),
       value: `${analytics.healthScore}%`,
       icon: Activity,
       detail: "Composite score from progress, tasks, team, and impact",
     },
     {
-      label: "Completed tasks",
+      label: t("Completed tasks"),
       value: `${analytics.completedTasks}/${analytics.totalTasks}`,
       icon: CheckCircle2,
       detail: "Tasks moved to Done",
     },
     {
-      label: "Mission score",
+      label: t("Mission score"),
       value: `${analytics.missionScore}%`,
       icon: Target,
       detail: "Alignment with life mission",
     },
     {
-      label: "Team participation",
+      label: t("Team participation"),
       value: `${analytics.teamParticipation}%`,
       icon: Users,
       detail: "Members active in project activity",
     },
     {
-      label: "Impact generated",
+      label: t("Impact generated"),
       value: String(analytics.impactGenerated),
       icon: TrendingUp,
       detail: "Total impact points from project events",
@@ -60,7 +62,7 @@ export function ProjectAnalyticsTab({ analytics }: { analytics: ProjectAnalytics
 
       <Card>
         <CardContent className="pt-6">
-          <h3 className="text-sm font-medium text-fg-muted">Tasks by status</h3>
+          <h3 className="text-sm font-medium text-fg-muted">{t("Tasks by status")}</h3>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(
               [

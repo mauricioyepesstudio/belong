@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ProjectActivityItem } from "@/lib/core/project-workspace";
 import { EmptyState, Card, CardContent } from "@/systems/design-system";
 import { formatDistanceToNow } from "@/lib/format";
@@ -35,12 +36,13 @@ export function ProjectActivityTab({
   activity: ProjectActivityItem[];
   postsCount: number;
 }) {
+  const t = useT();
   if (activity.length === 0 && postsCount === 0) {
     return (
       <EmptyState
         icon={Activity}
-        title="No activity yet"
-        description="Tasks, members, files, and goals will appear here as the team works."
+        title={t("No activity yet")}
+        description={t("Tasks, members, files, and goals will appear here as the team works.")}
         className="mt-6 py-10"
       />
     );
@@ -59,7 +61,7 @@ export function ProjectActivityTab({
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-fg-primary">{item.title}</p>
                 <p className="mt-0.5 text-caption capitalize">
-                  {item.actorName ?? "System"} · {item.activityType.replace(/_/g, " ")} ·{" "}
+                  {item.actorName ?? t("System")} · {item.activityType.replace(/_/g, " ")} ·{" "}
                   {formatDistanceToNow(item.createdAt)}
                 </p>
               </div>

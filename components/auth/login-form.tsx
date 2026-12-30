@@ -26,7 +26,7 @@ export default function LoginForm() {
   const displayedError =
     error ||
     (authError
-      ? errorDescription ?? AUTH_ERRORS[authError] ?? t("Sign in failed. Please try again.")
+      ? errorDescription ?? (AUTH_ERRORS[authError] ? t(AUTH_ERRORS[authError]) : undefined) ?? t("Sign in failed. Please try again.")
       : "");
 
   const handleSubmit = (formData: FormData) => {

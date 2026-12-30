@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   markAllNotificationsRead,
   markNotificationRead,
@@ -31,6 +32,7 @@ export function NotificationsView({
   notifications: Notification[];
   userId: string;
 }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [items, setItems] = useState(initial);
@@ -63,7 +65,7 @@ export function NotificationsView({
       setItems((prev) =>
         prev.map((n) => ({ ...n, read_at: n.read_at ?? new Date().toISOString() }))
       );
-      toast("All notifications marked as read", "success");
+      toast(t("All notifications marked as read"), "success");
       router.refresh();
     });
   };
@@ -95,41 +97,41 @@ export function NotificationsView({
 
   const emptyTitle =
     items.length === 0
-      ? "No notifications yet"
+      ? t("No notifications yet")
       : tab === "unread"
-        ? "You're all caught up"
-        : "All caught up";
+        ? t("You're all caught up")
+        : t("All caught up");
 
   const emptyDescription =
     items.length === 0
-      ? "Join a community or complete a mission — activity will show up here."
+      ? t("Join a community or complete a mission — activity will show up here.")
       : tab === "unread"
-        ? "You have no unread notifications."
-        : "Platform activity will appear here as you build.";
+        ? t("You have no unread notifications.")
+        : t("Platform activity will appear here as you build.");
 
   const emptyAction =
     items.length === 0
-      ? { label: "Explore communities", href: "/community" as const }
+      ? { label: t("Explore communities"), href: "/community" as const }
       : tab === "unread" && items.length > 0
-        ? { label: "View all notifications", onClick: () => setTab("all") }
+        ? { label: t("View all notifications"), onClick: () => setTab("all") }
         : undefined;
 
   return (
     <FeatureScreen
-      label="Notifications"
-      title="Notifications"
+      label={t("Notifications")}
+      title={t("Notifications")}
       description={`${items.length} total · ${unread} unread`}
       action={
         <Button variant="secondary" size="sm" onClick={markAll} disabled={unread === 0 || isPending}>
-          Mark all read
+          {t("Mark all read")}
         </Button>
       }
       toolbar={
         <Tabs
           className="w-fit"
           tabs={[
-            { id: "all", label: "All", count: items.length },
-            { id: "unread", label: "Unread", count: unread },
+            { id: "all", label: t("All"), count: items.length },
+            { id: "unread", label: t("Unread"), count: unread },
           ]}
           active={tab}
           onChange={setTab}

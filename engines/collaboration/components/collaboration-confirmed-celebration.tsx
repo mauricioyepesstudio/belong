@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { cn } from "@/lib/utils";
 import { formatInitials } from "@/lib/format";
 import { Avatar, Button } from "@/systems/design-system";
@@ -66,6 +67,7 @@ export function CollaborationConfirmedCelebration({
   partnerAvatarUrl,
   summary,
 }: CollaborationConfirmedCelebrationProps) {
+  const t = useT();
   const titleId = useId();
   const descriptionId = useId();
   const shouldReduceMotion = useReducedMotion();
@@ -167,11 +169,10 @@ export function CollaborationConfirmedCelebration({
 
               <div className="space-y-1.5">
                 <h2 id={titleId} className="text-lg font-semibold tracking-tight text-fg-primary">
-                  You and {partnerName} just made something real.
+                  {t("You and")}{" "}{partnerName}{" "}{t("just made something real.")}
                 </h2>
                 <p id={descriptionId} className="text-sm text-fg-secondary">
-                  This collaboration is confirmed on both sides — a permanent, two-sided
-                  record has just been added to both of your impact passports.
+                  {t("This collaboration is confirmed on both sides — a permanent, two-sided record has just been added to both of your impact passports.")}
                 </p>
               </div>
 
@@ -188,7 +189,7 @@ export function CollaborationConfirmedCelebration({
               </div>
 
               <Button variant="brand" size="lg" className="mt-1 w-full" onClick={onClose}>
-                Nice
+                {t("Nice")}
               </Button>
             </div>
           </motion.div>

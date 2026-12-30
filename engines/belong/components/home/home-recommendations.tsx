@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { OpportunityRecommendations, ScoredRecommendation } from "@/engines/opportunity";
 import { confidenceVariant } from "@/engines/opportunity";
 import { RecommendationDetailsDrawer } from "@/engines/opportunity/components/recommendation-details-drawer";
@@ -55,6 +56,7 @@ function RecommendationCardComponent({
   onDetails: (item: ScoredRecommendation) => void;
   onAccept: (item: ScoredRecommendation) => void;
 }) {
+  const t = useT();
   const avatarUrl = item.meta?.avatarUrl ?? undefined;
   const actionHref = item.meta?.actionHref ?? item.href;
   const actionLabel = item.meta?.actionLabel ?? recommendationActionLabel(item.category);
@@ -93,7 +95,7 @@ function RecommendationCardComponent({
 
           <div className="mt-4 flex flex-wrap gap-2">
             <Button type="button" size="sm" variant="secondary" onClick={() => onDetails(item)}>
-              Details
+              {t("Details")}
             </Button>
             <Link
               href={actionHref}
@@ -131,6 +133,7 @@ export function HomeRecommendations({
   analyticsScreen?: AnalyticsScreenName;
   analyticsSource?: AnalyticsSourceName;
 }) {
+  const t = useT();
   const [selected, setSelected] = useState<ScoredRecommendation | null>(null);
 
   const openRecommendation = (item: ScoredRecommendation) => {
@@ -166,7 +169,7 @@ export function HomeRecommendations({
     return (
       <section aria-labelledby="home-recommendations-heading">
         <div className="mb-3">
-          <p className="text-label">Opportunity graph</p>
+          <p className="text-label">{t("Opportunity graph")}</p>
           <h2 id="home-recommendations-heading" className="text-heading mt-1 text-fg-primary">
             {heading}
           </h2>
@@ -174,13 +177,13 @@ export function HomeRecommendations({
         <GlassCard className="px-6 py-8 text-center">
           <Sparkles className="mx-auto h-8 w-8 text-brand" aria-hidden />
           <p className="mt-3 text-body text-fg-secondary">
-            Add skills and interests in Settings to unlock compatibility-based recommendations.
+            {t("Add skills and interests in Settings to unlock compatibility-based recommendations.")}
           </p>
           <Link
             href="/settings?tab=profile"
             className="mt-4 inline-flex text-sm font-medium text-brand hover:underline"
           >
-            Complete compatibility profile
+            {t("Complete compatibility profile")}
           </Link>
         </GlassCard>
       </section>
@@ -191,7 +194,7 @@ export function HomeRecommendations({
     <>
       <section aria-labelledby="home-recommendations-heading">
         <div className="mb-4">
-          <p className="text-label">Opportunity graph</p>
+          <p className="text-label">{t("Opportunity graph")}</p>
           <h2 id="home-recommendations-heading" className="text-heading mt-1 text-fg-primary">
             {heading}
           </h2>
@@ -227,7 +230,7 @@ export function HomeRecommendations({
                 <div key={key}>
                   <div className="mb-3 flex items-center gap-2">
                     <Icon className="h-4 w-4 text-brand" aria-hidden />
-                    <h3 className="text-sm font-semibold text-fg-primary">{title}</h3>
+                    <h3 className="text-sm font-semibold text-fg-primary">{t(title)}</h3>
                     <Badge variant="outline" className="text-micro">
                       {items.length}
                     </Badge>

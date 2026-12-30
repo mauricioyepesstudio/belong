@@ -7,6 +7,7 @@ const harness = vi.hoisted(() => ({
   create: vi.fn(), toast: vi.fn(), setTasks: vi.fn(), setTitle: vi.fn(),
   tasks: [] as ProjectTask[], title: "  Build prototype  ", pending: undefined as Promise<void> | undefined,
 }));
+vi.mock("@/components/i18n/language", () => ({ useT: () => (text: string) => text }));
 vi.mock("react", async (original) => ({
   ...await original<typeof import("react")>(),
   useState: (initial: unknown) => typeof initial === "function"

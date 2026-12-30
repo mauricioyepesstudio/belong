@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { registerForEvent, unregisterFromEvent } from "@/lib/actions/events";
 import type { EventWithMeta } from "@/engines/events/data";
 import { formatEventDate } from "@/lib/format";
@@ -17,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
 export function EventDetailView({ event }: { event: EventWithMeta }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -28,7 +30,7 @@ export function EventDetailView({ event }: { event: EventWithMeta }) {
         : await registerForEvent(event.id);
       if (result.error) toast(result.error, "error");
       else {
-        toast(event.registered ? "Unregistered" : "Registered", "success");
+        toast(event.registered ? t("Unregistered") : t("Registered"), "success");
         router.refresh();
       }
     });
@@ -36,14 +38,14 @@ export function EventDetailView({ event }: { event: EventWithMeta }) {
 
   return (
     <FeatureScreen
-      label="Event"
+      label={t("Event")}
       title={event.title}
       description={formatEventDate(event.starts_at)}
       action={
         <Link href="/events">
           <Button variant="ghost">
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            All events
+            {t("All events")}
           </Button>
         </Link>
       }
@@ -69,14 +71,14 @@ export function EventDetailView({ event }: { event: EventWithMeta }) {
               {formatEventDate(event.starts_at)}
             </span>
           </div>
-          {event.registered && <Badge variant="brand">You&apos;re registered</Badge>}
+          {event.registered && <Badge variant="brand">{t("You're registered")}</Badge>}
           <Button
             variant={event.registered ? "secondary" : "brand"}
             disabled={isPending}
             isLoading={isPending}
             onClick={toggleRegistration}
           >
-            {event.registered ? "Unregister" : "Register for event"}
+            {event.registered ? t("Unregister") : t("Register for event")}
           </Button>
         </CardContent>
       </Card>

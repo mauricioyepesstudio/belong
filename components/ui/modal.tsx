@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -32,6 +33,7 @@ export function Modal({
   footer,
   size = "md",
 }: ModalProps) {
+  const t = useT();
   const titleId = useId();
   const descriptionId = useId();
 
@@ -84,7 +86,7 @@ export function Modal({
                   </p>
                 )}
               </div>
-              <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close">
+              <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t("Close")}>
                 <X className="h-4 w-4" />
               </Button>
             </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   getRecentNotifications,
   markAllNotificationsRead,
@@ -36,6 +37,7 @@ export function NotificationBell({
   initialUnreadCount = 0,
   className,
 }: NotificationBellProps) {
+  const t = useT();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -92,9 +94,9 @@ export function NotificationBell({
       playSound(sound);
       const href = getNotificationHref(notification.type, notification.metadata);
       toast(
-        notification.body ?? "Open BELONG to view.",
+        notification.body ?? t("Open BELONG to view."),
         "info",
-        { label: "Open", onClick: () => router.push(href) },
+        { label: t("Open"), onClick: () => router.push(href) },
         {
           title: notification.title,
           avatarUrl: typeof metadata.actor_avatar_url === "string" ? metadata.actor_avatar_url : null,
@@ -102,12 +104,12 @@ export function NotificationBell({
         }
       );
       if (preferences.browserEnabled && document.visibilityState !== "visible" && "Notification" in window && Notification.permission === "granted") {
-        const body = notification.type === "message" && !preferences.messagePreview ? "Open BELONG to read this message." : notification.body ?? "Open BELONG to view.";
+        const body = notification.type === "message" && !preferences.messagePreview ? t("Open BELONG to read this message.") : notification.body ?? t("Open BELONG to view.");
         const systemNotification = new Notification(notification.title, { body, tag: notification.id });
         systemNotification.onclick = () => { window.focus(); router.push(href); systemNotification.close(); };
       }
     },
-    [pathname, router, searchParams, toast]
+    [pathname, router, searchParams, toast, t]
   );
 
   useRealtimeNotifications(userId, onRealtime);
@@ -186,7 +188,7 @@ export function NotificationBell({
             className="absolute right-0 top-full z-50 mt-2 w-[min(340px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border bg-bg-overlay shadow-lg"
           >
             <div className="flex items-center justify-between border-b border-border-subtle px-3 py-2.5">
-              <p className="text-[13px] font-semibold text-fg-primary">Notifications</p>
+              <p className="text-[13px] font-semibold text-fg-primary">{t("Notifications")}</p>
               <div className="flex items-center gap-1">
                 <SoundToggle />
                 {unreadCount > 0 && (
@@ -195,7 +197,7 @@ export function NotificationBell({
                     onClick={markAll}
                     className="rounded-lg px-2 py-1 text-[11px] font-medium text-brand transition-colors hover:bg-brand/10"
                   >
-                    Mark all read
+                    {t("Mark all read")}
                   </button>
                 )}
               </div>
@@ -205,7 +207,7 @@ export function NotificationBell({
               {items.length === 0 ? (
                 <div className="px-4 py-8 text-center">
                   <p className="text-[13px] text-fg-muted">
-                    {loaded ? "No notifications yet" : "Loading…"}
+                    {loaded ? t("No notifications yet") : t("Loading…")}
                   </p>
                 </div>
               ) : (
@@ -224,7 +226,7 @@ export function NotificationBell({
               onClick={() => setOpen(false)}
               className="block border-t border-border-subtle px-3 py-2.5 text-center text-[12px] font-medium text-fg-secondary transition-colors hover:bg-bg-hover hover:text-fg-primary"
             >
-              View all notifications
+              {t("View all notifications")}
             </Link>
           </motion.div>
         )}

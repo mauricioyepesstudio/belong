@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { CommunityMember, ProjectMember } from "@/lib/core";
 import { updateProjectMemberRole } from "@/lib/actions/project-workspace";
 import { inviteToProject } from "@/lib/actions/projects";
@@ -35,6 +36,7 @@ export function ProjectMembersTab({
   isOwner: boolean;
   isAdmin: boolean;
 }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [inviteUserId, setInviteUserId] = useState("");
@@ -56,7 +58,7 @@ export function ProjectMembersTab({
       const result = await inviteToProject(projectId, inviteUserId);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Member invited", "success");
+        toast(t("Member invited"), "success");
         setInviteUserId("");
         router.refresh();
       }
@@ -67,7 +69,7 @@ export function ProjectMembersTab({
     startTransition(async () => {
       const result = await updateProjectMemberRole(projectId, userId, role);
       if (result.error) toast(result.error, "error");
-      else toast("Role updated", "success");
+      else toast(t("Role updated"), "success");
     });
   };
 
@@ -76,16 +78,15 @@ export function ProjectMembersTab({
       {canManage && (
         <Card>
           <CardContent className="space-y-3 pt-6">
-            <p className="text-sm font-medium text-fg-primary">Invite from community</p>
+            <p className="text-sm font-medium text-fg-primary">{t("Invite from community")}</p>
             {inviteCandidates.length === 0 ? (
               <p className="text-sm text-fg-secondary">
-                No community members available to invite. Ask builders to join the
-                project&apos;s community first.
+                {t("No community members available to invite. Ask builders to join the project's community first.")}
               </p>
             ) : (
               <>
                 <div className="space-y-2">
-                  <Label htmlFor="invite-member">Community member</Label>
+                  <Label htmlFor="invite-member">{t("Community member")}</Label>
                   <select
                     id="invite-member"
                     value={inviteUserId}
@@ -93,10 +94,10 @@ export function ProjectMembersTab({
                     disabled={isPending}
                     className="w-full rounded-xl border border-border-subtle bg-bg-surface px-3 py-2 text-sm text-fg-primary"
                   >
-                    <option value="">Select a member…</option>
+                    <option value="">{t("Select a member…")}</option>
                     {inviteCandidates.map((m) => (
                       <option key={m.userId} value={m.userId}>
-                        {m.fullName ?? "Builder"}
+                        {m.fullName ?? t("Builder")}
                       </option>
                     ))}
                   </select>
@@ -106,7 +107,7 @@ export function ProjectMembersTab({
                   isLoading={isPending}
                   onClick={handleInvite}
                 >
-                  Add to project
+                  {t("Add to project")}
                 </Button>
               </>
             )}
@@ -115,7 +116,7 @@ export function ProjectMembersTab({
       )}
 
       {members.length === 0 ? (
-        <EmptyState icon={Users} title="No members yet" description="Invite collaborators to get started." />
+        <EmptyState icon={Users} title={t("No members yet")} description={t("Invite collaborators to get started.")} />
       ) : (
         <Card>
           <CardContent className="divide-y divide-border-subtle p-0 pt-2">
@@ -129,7 +130,7 @@ export function ProjectMembersTab({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="truncate font-medium text-fg-primary">
-                        {member.fullName ?? "Builder"}
+                        {member.fullName ?? t("Builder")}
                         {member.userId === currentUserId && (
                           <span className="text-fg-muted"> (you)</span>
                         )}

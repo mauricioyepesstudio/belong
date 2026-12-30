@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Link2Off, Target, Users } from "lucide-react";
@@ -14,6 +15,7 @@ type JoinCirclePageProps = {
 export const metadata: Metadata = { title: "Join a circle" };
 
 export default async function JoinCirclePage({ params }: JoinCirclePageProps) {
+  const t = await getT();
   const { code: rawCode } = await params;
   const code = normalizeCircleInviteCode(rawCode);
   const supabase = await createClient();
@@ -28,9 +30,9 @@ export default async function JoinCirclePage({ params }: JoinCirclePageProps) {
     return (
       <EmptyState
         icon={Link2Off}
-        title="This invite link is not active"
-        description="Ask the person who shared it for a new link."
-        action={{ label: "Go to your circles", href: "/circles" }}
+        title={t("This invite link is not active")}
+        description={t("Ask the person who shared it for a new link.")}
+        action={{ label: t("Go to your circles"), href: "/circles" }}
       />
     );
   }
@@ -46,7 +48,7 @@ export default async function JoinCirclePage({ params }: JoinCirclePageProps) {
 
   return (
     <div className="mx-auto max-w-xl space-y-6">
-      <p className="text-label">You are invited to a circle</p>
+      <p className="text-label">{t("You are invited to a circle")}</p>
       <Card>
         <CardContent className="space-y-4 pt-6">
           <h1 className="text-display text-fg-primary">{preview.name}</h1>
@@ -59,15 +61,15 @@ export default async function JoinCirclePage({ params }: JoinCirclePageProps) {
             {preview.member_count}/{CIRCLE_MAX_MEMBERS} members
           </Badge>
           <p className="text-sm text-fg-muted">
-            A circle is a small group that checks in every week on one shared goal.
+            {t("A circle is a small group that checks in every week on one shared goal.")}
           </p>
           <div className="pt-2">
             {alreadyActive ? (
               <Link href={`/circles/${preview.circle_id}`}>
-                <Button>Open the circle</Button>
+                <Button>{t("Open the circle")}</Button>
               </Link>
             ) : full ? (
-              <p className="text-sm font-medium text-fg-secondary">This circle is full.</p>
+              <p className="text-sm font-medium text-fg-secondary">{t("This circle is full.")}</p>
             ) : (
               <JoinCircleButton code={code} />
             )}

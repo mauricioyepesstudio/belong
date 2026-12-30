@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { CollaborationConfirmedCelebration } from "./collaboration-confirmed-celebration";
 import {
   cancelCollaborationProposal,
@@ -25,6 +26,7 @@ type CollaborationRecordActionsProps =
     };
 
 export function CollaborationRecordActions(props: CollaborationRecordActionsProps) {
+  const t = useT();
   const { recordId } = props;
   const router = useRouter();
   const { toast } = useToast();
@@ -74,7 +76,7 @@ export function CollaborationRecordActions(props: CollaborationRecordActionsProp
         isLoading={isPending}
         onClick={() => run(() => cancelCollaborationProposal(recordId), "Proposal withdrawn")}
       >
-        Withdraw
+        {t("Withdraw")}
       </Button>
     );
   }
@@ -89,7 +91,7 @@ export function CollaborationRecordActions(props: CollaborationRecordActionsProp
           isLoading={isPending}
           onClick={handleConfirm}
         >
-          Confirm
+          {t("Confirm")}
         </Button>
         <Button
           variant="ghost"
@@ -97,7 +99,7 @@ export function CollaborationRecordActions(props: CollaborationRecordActionsProp
           disabled={isPending}
           onClick={() => run(() => declineCollaboration(recordId), "Collaboration declined")}
         >
-          Decline
+          {t("Decline")}
         </Button>
       </div>
       <CollaborationConfirmedCelebration

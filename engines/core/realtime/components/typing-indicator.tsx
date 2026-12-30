@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { cn } from "@/lib/utils";
 
 export function TypingIndicator({
@@ -9,9 +10,10 @@ export function TypingIndicator({
   users: { userId: string; fullName: string | null }[];
   className?: string;
 }) {
+  const t = useT();
   if (users.length === 0) return null;
 
-  const names = users.map((u) => u.fullName ?? "Someone");
+  const names = users.map((u) => u.fullName ?? t("Someone"));
   const text =
     names.length === 1
       ? `${names[0]} is typing…`

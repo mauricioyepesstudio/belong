@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import { CollaborationRecordActions } from "@/engines/collaboration/components/collaboration-record-actions";
 import { listMyCollaborations } from "@/engines/impact/passport/data";
 import type { CollaborationRecord } from "@/engines/impact/passport/types";
@@ -12,6 +13,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = { title: "Collaborations" };
 
 export default async function CollaborationsPage() {
+  const t = await getT();
   const supabase = await createClient();
   const profile = await requireProfile();
   const { pendingSent, pendingReceived, confirmed } = await listMyCollaborations(
@@ -21,20 +23,20 @@ export default async function CollaborationsPage() {
 
   return (
     <FeatureScreen
-      label="Impact passport"
-      title="Collaborations"
-      description="Two-sided confirmed records of who you have built with."
+      label={t("Impact passport")}
+      title={t("Collaborations")}
+      description={t("Two-sided confirmed records of who you have built with.")}
     >
       <div className="space-y-8">
         <section className="space-y-3">
           <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-muted">
-            Awaiting your response
+            {t("Awaiting your response")}
           </h2>
           {pendingReceived.length === 0 ? (
             <EmptyState
               icon={Handshake}
-              title="Nothing waiting on you"
-              description="When another builder proposes a collaboration with you, it will show up here to confirm or decline."
+              title={t("Nothing waiting on you")}
+              description={t("When another builder proposes a collaboration with you, it will show up here to confirm or decline.")}
             />
           ) : (
             <div className="space-y-3">
@@ -59,13 +61,13 @@ export default async function CollaborationsPage() {
 
         <section className="space-y-3">
           <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-muted">
-            Pending — sent
+            {t("Pending — sent")}
           </h2>
           {pendingSent.length === 0 ? (
             <EmptyState
               icon={Clock3}
-              title="No pending proposals"
-              description="Collaboration records you propose to other builders will stay here until they respond."
+              title={t("No pending proposals")}
+              description={t("Collaboration records you propose to other builders will stay here until they respond.")}
             />
           ) : (
             <div className="space-y-3">
@@ -80,13 +82,13 @@ export default async function CollaborationsPage() {
 
         <section className="space-y-3">
           <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-muted">
-            Confirmed
+            {t("Confirmed")}
           </h2>
           {confirmed.length === 0 ? (
             <EmptyState
               icon={Check}
-              title="No confirmed collaborations yet"
-              description="Once both people confirm a collaboration, it becomes a permanent part of your impact passport."
+              title={t("No confirmed collaborations yet")}
+              description={t("Once both people confirm a collaboration, it becomes a permanent part of your impact passport.")}
             />
           ) : (
             <div className="space-y-3">

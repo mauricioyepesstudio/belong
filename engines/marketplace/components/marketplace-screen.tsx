@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   archiveListing,
   createListing,
@@ -53,6 +54,7 @@ export function MarketplaceScreen({
   myListings,
   currentUserId,
 }: MarketplaceScreenProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [tab, setTab] = useState("discover");
@@ -129,7 +131,7 @@ export function MarketplaceScreen({
       const result = await uploadListingImage(formData);
       setImageUploading(false);
       if (result.error || !result.imageUrl) {
-        toast(result.error ?? "Could not attach image. You can publish without it.", "error");
+        toast(result.error ?? t("Could not attach image. You can publish without it."), "error");
         return;
       }
       setImageUrl(result.imageUrl);
@@ -149,7 +151,7 @@ export function MarketplaceScreen({
   const handleCreate = (formData: FormData) => {
     const price = parseFloat(formData.get("price") as string);
     if (Number.isNaN(price) || price <= 0) {
-      toast("Enter a valid price", "error");
+      toast(t("Enter a valid price"), "error");
       return;
     }
     const cents = Math.round(price * 100);
@@ -158,11 +160,11 @@ export function MarketplaceScreen({
       return;
     }
     if (imageUploading) {
-      toast("Wait for the image to finish uploading", "error");
+      toast(t("Wait for the image to finish uploading"), "error");
       return;
     }
     if (!newListingCategory) {
-      toast("Choose a category for this resource", "error");
+      toast(t("Choose a category for this resource"), "error");
       return;
     }
 
@@ -177,7 +179,7 @@ export function MarketplaceScreen({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Resource created", "success");
+        toast(t("Resource created"), "success");
         setCreateOpen(false);
         resetImageState();
         setNewListingCategory(null);
@@ -191,7 +193,7 @@ export function MarketplaceScreen({
       const result = await publishListing(listingId);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Resource published", "success");
+        toast(t("Resource published"), "success");
         router.refresh();
       }
     });
@@ -202,7 +204,7 @@ export function MarketplaceScreen({
       const result = await archiveListing(listingId);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Resource archived", "success");
+        toast(t("Resource archived"), "success");
         router.refresh();
       }
     });
@@ -211,21 +213,21 @@ export function MarketplaceScreen({
   return (
     <>
       <FeatureScreen
-        label="Resources"
-        title="Practical support for meaningful work"
-        description="Find services, guidance, tools, and provider-fulfilled resources that help projects and impact move forward."
+        label={t("Resources")}
+        title={t("Practical support for meaningful work")}
+        description={t("Find services, guidance, tools, and provider-fulfilled resources that help projects and impact move forward.")}
         action={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="h-4 w-4" aria-hidden />
-            Offer a resource
+            {t("Offer a resource")}
           </Button>
         }
         toolbar={
           <Tabs
             className="w-fit"
             tabs={[
-              { id: "discover", label: "Discover", count: listings.length },
-              { id: "mine", label: "My resources", count: myActive.length },
+              { id: "discover", label: t("Discover"), count: listings.length },
+              { id: "mine", label: t("My resources"), count: myActive.length },
             ]}
             active={tab}
             onChange={setTab}
@@ -236,9 +238,9 @@ export function MarketplaceScreen({
           listings.length === 0 ? (
             <EmptyState
               icon={BookOpen}
-              title="No resources available yet"
-              description="Be the first to offer practical support to people building with purpose."
-              action={{ label: "Offer a resource", onClick: () => setCreateOpen(true) }}
+              title={t("No resources available yet")}
+              description={t("Be the first to offer practical support to people building with purpose.")}
+              action={{ label: t("Offer a resource"), onClick: () => setCreateOpen(true) }}
             />
           ) : (
             <div className="space-y-5">
@@ -247,12 +249,12 @@ export function MarketplaceScreen({
                 <Input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search resources, services, or providers..."
+                  placeholder={t("Search resources, services, or providers...")}
                   className="pl-10"
-                  aria-label="Search resources"
+                  aria-label={t("Search resources")}
                 />
               </div>
-              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Resource categories">
+              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" aria-label={t("Resource categories")}>
                 {categories.map((item) => (
                   <button
                     key={item}
@@ -271,9 +273,9 @@ export function MarketplaceScreen({
               {visibleListings.length === 0 ? (
                 <EmptyState
                   icon={Search}
-                  title="No resources match"
+                  title={t("No resources match")}
                   description={`Nothing matched "${query}". Try a broader search.`}
-                  action={{ label: "Clear search", onClick: () => setQuery("") }}
+                  action={{ label: t("Clear search"), onClick: () => setQuery("") }}
                 />
               ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -294,13 +296,13 @@ export function MarketplaceScreen({
                     </div>
                     <h3 className="mt-3 text-base font-semibold text-fg-primary">{listing.title}</h3>
                     <p className="mt-2 line-clamp-3 text-sm leading-6 text-fg-muted">
-                      {listing.description ?? "Provider-fulfilled support for purposeful work."}
+                      {listing.description ?? t("Provider-fulfilled support for purposeful work.")}
                     </p>
                     <div className="mt-auto flex items-center gap-2 pt-4">
                       <Avatar src={listing.seller?.avatar_url ?? undefined} fallback={formatInitials(listing.seller?.full_name)} size="sm" />
-                      <p className="min-w-0 flex-1 truncate text-xs text-fg-secondary">{listing.seller?.full_name ?? "BELONG provider"}</p>
+                      <p className="min-w-0 flex-1 truncate text-xs text-fg-secondary">{listing.seller?.full_name ?? t("BELONG provider")}</p>
                       <Link href={`/marketplace/${listing.id}`}>
-                        <Button size="sm" variant="secondary"><ExternalLink className="h-3.5 w-3.5" aria-hidden />View</Button>
+                        <Button size="sm" variant="secondary"><ExternalLink className="h-3.5 w-3.5" aria-hidden />{t("View")}</Button>
                       </Link>
                     </div>
                     {listing.seller_id !== currentUserId && (
@@ -312,13 +314,13 @@ export function MarketplaceScreen({
                         onClick={() => handlePurchase(listing.id)}
                         title={
                           !listing.seller.connect_charges_enabled
-                            ? "This provider is not accepting payments yet"
+                            ? t("This provider is not accepting payments yet")
                             : undefined
                         }
                       >
                         {listing.seller.connect_charges_enabled
-                          ? "Request access"
-                          : "Payments unavailable"}
+                          ? t("Request access")
+                          : t("Payments unavailable")}
                       </Button>
                     )}
                   </CardContent>
@@ -331,9 +333,9 @@ export function MarketplaceScreen({
         ) : myActive.length === 0 ? (
           <EmptyState
             icon={Store}
-            title="No resources offered yet"
-            description="Create an offer for a service, session, tool, or resource you can fulfill directly."
-            action={{ label: "Offer a resource", onClick: () => setCreateOpen(true) }}
+            title={t("No resources offered yet")}
+            description={t("Create an offer for a service, session, tool, or resource you can fulfill directly.")}
+            action={{ label: t("Offer a resource"), onClick: () => setCreateOpen(true) }}
           />
         ) : (
           <div className="space-y-3">
@@ -365,7 +367,7 @@ export function MarketplaceScreen({
                         disabled={isPending}
                         onClick={() => handlePublish(listing.id)}
                       >
-                        Publish
+                        {t("Publish")}
                       </Button>
                     )}
                     {listing.status === "active" && (
@@ -375,7 +377,7 @@ export function MarketplaceScreen({
                         disabled={isPending}
                         onClick={() => handleArchive(listing.id)}
                       >
-                        Archive
+                        {t("Archive")}
                       </Button>
                     )}
                   </div>
@@ -389,25 +391,25 @@ export function MarketplaceScreen({
       <Modal
         open={createOpen}
         onClose={closeCreateModal}
-        title="Offer a resource"
-        description="Describe the practical support you can provide and how it helps people move meaningful work forward."
+        title={t("Offer a resource")}
+        description={t("Describe the practical support you can provide and how it helps people move meaningful work forward.")}
       >
         <form action={handleCreate} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="title">Title</Label>
-            <Input id="title" name="title" required placeholder="What are you offering?" />
+            <Label htmlFor="title">{t("Title")}</Label>
+            <Input id="title" name="title" required placeholder={t("What are you offering?")} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">{t("Description")}</Label>
             <Textarea
               id="description"
               name="description"
               required
-              placeholder="Explain what the recipient gets, who it helps, and how you will fulfill it."
+              placeholder={t("Explain what the recipient gets, who it helps, and how you will fulfill it.")}
             />
           </div>
           <div className="space-y-2">
-            <Label id="listing-category-label">Category</Label>
+            <Label id="listing-category-label">{t("Category")}</Label>
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="listing-category-label">
               {LISTING_CATEGORIES.map((item) => (
                 <button
@@ -428,14 +430,14 @@ export function MarketplaceScreen({
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="listing-image">Cover photo</Label>
+            <Label htmlFor="listing-image">{t("Cover photo")}</Label>
             {imagePreview ? (
               <div className="relative overflow-hidden rounded-2xl border border-brand/20 bg-black/20">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={imagePreview} alt="" className="h-40 w-full object-cover" />
                 {imageUploading && (
                   <div className="absolute inset-0 grid place-items-center bg-black/50 text-xs font-medium text-fg-primary">
-                    Uploading...
+                    {t("Uploading...")}
                   </div>
                 )}
                 <button
@@ -443,7 +445,7 @@ export function MarketplaceScreen({
                   onClick={handleRemoveImage}
                   disabled={imageUploading}
                   className="absolute right-2 top-2 rounded-lg bg-black/60 p-1.5 text-fg-primary transition hover:bg-black/80 focus-ring disabled:opacity-50"
-                  aria-label="Remove cover photo"
+                  aria-label={t("Remove cover photo")}
                 >
                   <X className="h-4 w-4" aria-hidden />
                 </button>
@@ -456,7 +458,7 @@ export function MarketplaceScreen({
                 className="flex min-h-24 w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/12 bg-white/[0.02] text-sm text-fg-muted transition hover:border-brand/30 hover:text-fg-secondary disabled:opacity-50"
               >
                 <ImageIcon className="h-5 w-5" aria-hidden />
-                Add a cover photo (optional)
+                {t("Add a cover photo (optional)")}
               </button>
             )}
             <input
@@ -469,7 +471,7 @@ export function MarketplaceScreen({
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="price">Price (USD)</Label>
+            <Label htmlFor="price">{t("Price (USD)")}</Label>
             <Input
               id="price"
               name="price"
@@ -482,14 +484,14 @@ export function MarketplaceScreen({
           </div>
           <label className="flex items-center gap-2 text-sm text-fg-secondary">
             <input type="checkbox" name="publish" className="rounded border-border" />
-            Publish immediately (requires payout setup)
+            {t("Publish immediately (requires payout setup)")}
           </label>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={closeCreateModal}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" isLoading={isPending} disabled={isPending || imageUploading}>
-              Create resource
+              {t("Create resource")}
             </Button>
           </div>
         </form>

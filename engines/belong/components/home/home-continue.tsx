@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ConversationPreview } from "@/lib/core";
 import type { EventWithMeta } from "@/lib/core/events";
 import type { ProjectWithMemberCount } from "@/lib/core";
@@ -53,6 +54,7 @@ export function HomeContinue({
   events: EventWithMeta[];
   onResumeDraft?: () => void;
 }) {
+  const t = useT();
   const [draft, setDraft] = useState<PostDraft | null>(null);
 
   useEffect(() => {
@@ -79,7 +81,7 @@ export function HomeContinue({
       id: `conversation-${conversation.id}`,
       icon: MessageSquare,
       title: conversation.name,
-      subtitle: conversation.preview || "Continue the conversation",
+      subtitle: conversation.preview || t("Continue the conversation"),
       href: `/messages?conversation=${conversation.id}`,
     });
   }
@@ -88,7 +90,7 @@ export function HomeContinue({
     items.push({
       id: "draft-post",
       icon: FileEdit,
-      title: "Draft post",
+      title: t("Draft post"),
       subtitle: draft.content.slice(0, 60) + (draft.content.length > 60 ? "…" : ""),
       href: "#compose",
     });
@@ -111,23 +113,22 @@ export function HomeContinue({
       <section aria-labelledby="home-continue-heading">
         <SectionHeading
           id="home-continue-heading"
-          label="Resume"
-          title="Continue where you left off"
+          label={t("Resume")}
+          title={t("Continue where you left off")}
         />
         <GlassCard className="px-5 py-6 text-center">
           <p className="text-sm text-fg-muted">
-            Start a project, message someone, or join an event — your recent picks will show up
-            here.
+            {t("Start a project, message someone, or join an event — your recent picks will show up here.")}
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             <Link href="/community">
               <Button size="sm" variant="brand">
-                Browse communities
+                {t("Browse communities")}
               </Button>
             </Link>
             <Link href="/projects">
               <Button size="sm" variant="secondary">
-                View projects
+                {t("View projects")}
               </Button>
             </Link>
           </div>
@@ -140,8 +141,8 @@ export function HomeContinue({
     <section aria-labelledby="home-continue-heading">
       <SectionHeading
         id="home-continue-heading"
-        label="Resume"
-        title="Continue where you left off"
+        label={t("Resume")}
+        title={t("Continue where you left off")}
       />
       <div className="grid gap-2 sm:grid-cols-2">
         {visible.map((item) =>

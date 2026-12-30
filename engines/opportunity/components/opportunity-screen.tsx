@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { HomeRecommendations } from "@/engines/belong/components/home";
 import type { OpportunityRecommendations } from "@/engines/opportunity/types";
 import { Badge, FeatureScreen } from "@/systems/design-system";
@@ -33,22 +34,23 @@ export function OpportunityScreen({
   recommendations: OpportunityRecommendations;
   userId: string;
 }) {
+  const t = useT();
   const topOpportunity = Object.values(recommendations)
     .flat()
     .sort((a, b) => b.score - a.score)[0];
   const topActionHref = topOpportunity?.meta?.actionHref ?? topOpportunity?.href;
   const topActionLabel =
     topOpportunity?.meta?.actionLabel ??
-    (topOpportunity ? recommendationActionLabel(topOpportunity.category) : "Open opportunity");
+    (topOpportunity ? recommendationActionLabel(topOpportunity.category) : t("Open opportunity"));
   const topActionHint = topOpportunity?.meta?.actionHint;
 
   return (
     <FeatureScreen
-      label="Opportunity radar"
-      title="Turn what is happening into meaningful action"
-      description="BELONG matches your strengths and purpose with people, communities, projects, and missions where you can contribute and grow."
+      label={t("Opportunity radar")}
+      title={t("Turn what is happening into meaningful action")}
+      description={t("BELONG matches your strengths and purpose with people, communities, projects, and missions where you can contribute and grow.")}
     >
-      <section aria-label="How opportunities work" className="grid gap-3 md:grid-cols-3">
+      <section aria-label={t("How opportunities work")} className="grid gap-3 md:grid-cols-3">
         {PATHWAYS.map(({ icon: Icon, title, description }, index) => (
           <article
             key={title}
@@ -82,16 +84,16 @@ export function OpportunityScreen({
               </span>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-label">Your next best move</p>
+                  <p className="text-label">{t("Your next best move")}</p>
                   <Badge variant="outline" className="text-micro">
-                    {topOpportunity.score}% match
+                    {topOpportunity.score}{t("% match")}
                   </Badge>
                 </div>
                 <h2 id="next-best-opportunity-heading" className="mt-2 text-xl font-semibold text-fg-primary">
                   {topOpportunity.title}
                 </h2>
                 <p className="mt-1 text-sm text-fg-muted">
-                  {topOpportunity.explanation.bullets[0]?.label ?? "A strong match based on your BELONG activity and profile."}
+                  {topOpportunity.explanation.bullets[0]?.label ?? t("A strong match based on your BELONG activity and profile.")}
                 </p>
                 {topActionHint && (
                   <p className="mt-2 text-xs text-brand">{topActionHint}</p>
@@ -126,8 +128,8 @@ export function OpportunityScreen({
       <HomeRecommendations
         recommendations={recommendations}
         userId={userId}
-        heading="Your best opportunities right now"
-        description="Ranked from BELONG activity and your compatibility profile. Open the details to understand every match, then take action in the existing community, project, or mission."
+        heading={t("Your best opportunities right now")}
+        description={t("Ranked from BELONG activity and your compatibility profile. Open the details to understand every match, then take action in the existing community, project, or mission.")}
         analyticsScreen={AnalyticsScreen.OPPORTUNITIES}
         analyticsSource={AnalyticsSource.RECOMMENDATION_OPPORTUNITIES}
       />

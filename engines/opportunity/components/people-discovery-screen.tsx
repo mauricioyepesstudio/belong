@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useCallback, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -27,6 +28,7 @@ export function PeopleDiscoveryScreen({
   initialCategory,
   initialResult,
 }: PeopleDiscoveryScreenProps) {
+  const t = useT();
   const router = useRouter();
   const pathname = usePathname();
   const { toast } = useToast();
@@ -102,18 +104,18 @@ export function PeopleDiscoveryScreen({
         <Link href="/community?tab=people">
           <Button variant="ghost" size="sm">
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            Back
+            {t("Back")}
           </Button>
         </Link>
-        <p className="text-label">Discover people</p>
+        <p className="text-label">{t("Discover people")}</p>
       </div>
 
       <div>
         <h1 className="text-display whitespace-pre-line text-fg-primary">
-          {"People who move\nwhat matters to you."}
+          {t("People who move\nwhat matters to you.")}
         </h1>
         <p className="mt-3 whitespace-pre-line text-body-lg">
-          {"Connect with people aligned with your goals,\nvalues, skills, and interests."}
+          {t("Connect with people aligned with your goals,\nvalues, skills, and interests.")}
         </p>
       </div>
 
@@ -124,12 +126,12 @@ export function PeopleDiscoveryScreen({
         disabled={isNavPending}
       />
 
-      <div className="flex justify-end gap-2" aria-label="Discovery view">
+      <div className="flex justify-end gap-2" aria-label={t("Discovery view")}>
         <Button size="sm" variant={viewMode === "focus" ? "brand" : "secondary"} onClick={() => setViewMode("focus")}>
-          <Rows3 className="h-4 w-4" aria-hidden /> Discover
+          <Rows3 className="h-4 w-4" aria-hidden />{" "}{t("Discover")}
         </Button>
         <Button size="sm" variant={viewMode === "grid" ? "brand" : "secondary"} onClick={() => setViewMode("grid")}>
-          <LayoutGrid className="h-4 w-4" aria-hidden /> Browse
+          <LayoutGrid className="h-4 w-4" aria-hidden />{" "}{t("Browse")}
         </Button>
       </div>
 
@@ -168,6 +170,7 @@ function DiscoveryPeopleList({
   onMessage,
   viewMode,
 }: DiscoveryPeopleListProps) {
+  const t = useT();
   const { toast } = useToast();
   const [people, setPeople] = useState<DiscoveryPerson[]>(initialResult.people);
   const [offset, setOffset] = useState(initialResult.offset + initialResult.limit);
@@ -195,11 +198,11 @@ function DiscoveryPeopleList({
     return (
       <EmptyState
         icon={Users}
-        title={category === "All" ? "No people are available yet" : "No one matches this filter yet"}
+        title={category === "All" ? t("No people are available yet") : t("No one matches this filter yet")}
         description={
           category === "All"
-            ? "As more builders join BELONG, people aligned with you will appear here."
-            : "Try another category or return to All to see everyone available."
+            ? t("As more builders join BELONG, people aligned with you will appear here.")
+            : t("Try another category or return to All to see everyone available.")
         }
       />
     );
@@ -224,7 +227,7 @@ function DiscoveryPeopleList({
                 className="mt-3 w-full justify-center"
                 onClick={() => setDismissedIds((previous) => new Set(previous).add(person.id))}
               >
-                <X className="h-4 w-4" aria-hidden /> Pass
+                <X className="h-4 w-4" aria-hidden />{" "}{t("Pass")}
               </Button>
             )}
           </StaggerItem>
@@ -237,12 +240,12 @@ function DiscoveryPeopleList({
             {isLoadingMore ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                Loading...
+                {t("Loading...")}
               </>
             ) : (
               <>
                 <Sparkles className="h-4 w-4" aria-hidden />
-                Load more people
+                {t("Load more people")}
               </>
             )}
           </Button>

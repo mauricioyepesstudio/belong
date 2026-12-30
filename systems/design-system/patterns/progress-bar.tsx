@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { motion, useReducedMotion } from "framer-motion";
 
 type ProgressBarProps = {
@@ -9,13 +10,14 @@ type ProgressBarProps = {
 };
 
 export function ProgressBar({ value, className, animate = true }: ProgressBarProps) {
+  const t = useT();
   const reduced = useReducedMotion();
   const clamped = Math.min(100, Math.max(0, value));
 
   return (
     <div className={className}>
       <div className="flex justify-between text-xs text-fg-muted">
-        <span>Progress</span>
+        <span>{t("Progress")}</span>
         <span>{clamped}%</span>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-bg-hover">

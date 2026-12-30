@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { FolderKanban, PenLine, UserPlus, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -22,12 +23,13 @@ export function HomeQuickActions({
 }: {
   onAction: (action: QuickActionId) => void;
 }) {
+  const t = useT();
   return (
     <section aria-labelledby="home-quick-actions-heading">
       <div className="mb-3">
-        <p className="text-label">Actions</p>
+        <p className="text-label">{t("Actions")}</p>
         <h2 id="home-quick-actions-heading" className="text-heading mt-1 text-fg-primary">
-          Quick actions
+          {t("Quick actions")}
         </h2>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -45,7 +47,7 @@ export function HomeQuickActions({
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
               <Icon className="h-5 w-5" aria-hidden />
             </div>
-            <span className="text-xs font-medium text-fg-primary">{label}</span>
+            <span className="text-xs font-medium text-fg-primary">{t(label)}</span>
           </button>
         ))}
       </div>

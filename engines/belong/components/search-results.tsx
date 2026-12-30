@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { SearchResult } from "@/lib/core/search";
 import { Badge, EmptyState } from "@/systems/design-system";
 import {
@@ -34,13 +35,14 @@ export function SearchResultsView({
   query: string;
   results: SearchResult[];
 }) {
+  const t = useT();
   if (query.length < 2) {
     return (
       <GlassCard className="p-8">
         <EmptyState
           icon={Search}
-          title="Search BELONG"
-          description="Find people, communities, projects, organizations, posts, and your daily missions."
+          title={t("Search BELONG")}
+          description={t("Find people, communities, projects, organizations, posts, and your daily missions.")}
           className="border-0 bg-transparent py-8"
         />
       </GlassCard>
@@ -53,8 +55,8 @@ export function SearchResultsView({
         <EmptyState
           icon={Search}
           title={`No results for "${query}"`}
-          description="Try a different name, community, or keyword."
-          action={{ label: "Browse communities", href: "/community" }}
+          description={t("Try a different name, community, or keyword.")}
+          action={{ label: t("Browse communities"), href: "/community" }}
           className="border-0 bg-transparent py-8"
         />
       </GlassCard>
@@ -81,7 +83,7 @@ export function SearchResultsView({
           <section key={type}>
             <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-fg-primary">
               <Icon className="h-4 w-4 text-fg-muted" aria-hidden />
-              {config.label}
+              {t(config.label)}
               <Badge variant="outline" className="text-micro">
                 {items.length}
               </Badge>

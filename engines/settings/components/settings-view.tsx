@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { updateProfile, uploadAvatar } from "@/lib/actions/platform";
 import { updateCompatibilityMetadata } from "@/lib/actions/identity";
 import { updatePassword } from "@/lib/actions/auth";
@@ -36,6 +37,7 @@ export function SettingsView({
   billing: BillingSummary;
   compatibility: ProfileCompatibility;
 }) {
+  const t = useT();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
@@ -70,7 +72,7 @@ export function SettingsView({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Compatibility profile saved", "success");
+        toast(t("Compatibility profile saved"), "success");
         router.refresh();
       }
     });
@@ -89,7 +91,7 @@ export function SettingsView({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Settings saved", "success");
+        toast(t("Settings saved"), "success");
         router.refresh();
       }
     });
@@ -104,7 +106,7 @@ export function SettingsView({
       const result = await uploadAvatar(formData);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Avatar updated", "success");
+        toast(t("Avatar updated"), "success");
         router.refresh();
       }
     });
@@ -114,14 +116,14 @@ export function SettingsView({
     const password = formData.get("password") as string;
     const confirm = formData.get("confirm") as string;
     if (password !== confirm) {
-      toast("Passwords do not match", "error");
+      toast(t("Passwords do not match"), "error");
       return;
     }
     startPasswordTransition(async () => {
       const result = await updatePassword(password);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Password updated", "success");
+        toast(t("Password updated"), "success");
         router.replace("/settings");
       }
     });
@@ -129,17 +131,17 @@ export function SettingsView({
 
   return (
     <FeatureScreen
-      label="Settings"
-      title="Settings"
-      description="Manage your account and preferences."
+      label={t("Settings")}
+      title={t("Settings")}
+      description={t("Manage your account and preferences.")}
       toolbar={
         <Tabs
           className="w-fit"
           tabs={[
-            { id: "account", label: "Account" },
-            { id: "profile", label: "Profile" },
-            { id: "notifications", label: "Notifications" },
-            { id: "billing", label: "Billing" },
+            { id: "account", label: t("Account") },
+            { id: "profile", label: t("Profile") },
+            { id: "notifications", label: t("Notifications") },
+            { id: "billing", label: t("Billing") },
           ]}
           active={tab}
           onChange={handleTabChange}
@@ -152,15 +154,15 @@ export function SettingsView({
             {showPasswordReset && (
               <Card className="border-brand/30">
                 <CardHeader>
-                  <CardTitle>Set a new password</CardTitle>
+                  <CardTitle>{t("Set a new password")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="mb-4 text-sm text-fg-secondary">
-                    Choose a new password for your account, then continue using BELONG.
+                    {t("Choose a new password for your account, then continue using BELONG.")}
                   </p>
                   <form action={handlePasswordUpdate} className="space-y-4">
                     <div className="space-y-2">
-                      <Label htmlFor="password">New password</Label>
+                      <Label htmlFor="password">{t("New password")}</Label>
                       <Input
                         id="password"
                         name="password"
@@ -171,7 +173,7 @@ export function SettingsView({
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="confirm">Confirm password</Label>
+                      <Label htmlFor="confirm">{t("Confirm password")}</Label>
                       <Input
                         id="confirm"
                         name="confirm"
@@ -182,7 +184,7 @@ export function SettingsView({
                       />
                     </div>
                     <Button type="submit" isLoading={isUpdatingPassword}>
-                      Update password
+                      {t("Update password")}
                     </Button>
                   </form>
                 </CardContent>
@@ -191,7 +193,7 @@ export function SettingsView({
 
             <Card>
               <CardHeader>
-                <CardTitle>Account information</CardTitle>
+                <CardTitle>{t("Account information")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="mb-6 flex items-center gap-4">
@@ -216,13 +218,13 @@ export function SettingsView({
                       isLoading={isUploading}
                       onClick={() => fileRef.current?.click()}
                     >
-                      Upload photo
+                      {t("Upload photo")}
                     </Button>
                   </div>
                 </div>
                 <form action={saveAccount} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="full_name">Full name</Label>
+                    <Label htmlFor="full_name">{t("Full name")}</Label>
                     <Input
                       id="full_name"
                       name="full_name"
@@ -231,15 +233,15 @@ export function SettingsView({
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="role">Role</Label>
+                    <Label htmlFor="role">{t("Role")}</Label>
                     <Input id="role" name="role" defaultValue={profile.role ?? ""} />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">{t("Email")}</Label>
                     <Input id="email" defaultValue={profile.email} disabled />
                   </div>
                   <Button type="submit" isLoading={isSaving}>
-                    Save changes
+                    {t("Save changes")}
                   </Button>
                 </form>
               </CardContent>
@@ -250,41 +252,41 @@ export function SettingsView({
         {tab === "profile" && (
           <Card>
             <CardHeader>
-              <CardTitle>Public profile</CardTitle>
+              <CardTitle>{t("Public profile")}</CardTitle>
             </CardHeader>
             <CardContent>
               <form action={saveAccount} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="location">Location</Label>
+                  <Label htmlFor="location">{t("Location")}</Label>
                   <Input
                     id="location"
                     name="location"
                     defaultValue={profile.location ?? ""}
-                    placeholder="City, Country"
+                    placeholder={t("City, Country")}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="bio">Bio</Label>
+                  <Label htmlFor="bio">{t("Bio")}</Label>
                   <Textarea
                     id="bio"
                     name="bio"
                     defaultValue={profile.bio ?? ""}
-                    placeholder="Tell builders about yourself"
+                    placeholder={t("Tell builders about yourself")}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="build_vision">Mission / vision</Label>
+                  <Label htmlFor="build_vision">{t("Mission / vision")}</Label>
                   <Textarea
                     id="build_vision"
                     name="build_vision"
                     defaultValue={profile.build_vision ?? ""}
-                    placeholder="What are you building?"
+                    placeholder={t("What are you building?")}
                   />
                 </div>
                 <input type="hidden" name="full_name" value={profile.full_name ?? ""} />
                 <input type="hidden" name="role" value={profile.role ?? ""} />
                 <Button type="submit" isLoading={isSaving}>
-                  Save profile
+                  {t("Save profile")}
                 </Button>
               </form>
 
@@ -292,62 +294,61 @@ export function SettingsView({
 
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-fg-primary">Compatibility metadata</h3>
+                  <h3 className="text-sm font-semibold text-fg-primary">{t("Compatibility metadata")}</h3>
                   <p className="mt-1 text-caption text-fg-muted">
-                    Used by the Opportunity Engine to match you with people, projects, communities,
-                    and organizations. Separate items with commas.
+                    {t("Used by the Opportunity Engine to match you with people, projects, communities, and organizations. Separate items with commas.")}
                   </p>
                 </div>
                 <form action={saveCompatibility} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="skills">Skills</Label>
+                    <Label htmlFor="skills">{t("Skills")}</Label>
                     <Textarea
                       id="skills"
                       name="skills"
                       defaultValue={listToInput(compatibility.skills)}
-                      placeholder="Product Management, Figma, TypeScript"
+                      placeholder={t("Product Management, Figma, TypeScript")}
                       rows={2}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="interests">Interests</Label>
+                    <Label htmlFor="interests">{t("Interests")}</Label>
                     <Textarea
                       id="interests"
                       name="interests"
                       defaultValue={listToInput(compatibility.interests)}
-                      placeholder="Startups, AI tools, Climate"
+                      placeholder={t("Startups, AI tools, Climate")}
                       rows={2}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="strengths">Strengths</Label>
+                    <Label htmlFor="strengths">{t("Strengths")}</Label>
                     <Textarea
                       id="strengths"
                       name="strengths"
                       defaultValue={listToInput(compatibility.strengths)}
-                      placeholder="Community building, Strategy"
+                      placeholder={t("Community building, Strategy")}
                       rows={2}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="values">Values</Label>
+                    <Label htmlFor="values">{t("Values")}</Label>
                     <Textarea
                       id="values"
                       name="values"
                       defaultValue={listToInput(compatibility.values)}
-                      placeholder="Impact, Integrity, Curiosity"
+                      placeholder={t("Impact, Integrity, Curiosity")}
                       rows={2}
                     />
                   </div>
                   <Button type="submit" variant="secondary" isLoading={isSaving}>
-                    Save compatibility metadata
+                    {t("Save compatibility metadata")}
                   </Button>
                 </form>
               </div>
 
               <Separator className="my-6" />
               <p className="text-sm text-fg-muted">
-                Profile data is stored in Supabase and visible to other BELONG members.
+                {t("Profile data is stored in Supabase and visible to other BELONG members.")}
               </p>
             </CardContent>
           </Card>

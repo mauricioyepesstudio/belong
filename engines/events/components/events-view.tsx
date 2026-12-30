@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { createEvent, registerForEvent, unregisterFromEvent } from "@/lib/actions/events";
 import { formatEventDate } from "@/lib/format";
 import { StaggerItem, StaggerList } from "@/components/motion/fade-in";
@@ -32,6 +33,7 @@ export function EventsView({
   events: EventItem[];
   pastEvents: EventItem[];
 }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [tab, setTab] = useState("upcoming");
@@ -51,7 +53,7 @@ export function EventsView({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Event created", "success");
+        toast(t("Event created"), "success");
         setCreateOpen(false);
         router.refresh();
       }
@@ -65,7 +67,7 @@ export function EventsView({
         : await registerForEvent(event.id);
       if (result.error) toast(result.error, "error");
       else {
-        toast(event.registered ? "Unregistered" : "Registered", "success");
+        toast(event.registered ? t("Unregistered") : t("Registered"), "success");
         router.refresh();
       }
     });
@@ -74,21 +76,21 @@ export function EventsView({
   return (
     <>
       <FeatureScreen
-        label="Events"
-        title="Events"
-        description="Upcoming gatherings, workshops, and meetups."
+        label={t("Events")}
+        title={t("Events")}
+        description={t("Upcoming gatherings, workshops, and meetups.")}
         action={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="h-4 w-4" aria-hidden />
-            Create event
+            {t("Create event")}
           </Button>
         }
         toolbar={
           <Tabs
             className="w-fit"
             tabs={[
-              { id: "upcoming", label: "Upcoming", count: events.length },
-              { id: "past", label: "Past", count: pastEvents.length },
+              { id: "upcoming", label: t("Upcoming"), count: events.length },
+              { id: "past", label: t("Past"), count: pastEvents.length },
             ]}
             active={tab}
             onChange={setTab}
@@ -98,15 +100,15 @@ export function EventsView({
         {list.length === 0 ? (
           <EmptyState
             icon={Calendar}
-            title={tab === "upcoming" ? "No upcoming events" : "No past events"}
+            title={tab === "upcoming" ? t("No upcoming events") : t("No past events")}
             description={
               tab === "upcoming"
-                ? "Create an event or browse communities where gatherings are posted."
-                : "Past events will appear here."
+                ? t("Create an event or browse communities where gatherings are posted.")
+                : t("Past events will appear here.")
             }
             action={
               tab === "upcoming"
-                ? { label: "Create event", onClick: () => setCreateOpen(true) }
+                ? { label: t("Create event"), onClick: () => setCreateOpen(true) }
                 : undefined
             }
           >
@@ -115,7 +117,7 @@ export function EventsView({
                 href="/community"
                 className="mt-4 inline-flex text-sm font-medium text-brand hover:underline"
               >
-                Browse communities
+                {t("Browse communities")}
               </Link>
             )}
           </EmptyState>
@@ -149,10 +151,10 @@ export function EventsView({
                         disabled={isPending}
                         onClick={() => toggleRegistration(event)}
                       >
-                        {event.registered ? "Registered" : "Register"}
+                        {event.registered ? t("Registered") : t("Register")}
                       </Button>
                     ) : event.registered ? (
-                      <Badge variant="brand">Attended</Badge>
+                      <Badge variant="brand">{t("Attended")}</Badge>
                     ) : undefined
                   }
                 />
@@ -166,32 +168,32 @@ export function EventsView({
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Create event"
-        description="Schedule a gathering for your community."
+        title={t("Create event")}
+        description={t("Schedule a gathering for your community.")}
       >
         <form action={handleCreate} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="title">Title</Label>
-            <Input id="title" name="title" required placeholder="Event title" />
+            <Label htmlFor="title">{t("Title")}</Label>
+            <Input id="title" name="title" required placeholder={t("Event title")} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
-            <Textarea id="description" name="description" placeholder="What is this event about?" />
+            <Label htmlFor="description">{t("Description")}</Label>
+            <Textarea id="description" name="description" placeholder={t("What is this event about?")} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="location">Location</Label>
-            <Input id="location" name="location" placeholder="Online or address" />
+            <Label htmlFor="location">{t("Location")}</Label>
+            <Input id="location" name="location" placeholder={t("Online or address")} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="starts_at">Starts at</Label>
+            <Label htmlFor="starts_at">{t("Starts at")}</Label>
             <Input id="starts_at" name="starts_at" type="datetime-local" required />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setCreateOpen(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" isLoading={isPending}>
-              Create event
+              {t("Create event")}
             </Button>
           </div>
         </form>

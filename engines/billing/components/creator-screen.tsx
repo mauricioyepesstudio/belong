@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { createConnectOnboardingLink, createConnectDashboardLink } from "@/lib/actions/connect";
 import { formatCents } from "@/engines/billing";
 import {
@@ -33,6 +34,7 @@ export function CreatorScreen({
   activeListings,
   payments,
 }: CreatorScreenProps) {
+  const t = useT();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
 
@@ -54,17 +56,17 @@ export function CreatorScreen({
 
   return (
     <FeatureScreen
-      label="Creator"
-      title="Creator economy"
-      description="Manage payouts, track earnings, and grow your revenue on BELONG."
+      label={t("Creator")}
+      title={t("Creator economy")}
+      description={t("Manage payouts, track earnings, and grow your revenue on BELONG.")}
       action={
         profile.connect_charges_enabled ? (
           <Button variant="secondary" isLoading={isPending} onClick={openDashboard}>
-            Stripe dashboard
+            {t("Stripe dashboard")}
           </Button>
         ) : (
           <Button variant="brand" isLoading={isPending} onClick={setupPayouts}>
-            Set up payouts
+            {t("Set up payouts")}
           </Button>
         )
       }
@@ -76,14 +78,14 @@ export function CreatorScreen({
               <div className="flex items-start gap-3">
                 <Wallet className="mt-0.5 h-5 w-5 text-brand" aria-hidden />
                 <div>
-                  <p className="font-semibold text-fg-primary">Connect Stripe to get paid</p>
+                  <p className="font-semibold text-fg-primary">{t("Connect Stripe to get paid")}</p>
                   <p className="mt-1 text-sm text-fg-muted">
-                    Enable donations, paid communities, project funding, and resource sales.
+                    {t("Enable donations, paid communities, project funding, and resource sales.")}
                   </p>
                 </div>
               </div>
               <Button variant="brand" isLoading={isPending} onClick={setupPayouts}>
-                Get started
+                {t("Get started")}
               </Button>
             </div>
           </CardContent>
@@ -91,11 +93,11 @@ export function CreatorScreen({
       )}
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Total earned" value={formatCents(totalEarnings)} icon={DollarSign} />
-        <StatCard label="Subscribers" value={String(activeSubscribers)} icon={Users} />
-        <StatCard label="Active listings" value={String(activeListings)} icon={Store} />
+        <StatCard label={t("Total earned")} value={formatCents(totalEarnings)} icon={DollarSign} />
+        <StatCard label={t("Subscribers")} value={String(activeSubscribers)} icon={Users} />
+        <StatCard label={t("Active listings")} value={String(activeListings)} icon={Store} />
         <StatCard
-          label="Plan"
+          label={t("Plan")}
           value={profile.subscription_tier ?? "free"}
           icon={TrendingUp}
         />
@@ -103,14 +105,14 @@ export function CreatorScreen({
 
       <Card>
         <CardHeader>
-          <CardTitle>Recent payments</CardTitle>
+          <CardTitle>{t("Recent payments")}</CardTitle>
         </CardHeader>
         <CardContent>
           {payments.length === 0 ? (
             <EmptyState
               icon={DollarSign}
-              title="No payments yet"
-              description="Payments will appear here once you start earning from tips, subscriptions, or resource sales."
+              title={t("No payments yet")}
+              description={t("Payments will appear here once you start earning from tips, subscriptions, or resource sales.")}
               className="border-none py-4"
             />
           ) : (

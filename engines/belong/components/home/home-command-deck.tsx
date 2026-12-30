@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { Activity, Compass, Sparkles, Zap } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
@@ -22,6 +23,7 @@ export function HomeCommandDeck({
   activity: ReactNode;
   discover: ReactNode;
 }) {
+  const t = useT();
   const [activeTab, setActiveTab] = useState<DeckTab>("for-you");
 
   return (
@@ -29,13 +31,13 @@ export function HomeCommandDeck({
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-label flex items-center gap-2">
-            <Zap className="h-3.5 w-3.5" aria-hidden /> Command deck
+            <Zap className="h-3.5 w-3.5" aria-hidden />{" "}{t("Command deck")}
           </p>
           <h2 id="command-deck-title" className="text-heading mt-1 text-fg-primary">
-            Move your world forward
+            {t("Move your world forward")}
           </h2>
         </div>
-        <div className="flex rounded-xl border border-white/[0.08] bg-white/[0.025] p-1" role="tablist" aria-label="Dashboard views">
+        <div className="flex rounded-xl border border-white/[0.08] bg-white/[0.025] p-1" role="tablist" aria-label={t("Dashboard views")}>
           {tabs.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -49,7 +51,7 @@ export function HomeCommandDeck({
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden />
-              {label}
+              {t(label)}
             </button>
           ))}
         </div>

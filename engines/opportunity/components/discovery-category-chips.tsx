@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { cn } from "@/lib/utils";
 import type { DiscoveryCategory } from "@/engines/opportunity";
 
@@ -21,10 +22,11 @@ export function DiscoveryCategoryChips({
   onSelect,
   disabled,
 }: DiscoveryCategoryChipsProps) {
+  const t = useT();
   return (
     <div
       role="tablist"
-      aria-label="Filtrar por categoría"
+      aria-label={t("Filter by category")}
       className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none"
     >
       {categories.map((category) => {

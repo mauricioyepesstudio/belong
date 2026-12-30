@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { fetchMessages, markConversationRead, sendMessage } from "@/lib/actions/messages";
 import { FeatureScreen, Avatar, Button, Card, CardContent, EmptyState, Input, Textarea, useToast } from "@/systems/design-system";
 import { Skeleton } from "@/components/ui";
@@ -48,6 +49,7 @@ export function MessagesView({
   activeConversationId,
   currentUserId,
 }: MessagesViewProps) {
+  const t = useT();
   const { toast } = useToast();
   const router = useRouter();
   const [conversationList, setConversationList] = useState(conversations);
@@ -72,11 +74,11 @@ export function MessagesView({
       const data = await fetchMessages(conversationId);
       setMessages(data);
     } catch {
-      toast("Could not load messages", "error");
+      toast(t("Could not load messages"), "error");
     } finally {
       setLoadingMessages(false);
     }
-  }, [toast]);
+  }, [toast, t]);
 
   const onRealtimeMessage = useCallback(
     (message: Message) => {
@@ -144,7 +146,7 @@ export function MessagesView({
           type="button"
           className="flex h-9 w-9 items-center justify-center rounded-xl text-fg-muted hover:bg-bg-hover lg:hidden"
           onClick={() => setMobileShowThread(false)}
-          aria-label="Back to conversations"
+          aria-label={t("Back to conversations")}
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -165,8 +167,8 @@ export function MessagesView({
         ) : messages.length === 0 ? (
           <EmptyState
             icon={MessageSquare}
-            title="Start the conversation"
-            description="Send a message to break the ice."
+            title={t("Start the conversation")}
+            description={t("Send a message to break the ice.")}
           />
         ) : (
           (() => {
@@ -201,16 +203,16 @@ export function MessagesView({
       </CardContent>
       <div className="flex items-end gap-2 border-t border-border-subtle p-4">
         <Textarea
-          placeholder="Type a message... (Shift+Enter for a new line)"
+          placeholder={t("Type a message... (Shift+Enter for a new line)")}
           className="min-h-0 flex-1 resize-none py-2.5"
           rows={2}
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          aria-label="Message input"
+          aria-label={t("Message input")}
           onKeyDown={handleComposerKeyDown}
         />
         <Button onClick={handleSend} disabled={isPending || !body.trim()} isLoading={isPending}>
-          Send
+          {t("Send")}
         </Button>
       </div>
     </>
@@ -218,24 +220,24 @@ export function MessagesView({
     <CardContent className="flex flex-1 items-center justify-center p-6">
       <EmptyState
         icon={MessageSquare}
-        title="Select a conversation"
-        description="Choose someone from your list to view messages."
+        title={t("Select a conversation")}
+        description={t("Choose someone from your list to view messages.")}
       />
     </CardContent>
   );
 
   return (
     <FeatureScreen
-      label="Messages"
-      title="Messages"
-      description="Stay connected with your builders."
+      label={t("Messages")}
+      title={t("Messages")}
+      description={t("Stay connected with your builders.")}
     >
       {conversationList.length === 0 ? (
         <EmptyState
           icon={MessageSquare}
-          title="No conversations yet"
-          description="Connect with builders from the Community page, then send a direct message to start chatting."
-          action={{ label: "Find people", href: "/community?tab=people" }}
+          title={t("No conversations yet")}
+          description={t("Connect with builders from the Community page, then send a direct message to start chatting.")}
+          action={{ label: t("Find people"), href: "/community?tab=people" }}
         />
       ) : (
         <div className="flex min-h-[480px] flex-col overflow-hidden rounded-2xl border border-border lg:grid lg:h-[min(720px,calc(100vh-16rem))] lg:grid-cols-5">
@@ -250,10 +252,10 @@ export function MessagesView({
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-faint" aria-hidden />
                 <Input
                   className="pl-10"
-                  placeholder="Search conversations..."
+                  placeholder={t("Search conversations...")}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  aria-label="Search conversations"
+                  aria-label={t("Search conversations")}
                 />
               </div>
             </div>
@@ -262,11 +264,11 @@ export function MessagesView({
                 <div className="p-6">
                   <EmptyState
                     icon={Search}
-                    title="No conversations match"
-                    description={query ? `Nothing found for "${query}".` : "No conversations yet."}
+                    title={t("No conversations match")}
+                    description={query ? `Nothing found for "${query}".` : t("No conversations yet.")}
                     action={
                       query
-                        ? { label: "Clear search", onClick: () => setQuery("") }
+                        ? { label: t("Clear search"), onClick: () => setQuery("") }
                         : undefined
                     }
                   />

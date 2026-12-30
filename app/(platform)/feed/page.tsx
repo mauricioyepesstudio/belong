@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import { SocialFeed } from "@/engines/social/components/social-feed";
 import { fetchSocialFeedPage } from "@/lib/actions/social";
 import { getGlobalSocialFeed, getSocialPostById } from "@/engines/social";
@@ -11,6 +12,7 @@ export default async function FeedPage({
 }: {
   searchParams: Promise<{ cursor?: string; post?: string }>;
 }) {
+  const t = await getT();
   const { cursor, post } = await searchParams;
   const data = await getGlobalSocialFeed({ cursor: cursor ?? null, limit: 15 });
 
@@ -22,9 +24,9 @@ export default async function FeedPage({
 
   return (
     <FeatureScreen
-      label="Your world"
-      title="BELONG feed"
-      description="Ideas, asks, progress, and impact from people building with purpose."
+      label={t("Your world")}
+      title={t("BELONG feed")}
+      description={t("Ideas, asks, progress, and impact from people building with purpose.")}
     >
       <SocialFeed
         page={{ ...data.page, posts }}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { UserActivityItem } from "@/engines/belong/global-feed";
 import { formatDistanceToNow } from "@/lib/format";
 import Link from "next/link";
@@ -12,26 +13,26 @@ export function HomeRecentActivity({
 }: {
   activities: UserActivityItem[];
 }) {
+  const t = useT();
   const items = activities.slice(0, 5);
 
   return (
     <section aria-labelledby="home-activity-heading">
       <SectionHeading
         id="home-activity-heading"
-        label="Activity"
-        title="Recent activity"
+        label={t("Activity")}
+        title={t("Recent activity")}
       />
 
       {items.length === 0 ? (
         <GlassCard className="px-5 py-6 text-center">
           <p className="text-sm text-fg-muted">
-            Your contributions and updates will appear here after you post, join, or complete a
-            mission.
+            {t("Your contributions and updates will appear here after you post, join, or complete a mission.")}
           </p>
           <div className="mt-4">
             <Link href="/community">
               <Button size="sm" variant="brand">
-                Go to Community
+                {t("Go to Community")}
               </Button>
             </Link>
           </div>

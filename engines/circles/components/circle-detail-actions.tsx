@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, Search, UserPlus, X } from "lucide-react";
@@ -14,6 +15,7 @@ type CircleLeaveButtonProps = {
 };
 
 export function CircleLeaveButton({ circleId, circleName }: CircleLeaveButtonProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -35,7 +37,7 @@ export function CircleLeaveButton({ circleId, circleName }: CircleLeaveButtonPro
   if (confirming) {
     return (
       <div className="flex items-center gap-2">
-        <span className="text-sm text-fg-muted">Leave this circle?</span>
+        <span className="text-sm text-fg-muted">{t("Leave this circle?")}</span>
         <Button
           variant="destructive"
           size="sm"
@@ -43,10 +45,10 @@ export function CircleLeaveButton({ circleId, circleName }: CircleLeaveButtonPro
           disabled={isPending}
           onClick={handleLeave}
         >
-          Confirm
+          {t("Confirm")}
         </Button>
         <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setConfirming(false)}>
-          Cancel
+          {t("Cancel")}
         </Button>
       </div>
     );
@@ -55,7 +57,7 @@ export function CircleLeaveButton({ circleId, circleName }: CircleLeaveButtonPro
   return (
     <Button variant="outline" size="sm" onClick={() => setConfirming(true)}>
       <LogOut className="h-4 w-4" aria-hidden />
-      Leave circle
+      {t("Leave circle")}
     </Button>
   );
 }
@@ -113,6 +115,7 @@ export function CircleInviteMemberDialog({
   invitableConnections,
   maxInvites,
 }: CircleInviteMemberDialogProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
@@ -154,13 +157,13 @@ export function CircleInviteMemberDialog({
     <>
       <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
         <UserPlus className="h-4 w-4" aria-hidden />
-        Invite someone
+        {t("Invite someone")}
       </Button>
       <Modal
         open={open}
         onClose={handleClose}
-        title="Invite someone to this circle"
-        description="Only people from your connections who aren't already in this circle are shown."
+        title={t("Invite someone to this circle")}
+        description={t("Only people from your connections who aren't already in this circle are shown.")}
       >
         <div className="space-y-3">
           <div className="relative">
@@ -172,15 +175,15 @@ export function CircleInviteMemberDialog({
               className="pl-10"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search your connections"
-              aria-label="Search your connections"
+              placeholder={t("Search your connections")}
+              aria-label={t("Search your connections")}
             />
           </div>
           <div className="max-h-64 space-y-1 overflow-y-auto rounded-xl border border-border p-1">
             {filtered.length === 0 ? (
               <p className="px-3 py-4 text-sm text-fg-muted">
                 {invitableConnections.length === 0
-                  ? "Everyone in your connections is already in this circle, or you have no connections yet."
+                  ? t("Everyone in your connections is already in this circle, or you have no connections yet.")
                   : `No connections match "${query}"`}
               </p>
             ) : (
@@ -195,7 +198,7 @@ export function CircleInviteMemberDialog({
                     size="sm"
                   />
                   <span className="min-w-0 flex-1 truncate text-sm text-fg-primary">
-                    {connection.full_name ?? "Builder"}
+                    {connection.full_name ?? t("Builder")}
                   </span>
                   <Button
                     variant="secondary"
@@ -204,7 +207,7 @@ export function CircleInviteMemberDialog({
                     isLoading={isPending && invitingId === connection.id}
                     onClick={() => handleInvite(connection)}
                   >
-                    Invite
+                    {t("Invite")}
                   </Button>
                 </div>
               ))

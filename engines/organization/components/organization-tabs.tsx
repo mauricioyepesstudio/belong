@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   Badge,
   Button,
@@ -33,45 +34,46 @@ export function OrganizationOverviewTab({
 }: {
   analytics: OrganizationAnalytics;
 }) {
+  const t = useT();
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-2">
       <Card>
         <CardContent className="space-y-4 pt-6">
-          <h3 className="text-sm font-medium text-fg-muted">Organization health</h3>
+          <h3 className="text-sm font-medium text-fg-muted">{t("Organization health")}</h3>
           <div className="flex justify-between text-sm">
-            <span className="text-fg-muted">Health score</span>
+            <span className="text-fg-muted">{t("Health score")}</span>
             <span>{analytics.healthScore}%</span>
           </div>
           <ProgressBar value={analytics.healthScore} />
           <div className="grid grid-cols-2 gap-3 pt-2">
-            <StatCard label="Members" value={String(analytics.memberCount)} icon={Users} />
-            <StatCard label="Projects" value={String(analytics.projectCount)} icon={FolderKanban} />
-            <StatCard label="Communities" value={String(analytics.communityCount)} icon={Users} />
-            <StatCard label="Missions" value={String(analytics.missionCount)} icon={Target} />
+            <StatCard label={t("Members")} value={String(analytics.memberCount)} icon={Users} />
+            <StatCard label={t("Projects")} value={String(analytics.projectCount)} icon={FolderKanban} />
+            <StatCard label={t("Communities")} value={String(analytics.communityCount)} icon={Users} />
+            <StatCard label={t("Missions")} value={String(analytics.missionCount)} icon={Target} />
           </div>
         </CardContent>
       </Card>
 
       <Card>
         <CardContent className="space-y-4 pt-6">
-          <h3 className="text-sm font-medium text-fg-muted">Activity snapshot</h3>
+          <h3 className="text-sm font-medium text-fg-muted">{t("Activity snapshot")}</h3>
           <div className="grid grid-cols-2 gap-3">
             <StatCard
-              label="Active projects"
+              label={t("Active projects")}
               value={String(analytics.activeProjects)}
               icon={FolderKanban}
             />
             <StatCard
-              label="Completed"
+              label={t("Completed")}
               value={String(analytics.completedProjects)}
               icon={Target}
             />
             <StatCard
-              label="Participation"
+              label={t("Participation")}
               value={`${analytics.participationRate}%`}
               icon={Activity}
             />
-            <StatCard label="Members" value={String(analytics.memberCount)} icon={Users} />
+            <StatCard label={t("Members")} value={String(analytics.memberCount)} icon={Users} />
           </div>
         </CardContent>
       </Card>
@@ -96,6 +98,7 @@ export function OrganizationProfileTab({
   ownerName: string | null;
   createdAt: string;
 }) {
+  const t = useT();
   return (
     <Card className="mt-6">
       <CardContent className="space-y-6 pt-6">
@@ -115,26 +118,26 @@ export function OrganizationProfileTab({
         </div>
 
         <div>
-          <h4 className="text-sm font-medium text-fg-muted">About</h4>
+          <h4 className="text-sm font-medium text-fg-muted">{t("About")}</h4>
           <p className="mt-2 text-body text-fg-secondary">
-            {description ?? "No description yet."}
+            {description ?? t("No description yet.")}
           </p>
         </div>
 
         <dl className="grid gap-4 sm:grid-cols-2">
           <div>
-            <dt className="text-sm text-fg-muted">Owner</dt>
-            <dd className="mt-1 font-medium text-fg-primary">{ownerName ?? "Builder"}</dd>
+            <dt className="text-sm text-fg-muted">{t("Owner")}</dt>
+            <dd className="mt-1 font-medium text-fg-primary">{ownerName ?? t("Builder")}</dd>
           </div>
           <div>
-            <dt className="text-sm text-fg-muted">Created</dt>
+            <dt className="text-sm text-fg-muted">{t("Created")}</dt>
             <dd className="mt-1 font-medium text-fg-primary">
               {new Date(createdAt).toLocaleDateString()}
             </dd>
           </div>
           {website && (
             <div className="sm:col-span-2">
-              <dt className="text-sm text-fg-muted">Website</dt>
+              <dt className="text-sm text-fg-muted">{t("Website")}</dt>
               <dd className="mt-1">
                 <a
                   href={website}
@@ -169,6 +172,7 @@ export function OrganizationSettingsTab({
   canAdmin: boolean;
   onSaved: () => void;
 }) {
+  const t = useT();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
 
@@ -176,8 +180,8 @@ export function OrganizationSettingsTab({
     return (
       <EmptyState
         icon={Settings}
-        title="Admin access required"
-        description="Only owners and admins can change organization settings."
+        title={t("Admin access required")}
+        description={t("Only owners and admins can change organization settings.")}
         className="mt-6 py-10"
       />
     );
@@ -192,7 +196,7 @@ export function OrganizationSettingsTab({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Settings saved", "success");
+        toast(t("Settings saved"), "success");
         onSaved();
       }
     });
@@ -203,11 +207,11 @@ export function OrganizationSettingsTab({
       <CardContent className="pt-6">
         <form action={handleSubmit} className="space-y-4">
           <div>
-            <Label htmlFor="settings-name">Name</Label>
+            <Label htmlFor="settings-name">{t("Name")}</Label>
             <Input id="settings-name" name="name" defaultValue={name} required />
           </div>
           <div>
-            <Label htmlFor="settings-desc">Description</Label>
+            <Label htmlFor="settings-desc">{t("Description")}</Label>
             <Textarea
               id="settings-desc"
               name="description"
@@ -216,7 +220,7 @@ export function OrganizationSettingsTab({
             />
           </div>
           <div>
-            <Label htmlFor="settings-website">Website</Label>
+            <Label htmlFor="settings-website">{t("Website")}</Label>
             <Input
               id="settings-website"
               name="website"
@@ -225,7 +229,7 @@ export function OrganizationSettingsTab({
             />
           </div>
           <Button type="submit" variant="brand" isLoading={isPending}>
-            Save settings
+            {t("Save settings")}
           </Button>
         </form>
       </CardContent>
@@ -234,13 +238,14 @@ export function OrganizationSettingsTab({
 }
 
 export function OrganizationReputationTab({ reputation }: { reputation: OrganizationReputation }) {
+  const t = useT();
   return (
     <div className="mt-6 space-y-6">
       <Card>
         <CardContent className="space-y-4 pt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm text-fg-muted">Reputation level</p>
+              <p className="text-sm text-fg-muted">{t("Reputation level")}</p>
               <p className="text-2xl font-semibold capitalize text-fg-primary">
                 {reputation.reputationLevel}
               </p>
@@ -249,21 +254,21 @@ export function OrganizationReputationTab({ reputation }: { reputation: Organiza
           </div>
           <div>
             <div className="mb-2 flex justify-between text-sm">
-              <span className="text-fg-muted">Progress to next level</span>
+              <span className="text-fg-muted">{t("Progress to next level")}</span>
               <span>{reputation.progressToNext}%</span>
             </div>
             <ProgressBar value={reputation.progressToNext} />
             <p className="mt-2 text-caption text-fg-muted">
-              Next threshold: {reputation.nextThreshold} impact points
+              {t("Next threshold:")}{" "}{reputation.nextThreshold}{" "}{t("impact points")}
             </p>
           </div>
         </CardContent>
       </Card>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <StatCard label="Organization events" value={String(reputation.totalEvents)} icon={Activity} />
+        <StatCard label={t("Organization events")} value={String(reputation.totalEvents)} icon={Activity} />
         <StatCard
-          label="Member contributions"
+          label={t("Member contributions")}
           value={String(reputation.memberContributions)}
           icon={TrendingUp}
         />
@@ -289,6 +294,7 @@ export function OrganizationMembersTab({
   canAdmin: boolean;
   onChanged: () => void;
 }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [inviteUserId, setInviteUserId] = useState("");
@@ -301,7 +307,7 @@ export function OrganizationMembersTab({
       const result = await inviteToOrganization(organizationId, inviteUserId, inviteRole);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Member invited", "success");
+        toast(t("Member invited"), "success");
         setInviteUserId("");
         onChanged();
         router.refresh();
@@ -314,7 +320,7 @@ export function OrganizationMembersTab({
       const result = await updateOrganizationMemberRole(organizationId, userId, role);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Role updated", "success");
+        toast(t("Role updated"), "success");
         onChanged();
         router.refresh();
       }
@@ -326,15 +332,15 @@ export function OrganizationMembersTab({
       {canManage && (
         <Card>
           <CardContent className="space-y-3 pt-6">
-            <p className="text-sm font-medium text-fg-primary">Invite a connection</p>
+            <p className="text-sm font-medium text-fg-primary">{t("Invite a connection")}</p>
             {inviteCandidates.length === 0 ? (
               <p className="text-sm text-fg-secondary">
-                Connect with builders on the Community page, then invite them here.
+                {t("Connect with builders on the Community page, then invite them here.")}
               </p>
             ) : (
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
                 <div className="min-w-0 flex-1 space-y-2">
-                  <Label htmlFor="invite-user">Connection</Label>
+                  <Label htmlFor="invite-user">{t("Connection")}</Label>
                   <select
                     id="invite-user"
                     value={inviteUserId}
@@ -342,16 +348,16 @@ export function OrganizationMembersTab({
                     disabled={isPending}
                     className="w-full rounded-xl border border-border-subtle bg-bg-surface px-3 py-2 text-sm"
                   >
-                    <option value="">Select someone…</option>
+                    <option value="">{t("Select someone…")}</option>
                     {inviteCandidates.map((u) => (
                       <option key={u.id} value={u.id}>
-                        {u.full_name ?? "Builder"}
+                        {u.full_name ?? t("Builder")}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="invite-role">Role</Label>
+                  <Label htmlFor="invite-role">{t("Role")}</Label>
                   <select
                     id="invite-role"
                     className="block w-full rounded-xl border border-border-subtle bg-bg-surface px-3 py-2 text-sm"
@@ -367,7 +373,7 @@ export function OrganizationMembersTab({
                   </select>
                 </div>
                 <Button disabled={isPending || !inviteUserId} isLoading={isPending} onClick={handleInvite}>
-                  Invite
+                  {t("Invite")}
                 </Button>
               </div>
             )}
@@ -378,8 +384,8 @@ export function OrganizationMembersTab({
       {members.length === 0 ? (
         <EmptyState
           icon={Users}
-          title="No members yet"
-          description="Invite teammates to build together."
+          title={t("No members yet")}
+          description={t("Invite teammates to build together.")}
           className="py-10"
         />
       ) : (
@@ -390,7 +396,7 @@ export function OrganizationMembersTab({
                 <li key={member.id} className="flex items-center justify-between gap-3 px-4 py-4 sm:px-6">
                   <div>
                     <p className="font-medium text-fg-primary">
-                      {member.fullName ?? "Member"}
+                      {member.fullName ?? t("Member")}
                       {member.userId === currentUserId && (
                         <span className="text-fg-muted"> (you)</span>
                       )}
@@ -450,6 +456,7 @@ export function OrganizationEntityListTab({
   hrefPrefix: string;
   labelKey?: "name" | "title";
 }) {
+  const t = useT();
   if (items.length === 0) {
     return (
       <EmptyState
@@ -464,7 +471,7 @@ export function OrganizationEntityListTab({
   return (
     <div className="mt-6 space-y-3">
       {items.map((item) => {
-        const label = (labelKey === "title" ? item.title : item.name) ?? "Untitled";
+        const label = (labelKey === "title" ? item.title : item.name) ?? t("Untitled");
         const href = item.slug ? `${hrefPrefix}/${item.slug}` : `${hrefPrefix}/${item.id}`;
         return (
           <Link key={item.id} href={href}>
@@ -486,12 +493,13 @@ export function OrganizationEntityListTab({
 }
 
 export function OrganizationImpactTab({ impact }: { impact: OrganizationImpact }) {
+  const t = useT();
   const rows = [
-    { label: "Total impact", value: impact.totalImpact },
-    { label: "Reputation level", value: impact.reputationLevel },
-    { label: "Project impact", value: impact.projectImpact },
-    { label: "Community impact", value: impact.communityImpact },
-    { label: "Mission impact", value: impact.missionImpact },
+    { label: t("Total impact"), value: impact.totalImpact },
+    { label: t("Reputation level"), value: impact.reputationLevel },
+    { label: t("Project impact"), value: impact.projectImpact },
+    { label: t("Community impact"), value: impact.communityImpact },
+    { label: t("Mission impact"), value: impact.missionImpact },
   ];
 
   return (
@@ -509,22 +517,23 @@ export function OrganizationImpactTab({ impact }: { impact: OrganizationImpact }
 }
 
 export function OrganizationAnalyticsTab({ analytics }: { analytics: OrganizationAnalytics }) {
+  const t = useT();
   return (
     <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <StatCard label="Health score" value={`${analytics.healthScore}%`} icon={Activity} />
+      <StatCard label={t("Health score")} value={`${analytics.healthScore}%`} icon={Activity} />
       <StatCard
-        label="Completed projects"
+        label={t("Completed projects")}
         value={`${analytics.completedProjects}/${analytics.projectCount}`}
         icon={FolderKanban}
       />
       <StatCard
-        label="Participation"
+        label={t("Participation")}
         value={`${analytics.participationRate}%`}
         icon={Users}
       />
-      <StatCard label="Active projects" value={String(analytics.activeProjects)} icon={Target} />
-      <StatCard label="Communities" value={String(analytics.communityCount)} icon={Users} />
-      <StatCard label="Missions" value={String(analytics.missionCount)} icon={Target} />
+      <StatCard label={t("Active projects")} value={String(analytics.activeProjects)} icon={Target} />
+      <StatCard label={t("Communities")} value={String(analytics.communityCount)} icon={Users} />
+      <StatCard label={t("Missions")} value={String(analytics.missionCount)} icon={Target} />
     </div>
   );
 }

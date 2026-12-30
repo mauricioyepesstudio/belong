@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { createProjectFundingCheckout } from "@/lib/actions/billing";
 import { Button, Input, Label, Modal, ProgressBar, useToast } from "@/systems/design-system";
 import { formatCents } from "@/engines/billing/config";
@@ -17,6 +18,7 @@ type FundProjectModalProps = {
 };
 
 export function FundProjectModal({ open, onClose, project }: FundProjectModalProps) {
+  const t = useT();
   const { toast } = useToast();
   const [amount, setAmount] = useState("25");
   const [isPending, startTransition] = useTransition();
@@ -29,7 +31,7 @@ export function FundProjectModal({ open, onClose, project }: FundProjectModalPro
     e.preventDefault();
     const dollars = parseFloat(amount);
     if (Number.isNaN(dollars)) {
-      toast("Enter a valid amount", "error");
+      toast(t("Enter a valid amount"), "error");
       return;
     }
     const cents = Math.round(dollars * 100);
@@ -50,11 +52,11 @@ export function FundProjectModal({ open, onClose, project }: FundProjectModalPro
       open={open}
       onClose={onClose}
       title={`Back ${project.name}`}
-      description="Support this project with a one-time contribution."
+      description={t("Support this project with a one-time contribution.")}
     >
       <div className="mb-4 space-y-2">
         <div className="flex justify-between text-sm">
-          <span className="text-fg-muted">Raised</span>
+          <span className="text-fg-muted">{t("Raised")}</span>
           <span className="font-medium">
             {formatCents(raised)}
             {goal > 0 ? ` of ${formatCents(goal)}` : ""}
@@ -65,7 +67,7 @@ export function FundProjectModal({ open, onClose, project }: FundProjectModalPro
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="fund-amount">Contribution (USD)</Label>
+          <Label htmlFor="fund-amount">{t("Contribution (USD)")}</Label>
           <Input
             id="fund-amount"
             type="number"
@@ -78,10 +80,10 @@ export function FundProjectModal({ open, onClose, project }: FundProjectModalPro
         </div>
         <div className="flex justify-end gap-2 pt-2">
           <Button type="button" variant="ghost" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" variant="brand" isLoading={isPending}>
-            Continue to checkout
+            {t("Continue to checkout")}
           </Button>
         </div>
       </form>

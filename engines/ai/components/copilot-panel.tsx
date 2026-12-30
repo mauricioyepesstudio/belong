@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { applyCopilotAction, runCopilotAction } from "@/lib/actions/ai-copilot";
 import type { CopilotAuditRecord } from "@/engines/ai/copilot/audit";
 import type { CopilotOutputPayload } from "@/engines/ai/copilot/types";
@@ -68,6 +69,7 @@ export function CopilotPanel({
   canApply: boolean;
   recentActions: CopilotAuditRecord[];
 }) {
+  const t = useT();
   const { toast } = useToast();
   const [expanded, setExpanded] = useState(true);
   const [question, setQuestion] = useState("");
@@ -96,7 +98,7 @@ export function CopilotPanel({
         setOutput(result.output);
         setLastActionId(result.actionId ?? null);
         setLastActionType(actionType);
-        toast("Copilot response ready", "success");
+        toast(t("Copilot response ready"), "success");
       }
     });
   };
@@ -113,7 +115,7 @@ export function CopilotPanel({
       const result = await applyCopilotAction({ actionId: lastActionId });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Applied to workspace", "success");
+        toast(t("Applied to workspace"), "success");
         setRecentActions((prev) =>
           prev.map((a) => (a.id === lastActionId ? { ...a, applied: true, status: "applied" } : a))
         );
@@ -135,9 +137,9 @@ export function CopilotPanel({
               <Sparkles className="h-5 w-5 text-brand" aria-hidden />
             </div>
             <div>
-              <h3 className="font-semibold text-fg-primary">BELONG Copilot</h3>
+              <h3 className="font-semibold text-fg-primary">{t("BELONG Copilot")}</h3>
               <p className="text-caption text-fg-muted">
-                AI assistant for {contextName}
+                {t("AI assistant for")}{" "}{contextName}
               </p>
             </div>
           </div>
@@ -169,19 +171,19 @@ export function CopilotPanel({
                   ) : (
                     <Bot className="h-3 w-3" aria-hidden />
                   )}
-                  {action.label}
+                  {t(action.label)}
                 </Button>
               ))}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor={`copilot-question-${contextId}`}>Ask about this {contextType}</Label>
+              <Label htmlFor={`copilot-question-${contextId}`}>{t("Ask about this")}{" "}{contextType}</Label>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <Textarea
                   id={`copilot-question-${contextId}`}
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
-                  placeholder="What should we prioritize next?"
+                  placeholder={t("What should we prioritize next?")}
                   rows={2}
                   disabled={isPending}
                   className="min-h-0 flex-1"
@@ -193,7 +195,7 @@ export function CopilotPanel({
                   onClick={handleAsk}
                   className="shrink-0"
                 >
-                  Ask
+                  {t("Ask")}
                 </Button>
               </div>
             </div>
@@ -201,7 +203,7 @@ export function CopilotPanel({
             {output && (
               <div className="rounded-xl border border-border-subtle bg-bg-base/80 p-4">
                 <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
-                  {lastActionType ? actionLabel(lastActionType) : "Response"}
+                  {lastActionType ? actionLabel(lastActionType) : t("Response")}
                 </p>
                 <pre className="mt-2 whitespace-pre-wrap font-sans text-sm text-fg-secondary">
                   {renderOutput(output)}
@@ -214,7 +216,7 @@ export function CopilotPanel({
                     disabled={isPending}
                     onClick={handleApply}
                   >
-                    Apply to {contextType}
+                    {t("Apply to")}{" "}{contextType}
                   </Button>
                 )}
               </div>
@@ -222,7 +224,7 @@ export function CopilotPanel({
 
             {recentActions.length > 0 && (
               <div>
-                <p className="mb-2 text-xs font-medium text-fg-muted">Recent AI actions (audited)</p>
+                <p className="mb-2 text-xs font-medium text-fg-muted">{t("Recent AI actions (audited)")}</p>
                 <ul className="space-y-1">
                   {recentActions.slice(0, 5).map((action) => (
                     <li
@@ -235,7 +237,7 @@ export function CopilotPanel({
                     >
                       <span className="capitalize">{actionLabel(action.actionType)}</span>
                       <span className="text-fg-faint">
-                        {action.applied ? "Applied" : action.status}
+                        {action.applied ? t("Applied") : action.status}
                         {action.model ? ` · ${action.model}` : ""}
                       </span>
                     </li>

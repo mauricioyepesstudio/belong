@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   joinOrganization,
   leaveOrganization,
@@ -49,6 +50,7 @@ export function OrganizationDetailScreen({
   currentUser: CurrentUser;
   inviteCandidates: OrganizationInviteCandidate[];
 }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [tab, setTab] = useState("dashboard");
@@ -77,7 +79,7 @@ export function OrganizationDetailScreen({
       const result = await joinOrganization(organization.id);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Joined organization", "success");
+        toast(t("Joined organization"), "success");
         router.refresh();
       }
     });
@@ -88,7 +90,7 @@ export function OrganizationDetailScreen({
       const result = await leaveOrganization(organization.id);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Left organization", "success");
+        toast(t("Left organization"), "success");
         router.push("/organizations");
       }
     });
@@ -100,14 +102,14 @@ export function OrganizationDetailScreen({
 
   return (
     <FeatureScreen
-      label="Organization"
+      label={t("Organization")}
       title={organization.name}
       description={organization.description ?? undefined}
       action={
         <Link href="/organizations">
           <Button variant="ghost">
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            All organizations
+            {t("All organizations")}
           </Button>
         </Link>
       }
@@ -129,8 +131,8 @@ export function OrganizationDetailScreen({
                   <Badge variant="outline">{reputation.reputationLevel}</Badge>
                 </div>
                 <p className="mt-2 text-caption text-fg-muted">
-                  {analytics.memberCount} members · {analytics.projectCount} projects ·{" "}
-                  {analytics.communityCount} communities · {reputation.impactScore} impact
+                  {analytics.memberCount}{" "}{t("members ·")}{" "}{analytics.projectCount}{" "}{t("projects ·")}{" "}
+                  {analytics.communityCount}{" "}{t("communities ·")}{" "}{reputation.impactScore} impact
                 </p>
               </div>
             </div>
@@ -138,12 +140,12 @@ export function OrganizationDetailScreen({
             <div className="flex flex-wrap gap-2">
               {!isMember && (
                 <Button disabled={isPending} onClick={handleJoin}>
-                  Join organization
+                  {t("Join organization")}
                 </Button>
               )}
               {isMember && !isOwner && (
                 <Button variant="secondary" disabled={isPending} onClick={handleLeave}>
-                  Leave
+                  {t("Leave")}
                 </Button>
               )}
             </div>
@@ -166,16 +168,16 @@ export function OrganizationDetailScreen({
       <div className="mt-6 overflow-x-auto">
         <Tabs
           tabs={[
-            { id: "dashboard", label: "Dashboard" },
-            { id: "profile", label: "Profile" },
-            { id: "members", label: "Members", count: members.length },
-            { id: "projects", label: "Projects", count: projects.length },
-            { id: "communities", label: "Communities", count: communities.length },
-            { id: "missions", label: "Missions", count: missions.length },
-            { id: "impact", label: "Impact" },
-            { id: "reputation", label: "Reputation" },
-            { id: "analytics", label: "Analytics" },
-            { id: "settings", label: "Settings" },
+            { id: "dashboard", label: t("Dashboard") },
+            { id: "profile", label: t("Profile") },
+            { id: "members", label: t("Members"), count: members.length },
+            { id: "projects", label: t("Projects"), count: projects.length },
+            { id: "communities", label: t("Communities"), count: communities.length },
+            { id: "missions", label: t("Missions"), count: missions.length },
+            { id: "impact", label: t("Impact") },
+            { id: "reputation", label: t("Reputation") },
+            { id: "analytics", label: t("Analytics") },
+            { id: "settings", label: t("Settings") },
           ]}
           active={tab}
           onChange={setTab}

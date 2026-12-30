@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   respondToConnection,
   sendConnectionRequest,
@@ -29,6 +30,7 @@ export function SocialConnectionActions({
   initialState: SocialConnectionState;
   connectionId: string | null;
 }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [state, setState] = useState(initialState);
@@ -61,7 +63,7 @@ export function SocialConnectionActions({
 
   const respond = (accept: boolean) => {
     if (!connectionId) {
-      toast("Connection request could not be found", "error");
+      toast(t("Connection request could not be found"), "error");
       return;
     }
     startTransition(async () => {
@@ -73,7 +75,7 @@ export function SocialConnectionActions({
       setState(accept ? "connected" : "none");
       if (accept) playSound("connection-accepted");
       toast(
-        accept ? `You and ${name} are now connected` : "Connection request declined",
+        accept ? `You and ${name} are now connected` : t("Connection request declined"),
         "success"
       );
       router.refresh();
@@ -87,11 +89,11 @@ export function SocialConnectionActions({
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" disabled>
           <Check className="h-4 w-4" aria-hidden />
-          Connected
+          {t("Connected")}
         </Button>
         <Button variant="brand" disabled={pending} onClick={message}>
           <MessageSquare className="h-4 w-4" aria-hidden />
-          Message
+          {t("Message")}
         </Button>
       </div>
     );
@@ -107,14 +109,14 @@ export function SocialConnectionActions({
           onClick={() => respond(true)}
         >
           <Check className="h-4 w-4" aria-hidden />
-          Accept
+          {t("Accept")}
         </Button>
         <Button
           variant="secondary"
           disabled={pending}
           onClick={() => respond(false)}
         >
-          Decline
+          {t("Decline")}
         </Button>
       </div>
     );
@@ -124,7 +126,7 @@ export function SocialConnectionActions({
     return (
       <Button variant="secondary" disabled>
         <Clock3 className="h-4 w-4" aria-hidden />
-        Request sent
+        {t("Request sent")}
       </Button>
     );
   }
@@ -132,7 +134,7 @@ export function SocialConnectionActions({
   return (
     <Button variant="brand" disabled={pending} isLoading={pending} onClick={connect}>
       <UserPlus className="h-4 w-4" aria-hidden />
-      Connect
+      {t("Connect")}
     </Button>
   );
 }

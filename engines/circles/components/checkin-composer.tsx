@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Send } from "lucide-react";
@@ -11,6 +12,7 @@ type CheckinComposerProps = {
 };
 
 export function CheckinComposer({ circleId }: CheckinComposerProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [body, setBody] = useState("");
@@ -20,7 +22,7 @@ export function CheckinComposer({ circleId }: CheckinComposerProps) {
     event.preventDefault();
     const trimmed = body.trim();
     if (!trimmed) {
-      toast("Check-in cannot be empty", "error");
+      toast(t("Check-in cannot be empty"), "error");
       return;
     }
 
@@ -40,15 +42,15 @@ export function CheckinComposer({ circleId }: CheckinComposerProps) {
       <Textarea
         value={body}
         onChange={(event) => setBody(event.target.value)}
-        placeholder="Share a check-in with your circle..."
+        placeholder={t("Share a check-in with your circle...")}
         rows={3}
         disabled={isPending}
-        aria-label="Write a check-in"
+        aria-label={t("Write a check-in")}
       />
       <div className="flex justify-end">
         <Button type="submit" variant="brand" size="sm" isLoading={isPending} disabled={isPending}>
           <Send className="h-4 w-4" aria-hidden />
-          Post check-in
+          {t("Post check-in")}
         </Button>
       </div>
     </form>

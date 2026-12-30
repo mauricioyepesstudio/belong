@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Flame, Users, Target } from "lucide-react";
@@ -75,6 +76,7 @@ async function listPendingCircleInvites(
 }
 
 export default async function CirclesPage() {
+  const t = await getT();
   const supabase = await createClient();
   const profile = await requireProfile();
 
@@ -87,16 +89,16 @@ export default async function CirclesPage() {
 
   return (
     <FeatureScreen
-      label="Accountability"
-      title="Circles"
-      description="Small, private groups built around one shared, concrete goal."
+      label={t("Accountability")}
+      title={t("Circles")}
+      description={t("Small, private groups built around one shared, concrete goal.")}
       action={<CreateCircleDialog connections={connections} />}
     >
       <div className="space-y-8">
         {pendingInvites.length > 0 && (
           <section className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-muted">
-              Pending invites
+              {t("Pending invites")}
             </h2>
             <div className="space-y-3">
               {pendingInvites.map((invite) => (
@@ -111,7 +113,7 @@ export default async function CirclesPage() {
                         <p className="font-medium text-fg-primary">{invite.name}</p>
                         <p className="mt-1 text-sm text-fg-secondary">{invite.goalDescription}</p>
                         <p className="mt-2 text-xs text-fg-muted">
-                          Invited by {invite.creatorName}
+                          {t("Invited by")}{" "}{invite.creatorName}
                         </p>
                       </div>
                     </div>
@@ -125,13 +127,13 @@ export default async function CirclesPage() {
 
         <section className="space-y-3">
           <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-muted">
-            My circles
+            {t("My circles")}
           </h2>
           {circles.length === 0 ? (
             <EmptyState
               icon={Target}
-              title="No circles yet"
-              description="Create a circle with a few people you trust and hold each other accountable to one shared goal."
+              title={t("No circles yet")}
+              description={t("Create a circle with a few people you trust and hold each other accountable to one shared goal.")}
             />
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
@@ -183,13 +185,14 @@ async function loadCircleVitality(
   );
 }
 
-function CircleCard({
+async function CircleCard({
   circle,
   vitality: { streak, live },
 }: {
   circle: AccountabilityCircle;
   vitality: CircleVitality;
 }) {
+  const t = await getT();
   const visibleMembers = circle.members
     .filter((member) => member.status === "active" || member.status === "invited")
     .slice(0, 4);
@@ -224,7 +227,7 @@ function CircleCard({
               {streak > 0 && (
                 <Badge variant={live ? "success" : "outline"}>
                   <Flame className="mr-1 h-3 w-3" aria-hidden />
-                  {live ? "Live" : `${streak} wk`}
+                  {live ? t("Live") : `${streak} wk`}
                 </Badge>
               )}
               <Badge variant="outline">

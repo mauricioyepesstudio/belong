@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -24,6 +25,7 @@ type CirclePageProps = {
 export const metadata: Metadata = { title: "Circle" };
 
 export default async function CircleDetailPage({ params }: CirclePageProps) {
+  const t = await getT();
   const { circleId } = await params;
   const supabase = await createClient();
   const profile = await requireProfile();
@@ -59,7 +61,7 @@ export default async function CircleDetailPage({ params }: CirclePageProps) {
     userId: row.user_id,
     role: row.role,
     status: row.status,
-    fullName: userMap.get(row.user_id)?.full_name ?? "Builder",
+    fullName: userMap.get(row.user_id)?.full_name ?? t("Builder"),
     avatarUrl: userMap.get(row.user_id)?.avatar_url ?? null,
   }));
 
@@ -91,10 +93,10 @@ export default async function CircleDetailPage({ params }: CirclePageProps) {
         <Link href="/circles">
           <Button variant="ghost" size="sm">
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            Back
+            {t("Back")}
           </Button>
         </Link>
-        <p className="text-label">Circle</p>
+        <p className="text-label">{t("Circle")}</p>
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -149,9 +151,9 @@ export default async function CircleDetailPage({ params }: CirclePageProps) {
                   )}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                  {member.role === "owner" && <Badge variant="brand">Owner</Badge>}
+                  {member.role === "owner" && <Badge variant="brand">{t("Owner")}</Badge>}
                   <Badge variant={member.status === "active" ? "success" : "warning"}>
-                    {member.status === "active" ? "Active" : "Invited"}
+                    {member.status === "active" ? t("Active") : t("Invited")}
                   </Badge>
                 </div>
               </div>
@@ -169,7 +171,7 @@ export default async function CircleDetailPage({ params }: CirclePageProps) {
 
       <section className="space-y-4">
         <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-muted">
-          Check-ins
+          {t("Check-ins")}
         </h2>
         {viewerRow.status === "active" && (
           <Card>
@@ -181,8 +183,8 @@ export default async function CircleDetailPage({ params }: CirclePageProps) {
         {checkins.length === 0 ? (
           <EmptyState
             icon={MessageCircle}
-            title="No check-ins yet"
-            description="Be the first to share an update with this circle."
+            title={t("No check-ins yet")}
+            description={t("Be the first to share an update with this circle.")}
           />
         ) : (
           <CheckinFeed checkins={checkins} viewerId={profile.id} />

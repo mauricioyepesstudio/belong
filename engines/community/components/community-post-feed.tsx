@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { CommunityPostCard } from "./community-post-card";
 import type { CommunityPostWithMeta } from "@/lib/core";
 import {
@@ -47,29 +48,30 @@ export function CommunityPostFeed({
   onPostUpdate,
   onPostDelete,
 }: CommunityPostFeedProps) {
+  const t = useT();
   return (
     <div className="mt-6 space-y-4">
       {isMember ? (
         <Card>
           <CardContent className="pt-6">
             <Label htmlFor="post-content" className="sr-only">
-              Write a post
+              {t("Write a post")}
             </Label>
             <Textarea
               id="post-content"
-              placeholder="Share an update with your community..."
+              placeholder={t("Share an update with your community...")}
               value={postBody}
               onChange={(e) => onPostBodyChange(e.target.value)}
               rows={3}
               disabled={isPending}
             />
             {postImageUrl && (
-              <p className="mt-2 text-xs text-brand">Image attached — will publish with your post</p>
+              <p className="mt-2 text-xs text-brand">{t("Image attached — will publish with your post")}</p>
             )}
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <Label htmlFor="post-image" className="sr-only">
-                  Attach image
+                  {t("Attach image")}
                 </Label>
                 <input
                   id="post-image"
@@ -82,7 +84,7 @@ export function CommunityPostFeed({
               </div>
               <Button disabled={isPending || !postBody.trim()} onClick={onPublish}>
                 <MessageSquarePlus className="h-4 w-4" aria-hidden />
-                Post
+                {t("Post")}
               </Button>
             </div>
           </CardContent>
@@ -90,10 +92,10 @@ export function CommunityPostFeed({
       ) : (
         <EmptyState
           icon={MessageSquarePlus}
-          title="Join to participate"
-          description="Become a member to post, comment, and like in this community."
+          title={t("Join to participate")}
+          description={t("Become a member to post, comment, and like in this community.")}
           action={{
-            label: isPaid ? "Subscribe" : "Join community",
+            label: isPaid ? t("Subscribe") : t("Join community"),
             onClick: onJoin,
           }}
           className="py-10"
@@ -103,11 +105,11 @@ export function CommunityPostFeed({
       {posts.length === 0 ? (
         <EmptyState
           icon={MessageSquarePlus}
-          title="No activity yet"
+          title={t("No activity yet")}
           description={
             isMember
-              ? "Be the first to share something with this community."
-              : "This community has not had any posts yet."
+              ? t("Be the first to share something with this community.")
+              : t("This community has not had any posts yet.")
           }
         />
       ) : (

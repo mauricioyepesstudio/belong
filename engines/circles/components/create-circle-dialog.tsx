@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Search } from "lucide-react";
@@ -18,6 +19,7 @@ type CreateCircleDialogProps = {
 const MAX_INVITEES = CIRCLE_MAX_MEMBERS - 1;
 
 export function CreateCircleDialog({ connections }: CreateCircleDialogProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
@@ -64,11 +66,11 @@ export function CreateCircleDialog({ connections }: CreateCircleDialogProps) {
     const trimmedName = name.trim();
     const trimmedGoal = goalDescription.trim();
     if (!trimmedName) {
-      toast("A circle name is required", "error");
+      toast(t("A circle name is required"), "error");
       return;
     }
     if (!trimmedGoal) {
-      toast("A goal description is required", "error");
+      toast(t("A goal description is required"), "error");
       return;
     }
 
@@ -82,7 +84,7 @@ export function CreateCircleDialog({ connections }: CreateCircleDialogProps) {
         toast(result.error, "error");
         return;
       }
-      toast("Circle created", "success");
+      toast(t("Circle created"), "success");
       const createdId = result.id;
       setOpen(false);
       reset();
@@ -98,34 +100,34 @@ export function CreateCircleDialog({ connections }: CreateCircleDialogProps) {
     <>
       <Button variant="brand" onClick={() => setOpen(true)}>
         <Plus className="h-4 w-4" aria-hidden />
-        Create a circle
+        {t("Create a circle")}
       </Button>
       <Modal
         open={open}
         onClose={handleClose}
-        title="Create a circle"
-        description="Gather 1 to 5 people you trust around one shared, concrete goal."
+        title={t("Create a circle")}
+        description={t("Gather 1 to 5 people you trust around one shared, concrete goal.")}
         size="lg"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="circle-name">Name</Label>
+            <Label htmlFor="circle-name">{t("Name")}</Label>
             <Input
               id="circle-name"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="e.g. Launch the pilot by Q4"
+              placeholder={t("e.g. Launch the pilot by Q4")}
               disabled={isPending}
               required
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="circle-goal">Shared goal</Label>
+            <Label htmlFor="circle-goal">{t("Shared goal")}</Label>
             <Textarea
               id="circle-goal"
               value={goalDescription}
               onChange={(event) => setGoalDescription(event.target.value)}
-              placeholder="What is the one concrete goal this circle is holding each other accountable to?"
+              placeholder={t("What is the one concrete goal this circle is holding each other accountable to?")}
               rows={3}
               disabled={isPending}
               required
@@ -133,12 +135,11 @@ export function CreateCircleDialog({ connections }: CreateCircleDialogProps) {
           </div>
           <div className="space-y-2">
             <Label>
-              Invite people ({selectedIds.length}/{MAX_INVITEES})
+              {t("Invite people (")}{selectedIds.length}/{MAX_INVITEES})
             </Label>
             {connections.length === 0 ? (
               <p className="rounded-xl border border-dashed border-border px-4 py-3 text-sm text-fg-muted">
-                You don&apos;t have any connections yet. You can create this circle now and invite
-                people later from the circle page.
+                {t("You don't have any connections yet. You can create this circle now and invite people later from the circle page.")}
               </p>
             ) : (
               <>
@@ -151,15 +152,15 @@ export function CreateCircleDialog({ connections }: CreateCircleDialogProps) {
                     className="pl-10"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search your connections"
+                    placeholder={t("Search your connections")}
                     disabled={isPending}
-                    aria-label="Search your connections"
+                    aria-label={t("Search your connections")}
                   />
                 </div>
                 <div className="max-h-56 space-y-1 overflow-y-auto rounded-xl border border-border p-1">
                   {filteredConnections.length === 0 ? (
                     <p className="px-3 py-4 text-sm text-fg-muted">
-                      No connections match &ldquo;{query}&rdquo;
+                      {t("No connections match")} “{query}”
                     </p>
                   ) : (
                     filteredConnections.map((connection) => {
@@ -181,9 +182,9 @@ export function CreateCircleDialog({ connections }: CreateCircleDialogProps) {
                             size="sm"
                           />
                           <span className="min-w-0 flex-1 truncate text-sm text-fg-primary">
-                            {connection.full_name ?? "Builder"}
+                            {connection.full_name ?? t("Builder")}
                           </span>
-                          {selected && <Badge variant="brand">Invited</Badge>}
+                          {selected && <Badge variant="brand">{t("Invited")}</Badge>}
                         </button>
                       );
                     })
@@ -194,10 +195,10 @@ export function CreateCircleDialog({ connections }: CreateCircleDialogProps) {
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={handleClose} disabled={isPending}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" variant="brand" isLoading={isPending} disabled={isPending}>
-              Create circle
+              {t("Create circle")}
             </Button>
           </div>
         </form>

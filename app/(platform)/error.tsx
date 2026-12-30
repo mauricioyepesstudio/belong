@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { ErrorFallback } from "@/components/error/error-fallback";
 
 export default function PlatformError({
@@ -9,5 +10,6 @@ export default function PlatformError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  return <ErrorFallback error={error} reset={reset} title="Failed to load page" />;
+  const t = useT();
+  return <ErrorFallback error={error} reset={reset} title={t("Failed to load page")} />;
 }

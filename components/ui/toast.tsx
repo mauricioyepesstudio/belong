@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { cn } from "@/lib/utils";
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -38,6 +39,7 @@ const styles = {
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const tr = useT();
   const reducedMotion = useReducedMotion();
   const [toasts, setToasts] = useState<Toast[]>([]);
 
@@ -93,7 +95,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => dismiss(t.id)}
                   className="shrink-0 opacity-60 hover:opacity-100 transition-opacity"
-                  aria-label="Dismiss"
+                  aria-label={tr("Dismiss")}
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

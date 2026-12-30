@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { PostCardActions, PostCardLabels, PostWithMeta } from "./post-card-types";
 import {
   Avatar,
@@ -37,6 +38,7 @@ function PostCardComponent({
   onPostUpdate,
   onPostDelete,
 }: PostCardProps) {
+  const t = useT();
   const { toast } = useToast();
   const [localPost, setLocalPost] = useState(post);
   const [showComments, setShowComments] = useState(post.comments.length > 0);
@@ -74,7 +76,7 @@ function PostCardComponent({
 
   const handleLike = () => {
     if (!isMember) {
-      toast(labels.joinToLike, "error");
+      toast(t(labels.joinToLike), "error");
       return;
     }
 
@@ -97,7 +99,7 @@ function PostCardComponent({
   const handleComment = () => {
     if (!commentBody.trim()) return;
     if (!isMember) {
-      toast(labels.joinToComment, "error");
+      toast(t(labels.joinToComment), "error");
       return;
     }
 
@@ -136,7 +138,7 @@ function PostCardComponent({
       }
       updatePost({ ...localPost, content: trimmed });
       setEditing(false);
-      toast("Post updated", "success");
+      toast(t("Post updated"), "success");
     });
   };
 
@@ -149,7 +151,7 @@ function PostCardComponent({
         return;
       }
       onPostDelete?.(localPost.id);
-      toast("Post deleted", "success");
+      toast(t("Post deleted"), "success");
     });
   };
 
@@ -166,7 +168,7 @@ function PostCardComponent({
             <div className="flex items-start justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-fg-primary">
-                  {localPost.author.fullName ?? "Builder"}
+                  {localPost.author.fullName ?? t("Builder")}
                 </span>
                 <span className="text-caption text-fg-muted">
                   {formatDistanceToNow(localPost.created_at)}
@@ -177,7 +179,7 @@ function PostCardComponent({
                   <button
                     type="button"
                     className="rounded-lg p-1.5 text-fg-muted hover:bg-bg-hover"
-                    aria-label="Post options"
+                    aria-label={t("Post options")}
                     onClick={() => setMenuOpen((v) => !v)}
                   >
                     <MoreHorizontal className="h-4 w-4" />
@@ -194,7 +196,7 @@ function PostCardComponent({
                           }}
                         >
                           <Pencil className="h-3.5 w-3.5" aria-hidden />
-                          Edit
+                          {t("Edit")}
                         </button>
                       )}
                       <button
@@ -206,7 +208,7 @@ function PostCardComponent({
                         }}
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden />
-                        Delete
+                        {t("Delete")}
                       </button>
                     </div>
                   )}
@@ -220,11 +222,11 @@ function PostCardComponent({
                   value={editBody}
                   onChange={(e) => setEditBody(e.target.value)}
                   rows={3}
-                  aria-label="Edit post"
+                  aria-label={t("Edit post")}
                 />
                 <div className="flex gap-2">
                   <Button size="sm" variant="brand" disabled={isPending} onClick={handleSaveEdit}>
-                    Save
+                    {t("Save")}
                   </Button>
                   <Button
                     size="sm"
@@ -234,7 +236,7 @@ function PostCardComponent({
                       setEditBody(localPost.content);
                     }}
                   >
-                    Cancel
+                    {t("Cancel")}
                   </Button>
                 </div>
               </div>
@@ -247,7 +249,7 @@ function PostCardComponent({
                   <div className="relative mt-3 overflow-hidden rounded-2xl border border-border-subtle">
                     <Image
                       src={imageUrl}
-                      alt="Post attachment"
+                      alt={t("Post attachment")}
                       width={800}
                       height={450}
                       className="h-auto max-h-96 w-full object-cover"
@@ -270,7 +272,7 @@ function PostCardComponent({
                   className={cn("h-4 w-4", localPost.likedByCurrentUser && "fill-current")}
                   aria-hidden
                 />
-                {localPost.likeCount > 0 ? localPost.likeCount : "Like"}
+                {localPost.likeCount > 0 ? localPost.likeCount : t("Like")}
               </Button>
               <Button
                 size="sm"
@@ -279,14 +281,14 @@ function PostCardComponent({
                 className="gap-1.5"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
-                {localPost.commentCount > 0 ? localPost.commentCount : "Comment"}
+                {localPost.commentCount > 0 ? localPost.commentCount : t("Comment")}
               </Button>
             </div>
 
             {showComments && (
               <div className="mt-4 space-y-3 border-t border-border-subtle pt-4">
                 {localPost.comments.length === 0 ? (
-                  <p className="text-caption text-fg-muted">No comments yet. Start the conversation.</p>
+                  <p className="text-caption text-fg-muted">{t("No comments yet. Start the conversation.")}</p>
                 ) : (
                   <ul className="space-y-3">
                     {localPost.comments.map((comment) => (
@@ -300,7 +302,7 @@ function PostCardComponent({
                         <div className="min-w-0 flex-1 rounded-xl bg-bg-hover px-3 py-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="text-sm font-medium text-fg-primary">
-                              {comment.author.fullName ?? "Builder"}
+                              {comment.author.fullName ?? t("Builder")}
                             </span>
                             <span className="text-micro text-fg-muted">
                               {formatDistanceToNow(comment.created_at)}
@@ -316,7 +318,7 @@ function PostCardComponent({
                 {isMember && (
                   <div className="flex flex-col gap-2 pt-1 sm:flex-row">
                     <Input
-                      placeholder="Write a comment..."
+                      placeholder={t("Write a comment...")}
                       value={commentBody}
                       onChange={(e) => setCommentBody(e.target.value)}
                       onKeyDown={(e) => {
@@ -326,7 +328,7 @@ function PostCardComponent({
                         }
                       }}
                       disabled={isPending}
-                      aria-label="Comment"
+                      aria-label={t("Comment")}
                       className="min-w-0 flex-1"
                     />
                     <Button
@@ -335,7 +337,7 @@ function PostCardComponent({
                       onClick={handleComment}
                       className="shrink-0"
                     >
-                      Post
+                      {t("Post")}
                     </Button>
                   </div>
                 )}

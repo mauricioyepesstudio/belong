@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ProjectFile } from "@/lib/core/project-workspace";
 import { getProjectFileUrl, uploadProjectFile } from "@/lib/actions/project-workspace";
 import {
@@ -28,6 +29,7 @@ export function ProjectFilesTab({
   files: ProjectFile[];
   isMember: boolean;
 }) {
+  const t = useT();
   const { toast } = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isPending, startTransition] = useTransition();
@@ -41,7 +43,7 @@ export function ProjectFilesTab({
       const result = await uploadProjectFile(projectId, formData);
       if (result.error) toast(result.error, "error");
       else {
-        toast("File uploaded", "success");
+        toast(t("File uploaded"), "success");
         window.location.reload();
       }
     });
@@ -59,8 +61,8 @@ export function ProjectFilesTab({
     return (
       <EmptyState
         icon={FileText}
-        title="Join to upload files"
-        description="Project members can upload and preview shared files."
+        title={t("Join to upload files")}
+        description={t("Project members can upload and preview shared files.")}
         className="mt-6 py-10"
       />
     );
@@ -71,8 +73,8 @@ export function ProjectFilesTab({
       <Card>
         <CardContent className="flex items-center justify-between pt-6">
           <div>
-            <p className="text-sm font-medium text-fg-primary">Upload a file</p>
-            <p className="text-caption">Max 10MB per file</p>
+            <p className="text-sm font-medium text-fg-primary">{t("Upload a file")}</p>
+            <p className="text-caption">{t("Max 10MB per file")}</p>
           </div>
           <input
             ref={inputRef}
@@ -85,13 +87,13 @@ export function ProjectFilesTab({
             onClick={() => inputRef.current?.click()}
           >
             <Upload className="h-4 w-4" aria-hidden />
-            Upload
+            {t("Upload")}
           </Button>
         </CardContent>
       </Card>
 
       {files.length === 0 ? (
-        <EmptyState icon={FileText} title="No files yet" description="Upload documents, designs, or assets." />
+        <EmptyState icon={FileText} title={t("No files yet")} description={t("Upload documents, designs, or assets.")} />
       ) : (
         <Card>
           <CardContent className="divide-y divide-border-subtle p-0 pt-2">
@@ -101,13 +103,13 @@ export function ProjectFilesTab({
                   <div className="min-w-0">
                     <p className="truncate font-medium text-fg-primary">{file.fileName}</p>
                     <p className="text-caption">
-                      {file.uploaderName ?? "Member"} · v{file.version} · {formatBytes(file.fileSize)} ·{" "}
+                      {file.uploaderName ?? t("Member")} · v{file.version} · {formatBytes(file.fileSize)} ·{" "}
                       {formatDistanceToNow(file.createdAt)}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Button size="sm" variant="secondary" disabled={isPending} onClick={() => handleDownload(file.id)}>
-                      Open
+                      {t("Open")}
                     </Button>
                   </div>
                 </li>

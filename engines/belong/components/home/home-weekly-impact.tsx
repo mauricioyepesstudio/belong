@@ -1,24 +1,26 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ImpactScoreProfile } from "@/engines/impact";
 import { GlassCard } from "@/engines/belong/components/dashboard/primitives";
 import { TrendingUp } from "lucide-react";
 import Link from "next/link";
 
 export function HomeWeeklyImpact({ impact }: { impact: ImpactScoreProfile }) {
+  const t = useT();
   const topEvent = impact.recentEvents[0];
 
   return (
     <section aria-labelledby="home-weekly-impact-heading">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div>
-          <p className="text-label">Participation</p>
+          <p className="text-label">{t("Participation")}</p>
           <h2 id="home-weekly-impact-heading" className="text-heading mt-1 text-fg-primary">
-            Your Impact This Week
+            {t("Your Impact This Week")}
           </h2>
         </div>
         <Link href="/profile?tab=impact" className="text-sm font-medium text-brand hover:underline">
-          View all
+          {t("View all")}
         </Link>
       </div>
 
@@ -34,13 +36,13 @@ export function HomeWeeklyImpact({ impact }: { impact: ImpactScoreProfile }) {
             <p className="mt-1 text-caption text-fg-muted">
               {impact.weeklyScore === 0
                 ? topEvent
-                  ? "Nothing counted this week yet — take action to start fresh."
-                  : "Take action today — create, join, or contribute."
+                  ? t("Nothing counted this week yet — take action to start fresh.")
+                  : t("Take action today — create, join, or contribute.")
                 : `${impact.totalScore} total · ${impact.monthlyScore} this month`}
             </p>
             {topEvent && (
               <p className="mt-2 truncate text-sm text-fg-secondary">
-                {`${impact.weeklyScore === 0 ? "Last impact" : "Latest"}: ${topEvent.label} (+${topEvent.points})`}
+                {`${impact.weeklyScore === 0 ? t("Last impact") : t("Latest")}: ${topEvent.label} (+${topEvent.points})`}
               </p>
             )}
           </div>

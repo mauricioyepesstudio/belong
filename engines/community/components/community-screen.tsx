@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   createCommunity,
   joinCommunity,
@@ -61,6 +62,7 @@ export function CommunityScreen({
   initialTab,
   initialQuery,
 }: CommunityScreenProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const validTabs = new Set(["joined", "discover", "people"]);
@@ -114,7 +116,7 @@ export function CommunityScreen({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Community created", "success");
+        toast(t("Community created"), "success");
         setCreateOpen(false);
         router.refresh();
         if (result.slug) router.push(`/community/${result.slug}`);
@@ -128,7 +130,7 @@ export function CommunityScreen({
       if (result.error) toast(result.error, "error");
       else if (result.url) window.location.href = result.url;
       else {
-        toast("Joined community", "success");
+        toast(t("Joined community"), "success");
         setMembershipOverrides((prev) => new Map(prev).set(communityId, "member"));
         setTab("joined");
         router.refresh();
@@ -144,7 +146,7 @@ export function CommunityScreen({
       const result = await configurePaidCommunity(monetizeId, cents);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Paid access enabled", "success");
+        toast(t("Paid access enabled"), "success");
         setMonetizeOpen(false);
         router.refresh();
       }
@@ -156,7 +158,7 @@ export function CommunityScreen({
       const result = await leaveCommunity(communityId);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Left community", "success");
+        toast(t("Left community"), "success");
         setMembershipOverrides((prev) => new Map(prev).set(communityId, "left"));
         router.refresh();
       }
@@ -181,7 +183,7 @@ export function CommunityScreen({
           );
         }
         if (accept) playSound("connection-accepted");
-        toast(accept ? "Connection accepted" : "Request declined", "success");
+        toast(accept ? t("Connection accepted") : t("Request declined"), "success");
         router.refresh();
       }
     });
@@ -199,7 +201,7 @@ export function CommunityScreen({
           })
         );
         playSound("connection-request-sent");
-        toast("Connection request sent", "success");
+        toast(t("Connection request sent"), "success");
       }
     });
   };
@@ -215,13 +217,13 @@ export function CommunityScreen({
   return (
     <>
       <FeatureScreen
-        label="Community"
-        title="Your communities"
-        description="Discover builders, join communities, and grow your network."
+        label={t("Community")}
+        title={t("Your communities")}
+        description={t("Discover builders, join communities, and grow your network.")}
         action={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="h-4 w-4" aria-hidden />
-            Create
+            {t("Create")}
           </Button>
         }
         toolbar={
@@ -229,7 +231,7 @@ export function CommunityScreen({
             {pendingRequests.length > 0 && (
               <div className="rounded-2xl border border-brand/20 bg-brand/5 p-4">
                 <p className="mb-3 text-sm font-semibold text-fg-primary">
-                  Pending connection requests
+                  {t("Pending connection requests")}
                 </p>
                 <ul className="space-y-2">
                   {pendingRequests.map((req) => (
@@ -252,14 +254,14 @@ export function CommunityScreen({
                           disabled={isPending}
                           onClick={() => handleConnection(req.id, false)}
                         >
-                          Decline
+                          {t("Decline")}
                         </Button>
                         <Button
                           size="sm"
                           disabled={isPending}
                           onClick={() => handleConnection(req.id, true)}
                         >
-                          Accept
+                          {t("Accept")}
                         </Button>
                       </div>
                     </li>
@@ -270,9 +272,9 @@ export function CommunityScreen({
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <Tabs
                 tabs={[
-                  { id: "joined", label: "Joined", count: joined.length },
-                  { id: "discover", label: "Discover" },
-                  { id: "people", label: "People" },
+                  { id: "joined", label: t("Joined"), count: joined.length },
+                  { id: "discover", label: t("Discover") },
+                  { id: "people", label: t("People") },
                 ]}
                 active={tab}
                 onChange={setTab}
@@ -281,9 +283,9 @@ export function CommunityScreen({
                 value={query}
                 onChange={setQuery}
                 placeholder={
-                  tab === "people" ? "Search people..." : "Search communities..."
+                  tab === "people" ? t("Search people...") : t("Search communities...")
                 }
-                aria-label="Search"
+                aria-label={t("Search")}
               />
             </div>
           </div>
@@ -293,16 +295,16 @@ export function CommunityScreen({
           filtered.length === 0 ? (
             <EmptyState
               icon={Users}
-              title={query.trim() ? "No builders match your search" : "No builders found yet"}
+              title={query.trim() ? t("No builders match your search") : t("No builders found yet")}
               description={
                 query.trim()
-                  ? "Try a different name or browse communities to meet builders there."
-                  : "Browse communities to connect with members, or check back as more builders join."
+                  ? t("Try a different name or browse communities to meet builders there.")
+                  : t("Browse communities to connect with members, or check back as more builders join.")
               }
               action={
                 query.trim()
-                  ? { label: "Clear search", onClick: () => setQuery("") }
-                  : { label: "Browse communities", href: "/community?tab=discover" }
+                  ? { label: t("Clear search"), onClick: () => setQuery("") }
+                  : { label: t("Browse communities"), href: "/community?tab=discover" }
               }
             />
           ) : (
@@ -318,7 +320,7 @@ export function CommunityScreen({
                 const canMessage = canMessageConnection(connection.state);
                 const messageLabel = canMessage
                   ? `Message ${person.full_name ?? "builder"}`
-                  : `Connect with ${person.full_name ?? "this builder"} before messaging`;
+                  : `Connect with ${person.full_name ?? t("this builder")} before messaging`;
                 return (
                   <StaggerItem key={person.id}>
                     <Card>
@@ -330,10 +332,10 @@ export function CommunityScreen({
                         />
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-semibold text-fg-primary">
-                            {person.full_name ?? "Builder"}
+                            {person.full_name ?? t("Builder")}
                           </p>
                           <p className="truncate text-xs text-fg-muted">
-                            {person.role ?? person.build_goal ?? "Member"}
+                            {person.role ?? person.build_goal ?? t("Member")}
                           </p>
                         </div>
                       </div>
@@ -349,7 +351,7 @@ export function CommunityScreen({
                                 handleConnection(receivedConnectionId, false, person.id)
                               }
                             >
-                              Decline
+                              {t("Decline")}
                             </Button>
                             <Button
                               size="sm"
@@ -359,7 +361,7 @@ export function CommunityScreen({
                                 handleConnection(receivedConnectionId, true, person.id)
                               }
                             >
-                              Accept
+                              {t("Accept")}
                             </Button>
                           </>
                         ) : (
@@ -374,10 +376,10 @@ export function CommunityScreen({
                               <UserPlus className="h-3.5 w-3.5" aria-hidden />
                             )}
                             {connection.state === "connected"
-                              ? "Connected"
+                              ? t("Connected")
                               : connection.state === "pending-sent"
-                                ? "Pending"
-                                : "Connect"}
+                                ? t("Pending")
+                                : t("Connect")}
                           </Button>
                         )}
                         {person.connect_charges_enabled && (
@@ -386,7 +388,7 @@ export function CommunityScreen({
                             variant="ghost"
                             disabled={isPending}
                             onClick={() => setTipUser(person)}
-                            aria-label="Tip"
+                            aria-label={t("Tip")}
                           >
                             <DollarSign className="h-3.5 w-3.5" aria-hidden />
                           </Button>
@@ -412,20 +414,20 @@ export function CommunityScreen({
         ) : filtered.length === 0 ? (
           <EmptyState
             icon={Users}
-            title={tab === "joined" ? "No communities yet" : "No communities found"}
+            title={tab === "joined" ? t("No communities yet") : t("No communities found")}
             description={
               tab === "joined"
-                ? "Join a community to connect with builders who share your mission."
+                ? t("Join a community to connect with builders who share your mission.")
                 : query
-                  ? "Try a different search term."
-                  : "Browse communities to find your people."
+                  ? t("Try a different search term.")
+                  : t("Browse communities to find your people.")
             }
             action={
               tab === "discover" && query
-                ? { label: "Clear search", onClick: () => setQuery("") }
+                ? { label: t("Clear search"), onClick: () => setQuery("") }
                 : tab === "joined"
                   ? {
-                      label: "Browse communities",
+                      label: t("Browse communities"),
                       onClick: () => {
                         setTab("discover");
                         setQuery("");
@@ -476,7 +478,7 @@ export function CommunityScreen({
                             setMonetizeOpen(true);
                           }}
                         >
-                          Enable paid access
+                          {t("Enable paid access")}
                         </Button>
                       ) : role && role !== "owner" ? (
                         <Button
@@ -486,11 +488,11 @@ export function CommunityScreen({
                           disabled={isPending}
                           onClick={() => handleLeave(c.id)}
                         >
-                          Leave
+                          {t("Leave")}
                         </Button>
                       ) : role ? (
                         <Button size="sm" variant="secondary" className="w-full" disabled>
-                          Joined
+                          {t("Joined")}
                         </Button>
                       ) : (
                         <Button
@@ -499,7 +501,7 @@ export function CommunityScreen({
                           disabled={isPending}
                           onClick={() => handleJoin(c.id)}
                         >
-                          {c.is_paid ? "Subscribe" : "Join community"}
+                          {c.is_paid ? t("Subscribe") : t("Join community")}
                         </Button>
                       )
                     ) : "role" in c && c.role === "owner" && !c.is_paid ? (
@@ -513,7 +515,7 @@ export function CommunityScreen({
                           setMonetizeOpen(true);
                         }}
                       >
-                        Enable paid access
+                        {t("Enable paid access")}
                       </Button>
                     ) : "role" in c && c.role && c.role !== "owner" ? (
                       <Button
@@ -523,7 +525,7 @@ export function CommunityScreen({
                         disabled={isPending}
                         onClick={() => handleLeave(c.id)}
                       >
-                        Leave
+                        {t("Leave")}
                       </Button>
                     ) : undefined
                   }
@@ -539,28 +541,28 @@ export function CommunityScreen({
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Create community"
-        description="Start a purpose-driven community on BELONG."
+        title={t("Create community")}
+        description={t("Start a purpose-driven community on BELONG.")}
       >
         <form action={handleCreate} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input id="name" name="name" required placeholder="Community name" />
+            <Label htmlFor="name">{t("Name")}</Label>
+            <Input id="name" name="name" required placeholder={t("Community name")} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
-            <Textarea id="description" name="description" placeholder="What is this community about?" />
+            <Label htmlFor="description">{t("Description")}</Label>
+            <Textarea id="description" name="description" placeholder={t("What is this community about?")} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="tag">Tag</Label>
-            <Input id="tag" name="tag" placeholder="e.g. Startup, Wellness" />
+            <Label htmlFor="tag">{t("Tag")}</Label>
+            <Input id="tag" name="tag" placeholder={t("e.g. Startup, Wellness")} />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setCreateOpen(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" isLoading={isPending}>
-              Create
+              {t("Create")}
             </Button>
           </div>
         </form>
@@ -569,20 +571,20 @@ export function CommunityScreen({
       <Modal
         open={monetizeOpen}
         onClose={() => setMonetizeOpen(false)}
-        title="Enable paid access"
-        description="Set a monthly subscription price for your community."
+        title={t("Enable paid access")}
+        description={t("Set a monthly subscription price for your community.")}
       >
         <form action={handleMonetize} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="price">Monthly price (USD)</Label>
+            <Label htmlFor="price">{t("Monthly price (USD)")}</Label>
             <Input id="price" name="price" type="number" min="5" step="0.01" required placeholder="9.99" />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setMonetizeOpen(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" variant="brand" isLoading={isPending}>
-              Enable
+              {t("Enable")}
             </Button>
           </div>
         </form>
@@ -593,7 +595,7 @@ export function CommunityScreen({
           open={Boolean(tipUser)}
           onClose={() => setTipUser(null)}
           recipientId={tipUser.id}
-          recipientName={tipUser.full_name ?? "Builder"}
+          recipientName={tipUser.full_name ?? t("Builder")}
           mode="tip"
         />
       )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   addCommunityMember,
   createCommunityPost,
@@ -69,6 +70,7 @@ export function CommunityDetailScreen({
   inviteCandidates = [],
   highlightPostId = null,
 }: CommunityDetailScreenProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [tab, setTab] = useState("feed");
@@ -169,7 +171,7 @@ export function CommunityDetailScreen({
       if (result.error) toast(result.error, "error");
       else if (result.url) window.location.href = result.url;
       else {
-        toast("Joined community", "success");
+        toast(t("Joined community"), "success");
         setMembership({ role: "member", joinedAt: new Date().toISOString() });
         setMemberCount((count) => count + 1);
         if (!members.some((m) => m.userId === currentUser.id)) {
@@ -195,7 +197,7 @@ export function CommunityDetailScreen({
       const result = await leaveCommunity(community.id);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Left community", "success");
+        toast(t("Left community"), "success");
         setMembership(null);
         setMemberCount((count) => Math.max(0, count - 1));
         setMembers((prev) => prev.filter((m) => m.userId !== currentUser.id));
@@ -211,7 +213,7 @@ export function CommunityDetailScreen({
       const result = await createCommunityPost(community.id, postBody.trim(), postImageUrl);
       if (result.error) toast(result.error, "error");
       else if (result.post) {
-        toast("Post published", "success");
+        toast(t("Post published"), "success");
         setPostBody("");
         setPostImageUrl(null);
         setPosts((prev) => [result.post!, ...prev]);
@@ -232,7 +234,7 @@ export function CommunityDetailScreen({
       if (result.error) toast(result.error, "error");
       else if (result.url) {
         setPostImageUrl(result.url);
-        toast("Image attached", "success");
+        toast(t("Image attached"), "success");
       }
     });
   };
@@ -242,7 +244,7 @@ export function CommunityDetailScreen({
       const result = await addCommunityMember(community.id, userId);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Member added", "success");
+        toast(t("Member added"), "success");
         router.refresh();
         void syncFromServer();
       }
@@ -255,7 +257,7 @@ export function CommunityDetailScreen({
       const result = await removeCommunityMember(community.id, userId);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Member removed", "success");
+        toast(t("Member removed"), "success");
         setMembers((prev) => prev.filter((m) => m.userId !== userId));
         setMemberCount((c) => Math.max(0, c - 1));
         router.refresh();
@@ -274,7 +276,7 @@ export function CommunityDetailScreen({
       const result = await configurePaidCommunity(community.id, cents);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Paid access enabled", "success");
+        toast(t("Paid access enabled"), "success");
         setMonetizeOpen(false);
         router.refresh();
       }
@@ -284,14 +286,14 @@ export function CommunityDetailScreen({
   return (
     <>
       <FeatureScreen
-        label="Community"
+        label={t("Community")}
         title={community.name}
         description={community.description ?? undefined}
         action={
           <Link href="/community">
             <Button variant="ghost" className="w-full sm:w-auto">
               <ArrowLeft className="h-4 w-4" aria-hidden />
-              All communities
+              {t("All communities")}
             </Button>
           </Link>
         }
@@ -326,7 +328,7 @@ export function CommunityDetailScreen({
                   </div>
                   <p className="mt-2 text-caption text-fg-muted">
                     {memberCount} member{memberCount === 1 ? "" : "s"}
-                    {owner && <> · Led by {owner.full_name ?? "Builder"}</>}
+                    {owner && <>{" "}{t("· Led by")}{" "}{owner.full_name ?? t("Builder")}</>}
                   </p>
                 </div>
               </div>
@@ -334,7 +336,7 @@ export function CommunityDetailScreen({
               <div className="flex flex-wrap gap-2">
                 {!isMember && (
                   <Button disabled={isPending} onClick={handleJoin} className="w-full sm:w-auto">
-                    {community.is_paid ? "Subscribe" : "Join community"}
+                    {community.is_paid ? t("Subscribe") : t("Join community")}
                   </Button>
                 )}
                 {isMember && !isOwner && (
@@ -344,7 +346,7 @@ export function CommunityDetailScreen({
                     onClick={handleLeave}
                     className="w-full sm:w-auto"
                   >
-                    Leave
+                    {t("Leave")}
                   </Button>
                 )}
                 {isOwner && !community.is_paid && (
@@ -354,7 +356,7 @@ export function CommunityDetailScreen({
                     onClick={() => setMonetizeOpen(true)}
                     className="w-full sm:w-auto"
                   >
-                    Enable paid access
+                    {t("Enable paid access")}
                   </Button>
                 )}
               </div>
@@ -363,7 +365,7 @@ export function CommunityDetailScreen({
         </Card>
 
         {isMember && (
-          <SegmentErrorBoundary title="Copilot unavailable">
+          <SegmentErrorBoundary title={t("Copilot unavailable")}>
             <CopilotPanel
               contextType="community"
               contextId={community.id}
@@ -379,8 +381,8 @@ export function CommunityDetailScreen({
         <div className="mt-6 overflow-x-auto">
           <Tabs
             tabs={[
-              { id: "feed", label: "Activity", count: posts.length },
-              { id: "members", label: "Members", count: memberCount },
+              { id: "feed", label: t("Activity"), count: posts.length },
+              { id: "members", label: t("Members"), count: memberCount },
             ]}
             active={tab}
             onChange={setTab}
@@ -410,7 +412,7 @@ export function CommunityDetailScreen({
             {canModerate && inviteCandidates.length > 0 && (
               <Card>
                 <CardContent className="pt-6">
-                  <p className="mb-3 text-sm font-medium text-fg-primary">Invite connections</p>
+                  <p className="mb-3 text-sm font-medium text-fg-primary">{t("Invite connections")}</p>
                   <ul className="space-y-2">
                     {inviteCandidates
                       .filter((u) => !members.some((m) => m.userId === u.id))
@@ -426,14 +428,14 @@ export function CommunityDetailScreen({
                               fallback={formatInitials(user.full_name)}
                               size="sm"
                             />
-                            <span className="text-sm">{user.full_name ?? "Builder"}</span>
+                            <span className="text-sm">{user.full_name ?? t("Builder")}</span>
                           </div>
                           <Button
                             size="sm"
                             disabled={isPending}
                             onClick={() => handleInviteMember(user.id)}
                           >
-                            Add
+                            {t("Add")}
                           </Button>
                         </li>
                       ))}
@@ -444,8 +446,8 @@ export function CommunityDetailScreen({
             {members.length === 0 ? (
               <EmptyState
                 icon={Users}
-                title="No members yet"
-                description="This community is waiting for its first members."
+                title={t("No members yet")}
+                description={t("This community is waiting for its first members.")}
               />
             ) : (
               <Card>
@@ -463,7 +465,7 @@ export function CommunityDetailScreen({
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <p className="truncate font-medium text-fg-primary">
-                              {member.fullName ?? "Builder"}
+                              {member.fullName ?? t("Builder")}
                               {member.userId === currentUser.id && (
                                 <span className="text-fg-muted"> (you)</span>
                               )}
@@ -492,7 +494,7 @@ export function CommunityDetailScreen({
                               disabled={isPending}
                               onClick={() => handleRemoveMember(member.userId)}
                             >
-                              Remove
+                              {t("Remove")}
                             </Button>
                           )}
                       </li>
@@ -508,20 +510,20 @@ export function CommunityDetailScreen({
       <Modal
         open={monetizeOpen}
         onClose={() => setMonetizeOpen(false)}
-        title="Enable paid access"
-        description="Set a monthly subscription price for your community."
+        title={t("Enable paid access")}
+        description={t("Set a monthly subscription price for your community.")}
       >
         <form action={handleMonetize} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="price">Monthly price (USD)</Label>
+            <Label htmlFor="price">{t("Monthly price (USD)")}</Label>
             <Input id="price" name="price" type="number" min="5" step="0.01" required placeholder="9.99" />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setMonetizeOpen(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" variant="brand" isLoading={isPending}>
-              Enable
+              {t("Enable")}
             </Button>
           </div>
         </form>

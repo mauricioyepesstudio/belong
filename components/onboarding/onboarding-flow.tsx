@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { completeOnboarding } from "@/lib/actions/onboarding";
 import { BUILD_GOAL_PROMPTS, BUILD_GOALS } from "@/engines/mission/config";
 import { Button, ErrorMessage, Input, Textarea } from "@/components/ui";
@@ -18,6 +19,7 @@ type OnboardingFlowProps = {
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 
 export function OnboardingFlow({ initialName = "" }: OnboardingFlowProps) {
+  const t = useT();
   const [step, setStep] = useState<Step>("goal");
   const [buildGoal, setBuildGoal] = useState<BuildGoal | null>(null);
   const [buildVision, setBuildVision] = useState("");
@@ -110,12 +112,12 @@ export function OnboardingFlow({ initialName = "" }: OnboardingFlowProps) {
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.45, ease }}
             >
-              <p className="text-label">Welcome to BELONG</p>
+              <p className="text-label">{t("Welcome to BELONG")}</p>
               <h1 className="mt-4 text-display text-fg-primary">
-                What do you want to build?
+                {t("What do you want to build?")}
               </h1>
               <p className="mt-3 max-w-lg text-body-lg">
-                Choose what matters most right now. You can always evolve your path.
+                {t("Choose what matters most right now. You can always evolve your path.")}
               </p>
 
               <motion.div
@@ -198,10 +200,10 @@ export function OnboardingFlow({ initialName = "" }: OnboardingFlowProps) {
                 {BUILD_GOALS.find((g) => g.id === buildGoal)?.label}
               </p>
               <h1 className="mt-4 text-heading-lg text-fg-primary">
-                Tell us more about your vision
+                {t("Tell us more about your vision")}
               </h1>
               <p className="mt-3 text-body">
-                Optional — share a sentence or two about what you&apos;re building.
+                {t("Optional — share a sentence or two about what you're building.")}
               </p>
 
               <div className="mt-8 surface-glass rounded-2xl p-6">
@@ -216,10 +218,10 @@ export function OnboardingFlow({ initialName = "" }: OnboardingFlowProps) {
 
               <div className="mt-8 flex justify-between">
                 <Button variant="ghost" onClick={() => setStep("goal")}>
-                  Back
+                  {t("Back")}
                 </Button>
                 <Button size="lg" onClick={goToProfileOrComplete}>
-                  Continue
+                  {t("Continue")}
                 </Button>
               </div>
             </motion.div>
@@ -233,18 +235,18 @@ export function OnboardingFlow({ initialName = "" }: OnboardingFlowProps) {
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.45, ease }}
             >
-              <p className="text-label">Almost there</p>
+              <p className="text-label">{t("Almost there")}</p>
               <h1 className="mt-4 text-heading-lg text-fg-primary">
-                What should we call you?
+                {t("What should we call you?")}
               </h1>
-              <p className="mt-3 text-body">Your name appears on your BELONG profile.</p>
+              <p className="mt-3 text-body">{t("Your name appears on your BELONG profile.")}</p>
 
               <div className="mt-8 surface-glass rounded-2xl p-6">
                 <Input
                   autoFocus
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Your full name"
+                  placeholder={t("Your full name")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && fullName.trim()) setStep("complete");
                   }}
@@ -258,7 +260,7 @@ export function OnboardingFlow({ initialName = "" }: OnboardingFlowProps) {
                   isLoading={pending}
                   onClick={() => setStep("complete")}
                 >
-                  Continue
+                  {t("Continue")}
                 </Button>
               </div>
             </motion.div>
@@ -285,7 +287,7 @@ export function OnboardingFlow({ initialName = "" }: OnboardingFlowProps) {
                 transition={{ delay: 0.2 }}
                 className="mt-8 text-heading-lg text-fg-primary"
               >
-                Your direction is set
+                {t("Your direction is set")}
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0 }}
@@ -293,8 +295,7 @@ export function OnboardingFlow({ initialName = "" }: OnboardingFlowProps) {
                 transition={{ delay: 0.3 }}
                 className="mt-3 max-w-md text-body"
               >
-                Next, find a community, meet builders, and turn your goal into a
-                project. Home will guide you one step at a time.
+                {t("Next, find a community, meet builders, and turn your goal into a project. Home will guide you one step at a time.")}
               </motion.p>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -303,7 +304,7 @@ export function OnboardingFlow({ initialName = "" }: OnboardingFlowProps) {
                 className="mt-8"
               >
                 <Button size="lg" isLoading={pending} onClick={submit}>
-                  Go to my home
+                  {t("Go to my home")}
                 </Button>
               </motion.div>
             </motion.div>

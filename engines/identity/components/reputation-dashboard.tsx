@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ReputationProfile } from "@/engines/identity/reputation";
 import { Badge, ProgressBar } from "@/systems/design-system";
 import { formatDistanceToNow } from "@/lib/format";
@@ -17,39 +18,40 @@ import Link from "next/link";
 import { GlassCard } from "@/engines/belong/components/dashboard/primitives";
 
 export function ReputationSummary({ reputation }: { reputation: ReputationProfile }) {
+  const t = useT();
   return (
     <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <SummaryCard
         icon={TrendingUp}
-        label="Total Impact"
+        label={t("Total Impact")}
         value={String(reputation.totalImpact)}
         detail={reputation.reputationLevel}
         href="/profile"
       />
       <SummaryCard
         icon={Sparkles}
-        label="Reputation Level"
+        label={t("Reputation Level")}
         value={reputation.reputationLevel}
         detail={`${reputation.progressToNext}% to next`}
         href="/profile"
       />
       <SummaryCard
         icon={Flame}
-        label="Current Streak"
+        label={t("Current Streak")}
         value={`${reputation.currentStreak}d`}
         detail={`Best: ${reputation.longestStreak}d`}
         href="/profile"
       />
       <SummaryCard
         icon={Trophy}
-        label="Founder Rank"
+        label={t("Founder Rank")}
         value={`#${reputation.ranks.founderRank}`}
         detail={`of ${Math.max(reputation.ranks.totalFounders, 1)} founders`}
         href="/profile"
       />
       <SummaryCard
         icon={Users}
-        label="Community Rank"
+        label={t("Community Rank")}
         value={`#${reputation.ranks.communityRank}`}
         detail={`of ${Math.max(reputation.ranks.totalContributors, 1)} contributors`}
         href="/profile"
@@ -88,6 +90,7 @@ function SummaryCard({
 }
 
 export function ReputationDashboard({ reputation }: { reputation: ReputationProfile }) {
+  const t = useT();
   const { scores } = reputation;
 
   return (
@@ -95,10 +98,10 @@ export function ReputationDashboard({ reputation }: { reputation: ReputationProf
       <ReputationSummary reputation={reputation} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <ScoreTile label="Reputation score" value={scores.reputationScore} icon={Sparkles} />
-        <ScoreTile label="Founder score" value={scores.founderScore} icon={Trophy} />
-        <ScoreTile label="Collaboration" value={scores.collaborationScore} icon={Users} />
-        <ScoreTile label="Community contributions" value={scores.communityContributionScore} icon={Award} />
+        <ScoreTile label={t("Reputation score")} value={scores.reputationScore} icon={Sparkles} />
+        <ScoreTile label={t("Founder score")} value={scores.founderScore} icon={Trophy} />
+        <ScoreTile label={t("Collaboration")} value={scores.collaborationScore} icon={Users} />
+        <ScoreTile label={t("Community contributions")} value={scores.communityContributionScore} icon={Award} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -106,7 +109,7 @@ export function ReputationDashboard({ reputation }: { reputation: ReputationProf
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-fg-muted">
               <Target className="h-4 w-4" aria-hidden />
-              <span className="text-caption">Mission completion rate</span>
+              <span className="text-caption">{t("Mission completion rate")}</span>
             </div>
             <Badge variant="brand">{scores.missionCompletionRate}%</Badge>
           </div>
@@ -116,7 +119,7 @@ export function ReputationDashboard({ reputation }: { reputation: ReputationProf
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-fg-muted">
               <Award className="h-4 w-4" aria-hidden />
-              <span className="text-caption">Project completion score</span>
+              <span className="text-caption">{t("Project completion score")}</span>
             </div>
             <Badge variant="brand">{scores.projectCompletionScore}%</Badge>
           </div>
@@ -127,7 +130,7 @@ export function ReputationDashboard({ reputation }: { reputation: ReputationProf
       {reputation.eventTotals.length > 0 && (
         <GlassCard className="divide-y divide-white/[0.06]">
           <div className="p-5">
-            <h3 className="text-sm font-medium text-fg-primary">Impact by module</h3>
+            <h3 className="text-sm font-medium text-fg-primary">{t("Impact by module")}</h3>
           </div>
           {reputation.eventTotals.map((item) => (
             <div key={item.module} className="flex items-center justify-between px-5 py-4">
@@ -143,7 +146,7 @@ export function ReputationDashboard({ reputation }: { reputation: ReputationProf
       {reputation.recentEvents.length > 0 && (
         <GlassCard className="divide-y divide-white/[0.06]">
           <div className="p-5">
-            <h3 className="text-sm font-medium text-fg-primary">Recent impact events</h3>
+            <h3 className="text-sm font-medium text-fg-primary">{t("Recent impact events")}</h3>
           </div>
           {reputation.recentEvents.slice(0, 12).map((event) => (
             <div key={event.id} className="flex items-start justify-between gap-4 px-5 py-4">

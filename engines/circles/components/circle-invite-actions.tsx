@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { respondToCircleInvite } from "@/lib/actions/circles";
@@ -11,6 +12,7 @@ type CircleInviteActionsProps = {
 };
 
 export function CircleInviteActions({ circleId, circleName }: CircleInviteActionsProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -36,10 +38,10 @@ export function CircleInviteActions({ circleId, circleName }: CircleInviteAction
         isLoading={isPending}
         onClick={() => respond(true)}
       >
-        Accept
+        {t("Accept")}
       </Button>
       <Button variant="ghost" size="sm" disabled={isPending} onClick={() => respond(false)}>
-        Decline
+        {t("Decline")}
       </Button>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { ErrorFallback } from "@/components/error/error-fallback";
 
 export default function ProjectDetailError({
@@ -9,11 +10,12 @@ export default function ProjectDetailError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useT();
   return (
     <ErrorFallback
       error={error}
       reset={reset}
-      title="Could not load this project"
+      title={t("Could not load this project")}
     />
   );
 }

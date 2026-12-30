@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { Avatar, Logo } from "@/systems/design-system";
 import { formatInitials } from "@/lib/format";
 import { mainNav, homeTopNav, isNavActive } from "@/systems/navigation";
@@ -34,6 +35,7 @@ export function AppTopNav({
   unreadNotifications = 0,
   unreadMessages = 0,
 }: AppTopNavProps) {
+  const t = useT();
   const pathname = usePathname();
   const isDashboard = pathname === "/dashboard";
   const title = getPageTitle(pathname);
@@ -46,7 +48,7 @@ export function AppTopNav({
           {isDashboard ? (
             <nav
               className="hide-scrollbar hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto lg:flex"
-              aria-label="Primary destinations"
+              aria-label={t("Primary destinations")}
             >
               {homeTopNav.map((item) => {
                 const active = item.label === "Today";
@@ -77,7 +79,7 @@ export function AppTopNav({
           <Link
             href="/search"
             className="flex h-9 w-9 items-center justify-center rounded-xl text-fg-muted transition-colors hover:bg-bg-hover hover:text-fg-primary focus-ring"
-            aria-label="Search"
+            aria-label={t("Search")}
           >
             <Search className="h-[18px] w-[18px]" aria-hidden />
           </Link>
@@ -100,7 +102,7 @@ export function AppTopNav({
           <Link
             href="/profile"
             className="ml-1 flex items-center gap-2 rounded-xl p-1 transition-colors hover:bg-bg-hover"
-            aria-label="Your profile"
+            aria-label={t("Your profile")}
           >
             <Avatar
               fallback={formatInitials(profile?.full_name)}

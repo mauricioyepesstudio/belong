@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { createMarketplaceCheckout } from "@/lib/actions/billing";
 import type { ListingWithSeller } from "@/engines/marketplace/data";
 import { formatCents } from "@/engines/billing";
@@ -23,6 +24,7 @@ export function ListingDetailView({
   listing: ListingWithSeller;
   currentUserId: string;
 }) {
+  const t = useT();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
   const isOwner = listing.seller_id === currentUserId;
@@ -37,14 +39,14 @@ export function ListingDetailView({
 
   return (
     <FeatureScreen
-      label="Resources"
+      label={t("Resources")}
       title={listing.title}
       description={formatCents(listing.price_cents)}
       action={
         <Link href="/marketplace">
           <Button variant="ghost">
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            Back to resources
+            {t("Back to resources")}
           </Button>
         </Link>
       }
@@ -58,14 +60,14 @@ export function ListingDetailView({
             />
             <div className="min-w-0 flex-1">
               <p className="font-medium text-fg-primary">
-                {listing.seller.full_name ?? "Seller"}
+                {listing.seller.full_name ?? t("Seller")}
               </p>
               <p className="text-caption text-fg-muted">
-                BELONG provider · <span className="capitalize">{listing.status}</span>
+                {t("BELONG provider ·")}{" "}<span className="capitalize">{listing.status}</span>
               </p>
             </div>
             <Link href={`/people/${listing.seller_id}`}>
-              <Button variant="secondary" size="sm">View provider</Button>
+              <Button variant="secondary" size="sm">{t("View provider")}</Button>
             </Link>
           </div>
           {listing.description && (
@@ -75,10 +77,9 @@ export function ListingDetailView({
             <div className="flex items-start gap-3">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
               <div>
-                <p className="font-medium text-fg-primary">Provider-fulfilled resource</p>
+                <p className="font-medium text-fg-primary">{t("Provider-fulfilled resource")}</p>
                 <p className="mt-1 text-sm leading-6 text-fg-muted">
-                  The provider arranges delivery, access, or next steps directly after purchase.
-                  BELONG does not currently promise an automatic file download.
+                  {t("The provider arranges delivery, access, or next steps directly after purchase. BELONG does not currently promise an automatic file download.")}
                 </p>
               </div>
             </div>
@@ -86,15 +87,15 @@ export function ListingDetailView({
           {!isOwner && listing.status === "active" && listing.seller.connect_charges_enabled && (
             <Button variant="brand" disabled={isPending} isLoading={isPending} onClick={handlePurchase}>
               <MessageSquare className="h-4 w-4" aria-hidden />
-              Request for {formatCents(listing.price_cents)}
+              {t("Request for")}{" "}{formatCents(listing.price_cents)}
             </Button>
           )}
           {!isOwner && listing.status === "active" && !listing.seller.connect_charges_enabled && (
-            <p className="text-sm text-fg-muted">This provider is not accepting payments yet.</p>
+            <p className="text-sm text-fg-muted">{t("This provider is not accepting payments yet.")}</p>
           )}
           {!isOwner && listing.status !== "active" && (
             <p className="text-sm text-fg-muted">
-              This listing is no longer available for purchase.
+              {t("This listing is no longer available for purchase.")}
             </p>
           )}
         </CardContent>

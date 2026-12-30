@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ProjectTask, ProjectTaskStatus } from "@/lib/core/project-workspace";
 import { createProjectTask, moveProjectTask, updateProjectTask } from "@/lib/actions/project-workspace";
 import {
@@ -52,6 +53,7 @@ export function ProjectTasksTab({
   canApproveWork: boolean;
   onActivityCommitted?: () => void;
 }) {
+  const t = useT();
   const { toast } = useToast();
   const [tasks, setTasks] = useState(() => uniqueTasks(initialTasks));
   const [title, setTitle] = useState("");
@@ -77,9 +79,9 @@ export function ProjectTasksTab({
         const result = await createProjectTask(projectId, { title: taskTitle });
         if (result.error) toast(result.error, "error");
         else if (!result.taskId?.trim()) {
-          toast("Task creation could not be confirmed. Refresh the board before trying again.", "error");
+          toast(t("Task creation could not be confirmed. Refresh the board before trying again."), "error");
         } else {
-          toast("Task created", "success");
+          toast(t("Task created"), "success");
           setTitle("");
           setTasks((prev) => {
             if (prev.some((task) => task.id === result.taskId)) return prev;
@@ -105,7 +107,7 @@ export function ProjectTasksTab({
           });
         }
       } catch {
-        toast("Task creation could not be confirmed. Refresh the board before trying again.", "error");
+        toast(t("Task creation could not be confirmed. Refresh the board before trying again."), "error");
       } finally {
         creatingTaskRef.current = false;
       }
@@ -116,7 +118,7 @@ export function ProjectTasksTab({
     if (mutatingTaskIdsRef.current.has(task.id)) return;
     if (task.status === status && task.sortOrder === index) return;
     if (status === "done" && task.status !== "done" && !canApproveWork) {
-      toast("The project owner must approve work before it is completed", "error");
+      toast(t("The project owner must approve work before it is completed"), "error");
       return;
     }
 
@@ -136,7 +138,7 @@ export function ProjectTasksTab({
         if (result.warning) toast(result.warning, "info");
         onActivityCommitted?.();
       } catch {
-        toast("Task could not be moved. Please try again.", "error");
+        toast(t("Task could not be moved. Please try again."), "error");
       } finally {
         mutatingTaskIdsRef.current.delete(task.id);
       }
@@ -154,7 +156,7 @@ export function ProjectTasksTab({
   const handleApprove = (task: ProjectTask) => {
     if (mutatingTaskIdsRef.current.has(task.id)) return;
     if (!canApproveWork) {
-      toast("The project owner must approve work before it is completed", "error");
+      toast(t("The project owner must approve work before it is completed"), "error");
       return;
     }
     const doneIndex = tasksByStatus("done").length;
@@ -173,10 +175,10 @@ export function ProjectTasksTab({
               : item
           )
         );
-        toast(result.warning ?? "Contribution approved", result.warning ? "info" : "success");
+        toast(result.warning ?? t("Contribution approved"), result.warning ? "info" : "success");
         onActivityCommitted?.();
       } catch {
-        toast("Task could not be approved. Please try again.", "error");
+        toast(t("Task could not be approved. Please try again."), "error");
       } finally {
         mutatingTaskIdsRef.current.delete(task.id);
       }
@@ -196,14 +198,14 @@ export function ProjectTasksTab({
         setTasks((current) =>
           current.map((item) =>
             item.id === task.id
-              ? { ...item, assigneeId: currentUserId, assigneeName: currentUserName ?? "You" }
+              ? { ...item, assigneeId: currentUserId, assigneeName: currentUserName ?? t("You") }
               : item
           )
         );
-        toast("Task claimed", "success");
+        toast(t("Task claimed"), "success");
         onActivityCommitted?.();
       } catch {
-        toast("Task could not be claimed. Please try again.", "error");
+        toast(t("Task could not be claimed. Please try again."), "error");
       } finally {
         mutatingTaskIdsRef.current.delete(task.id);
       }
@@ -214,8 +216,8 @@ export function ProjectTasksTab({
     return (
       <EmptyState
         icon={FolderKanban}
-        title="Join to manage tasks"
-        description="Become a project member to create and move tasks on the board."
+        title={t("Join to manage tasks")}
+        description={t("Become a project member to create and move tasks on the board.")}
         className="mt-6 py-10"
       />
     );
@@ -226,18 +228,18 @@ export function ProjectTasksTab({
       <Card>
         <CardContent className="flex flex-wrap items-end gap-3 pt-6">
           <div className="min-w-[200px] flex-1">
-            <Label htmlFor="new-task">New task</Label>
+            <Label htmlFor="new-task">{t("New task")}</Label>
             <Input
               id="new-task"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="What needs to be done?"
+              placeholder={t("What needs to be done?")}
               disabled={isPending}
             />
           </div>
           <Button disabled={isPending || !title.trim()} onClick={handleCreate}>
             <Plus className="h-4 w-4" aria-hidden />
-            Add task
+            {t("Add task")}
           </Button>
         </CardContent>
       </Card>
@@ -274,13 +276,13 @@ export function ProjectTasksTab({
                     </Badge>
                     {task.deadline && (
                       <span className="text-micro text-fg-faint">
-                        Due {new Date(task.deadline).toLocaleDateString()}
+                        {t("Due")}{" "}{new Date(task.deadline).toLocaleDateString()}
                       </span>
                     )}
                   </div>
                   {task.assigneeName && (
                     <p className="mt-2 text-micro text-fg-muted">
-                      {task.assigneeId === currentUserId ? "Assigned to you" : `@${task.assigneeName}`}
+                      {task.assigneeId === currentUserId ? t("Assigned to you") : `@${task.assigneeName}`}
                     </p>
                   )}
                   {!task.assigneeId && (
@@ -294,7 +296,7 @@ export function ProjectTasksTab({
                       onClick={() => handleClaim(task)}
                     >
                       <UserCheck className="h-3.5 w-3.5" aria-hidden />
-                      Claim task
+                      {t("Claim task")}
                     </Button>
                   )}
                   {task.status === "review" && canApproveWork && (
@@ -308,7 +310,7 @@ export function ProjectTasksTab({
                       onClick={() => handleApprove(task)}
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
-                      Approve work
+                      {t("Approve work")}
                     </Button>
                   )}
                   <select
@@ -325,7 +327,7 @@ export function ProjectTasksTab({
                     }}
                     className="mt-2 h-7 w-full rounded-lg border border-white/[0.08] bg-white/[0.04] px-2 text-xs text-fg-muted focus:outline-none focus:ring-1 focus:ring-brand-primary"
                   >
-                    <option value="">Move to...</option>
+                    <option value="">{t("Move to...")}</option>
                     {COLUMNS.filter((c) => c.id !== task.status).map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.label}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { DiscoverCommunity } from "@/engines/core/types";
 import { Badge } from "@/systems/design-system";
 import Link from "next/link";
@@ -13,6 +14,7 @@ export function HomeTrendingCommunities({
   communities: DiscoverCommunity[];
   joinedCount: number;
 }) {
+  const t = useT();
   const trending = [...communities]
     .sort((a, b) => b.memberCount - a.memberCount)
     .slice(0, 4);
@@ -22,22 +24,22 @@ export function HomeTrendingCommunities({
       <section aria-labelledby="home-trending-heading">
         <SectionHeading
           id="home-trending-heading"
-          label="Discover"
-          title="Trending communities"
+          label={t("Discover")}
+          title={t("Trending communities")}
         />
         <GlassCard className="px-5 py-6 text-center">
           <p className="text-sm font-medium text-fg-primary">
             {joinedCount > 0
-              ? "You’re connected to every available community."
-              : "Communities are taking shape."}
+              ? t("You’re connected to every available community.")
+              : t("Communities are taking shape.")}
           </p>
           <p className="mt-1 text-sm text-fg-muted">
             {joinedCount > 0
-              ? "Keep contributing, or start a new space around a shared purpose."
-              : "Explore again soon to meet builders working on what matters to you."}
+              ? t("Keep contributing, or start a new space around a shared purpose.")
+              : t("Explore again soon to meet builders working on what matters to you.")}
           </p>
           <Link href="/community" className="mt-3 inline-flex text-sm font-medium text-brand hover:underline">
-            {joinedCount > 0 ? "Open your communities" : "Browse communities"}
+            {joinedCount > 0 ? t("Open your communities") : t("Browse communities")}
           </Link>
         </GlassCard>
       </section>
@@ -48,8 +50,8 @@ export function HomeTrendingCommunities({
     <section aria-labelledby="home-trending-heading">
       <SectionHeading
         id="home-trending-heading"
-        label="Discover"
-        title="Trending communities"
+        label={t("Discover")}
+        title={t("Trending communities")}
       />
       <div className="-mx-1 flex gap-3 overflow-x-auto pb-1 snap-x snap-mandatory">
         {trending.map((community) => (

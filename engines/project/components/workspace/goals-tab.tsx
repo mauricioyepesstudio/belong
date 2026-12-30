@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ProjectGoal } from "@/lib/core/project-workspace";
 import { createProjectGoal, updateProjectGoalProgress } from "@/lib/actions/project-workspace";
 import {
@@ -29,11 +30,12 @@ function GoalList({
   isPending: boolean;
   onBumpProgress: (goalId: string, current: number) => void;
 }) {
+  const t = useT();
   return (
     <div>
       <h3 className="mb-3 text-sm font-medium text-fg-muted">{label}</h3>
       {items.length === 0 ? (
-        <p className="text-caption">No {label.toLowerCase()} yet.</p>
+        <p className="text-caption">{t("No")}{" "}{label.toLowerCase()} yet.</p>
       ) : (
         <ul className="space-y-3">
           {items.map((goal) => (
@@ -53,7 +55,7 @@ function GoalList({
                   disabled={isPending}
                   onClick={() => onBumpProgress(goal.id, goal.progressPercent)}
                 >
-                  +25% progress
+                  {t("+25% progress")}
                 </Button>
               )}
             </li>
@@ -73,6 +75,7 @@ export function ProjectGoalsTab({
   goals: ProjectGoal[];
   isMember: boolean;
 }) {
+  const t = useT();
   const { toast } = useToast();
   const [goals, setGoals] = useState(initialGoals);
   const [title, setTitle] = useState("");
@@ -95,11 +98,11 @@ export function ProjectGoalsTab({
           toast(result.error, "error");
           return;
         }
-        toast("Goal created", "success");
+        toast(t("Goal created"), "success");
         setTitle("");
         window.location.reload();
       } catch {
-        toast("Goal creation could not be confirmed. Refresh before trying again.", "error");
+        toast(t("Goal creation could not be confirmed. Refresh before trying again."), "error");
       } finally {
         creatingGoal.current = false;
       }
@@ -125,7 +128,7 @@ export function ProjectGoalsTab({
           )
         );
       } catch {
-        toast("Goal progress could not be confirmed. Refresh before trying again.", "error");
+        toast(t("Goal progress could not be confirmed. Refresh before trying again."), "error");
       } finally {
         pendingProgress.current.delete(goalId);
       }
@@ -136,8 +139,8 @@ export function ProjectGoalsTab({
     return (
       <EmptyState
         icon={Target}
-        title="Join to set goals"
-        description="Track weekly and quarterly goals for this project."
+        title={t("Join to set goals")}
+        description={t("Track weekly and quarterly goals for this project.")}
         className="mt-6 py-10"
       />
     );
@@ -148,12 +151,12 @@ export function ProjectGoalsTab({
       <Card>
         <CardContent className="flex flex-wrap items-end gap-3 pt-6">
           <div className="min-w-[180px] flex-1">
-            <Label htmlFor="goal-title">New goal</Label>
+            <Label htmlFor="goal-title">{t("New goal")}</Label>
             <Input
               id="goal-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Goal title"
+              placeholder={t("Goal title")}
               disabled={isPending}
             />
           </div>
@@ -162,11 +165,11 @@ export function ProjectGoalsTab({
             value={goalType}
             onChange={(e) => setGoalType(e.target.value as "weekly" | "quarterly")}
           >
-            <option value="weekly">Weekly</option>
-            <option value="quarterly">Quarterly</option>
+            <option value="weekly">{t("Weekly")}</option>
+            <option value="quarterly">{t("Quarterly")}</option>
           </select>
           <Button disabled={isPending || !title.trim()} onClick={handleCreate}>
-            Add goal
+            {t("Add goal")}
           </Button>
         </CardContent>
       </Card>
@@ -174,14 +177,14 @@ export function ProjectGoalsTab({
       <div className="grid gap-6 md:grid-cols-2">
         <GoalList
           items={weekly}
-          label="Weekly goals"
+          label={t("Weekly goals")}
           isMember={isMember}
           isPending={isPending}
           onBumpProgress={bumpProgress}
         />
         <GoalList
           items={quarterly}
-          label="Quarter goals"
+          label={t("Quarter goals")}
           isMember={isMember}
           isPending={isPending}
           onBumpProgress={bumpProgress}

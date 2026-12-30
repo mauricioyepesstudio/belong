@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { PLATFORM_TIERS, TIER_ICONS } from "@/engines/billing/config";
 import { CheckoutButton } from "@/engines/billing/components/checkout-button";
 import { Badge, Button, Card, CardContent } from "@/systems/design-system";
@@ -12,6 +13,7 @@ type PricingCardsProps = {
 };
 
 export function PricingCards({ currentTier = "free" }: PricingCardsProps) {
+  const t = useT();
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       {PLATFORM_TIERS.map((tier) => {
@@ -38,7 +40,7 @@ export function PricingCards({ currentTier = "free" }: PricingCardsProps) {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-lg font-semibold text-fg-primary">{tier.name}</h3>
-                    {isCurrent && <Badge variant="brand">Current</Badge>}
+                    {isCurrent && <Badge variant="brand">{t("Current")}</Badge>}
                   </div>
                   <p className="text-2xl font-bold text-fg-primary">
                     {tier.price}
@@ -64,16 +66,16 @@ export function PricingCards({ currentTier = "free" }: PricingCardsProps) {
                 {tier.stripeTier ? (
                   isCurrent ? (
                     <Button variant="secondary" className="w-full" disabled>
-                      Current plan
+                      {t("Current plan")}
                     </Button>
                   ) : (
                     <CheckoutButton tier={tier.stripeTier} className="w-full" variant="brand">
-                      Upgrade to {tier.name}
+                      {t("Upgrade to")}{" "}{tier.name}
                     </CheckoutButton>
                   )
                 ) : (
                   <Button variant="secondary" className="w-full" disabled>
-                    {isCurrent ? "Current plan" : "Included"}
+                    {isCurrent ? t("Current plan") : t("Included")}
                   </Button>
                 )}
               </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { createProject, joinProject } from "@/lib/actions/projects";
 import { enableProjectFunding } from "@/lib/actions/billing";
 import { formatCents, FundProjectModal } from "@/engines/billing";
@@ -49,6 +50,7 @@ export function ProjectScreen({
   communities,
   currentUserId,
 }: ProjectScreenProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [tab, setTab] = useState("mine-active");
@@ -104,7 +106,7 @@ export function ProjectScreen({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Project created", "success");
+        toast(t("Project created"), "success");
         setCreateOpen(false);
         if (result.id) router.push(`/projects/${result.id}`);
         else router.refresh();
@@ -117,7 +119,7 @@ export function ProjectScreen({
       const result = await joinProject(projectId);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Joined project", "success");
+        toast(t("Joined project"), "success");
         setJoinedIds((prev) => new Set(prev).add(projectId));
         router.push(`/projects/${projectId}`);
       }
@@ -128,7 +130,7 @@ export function ProjectScreen({
     if (!fundingProjectId) return;
     const goal = parseFloat(formData.get("goal") as string);
     if (Number.isNaN(goal) || goal < 5) {
-      toast("Enter a valid funding goal of at least $5", "error");
+      toast(t("Enter a valid funding goal of at least $5"), "error");
       return;
     }
     const cents = Math.round(goal * 100);
@@ -136,7 +138,7 @@ export function ProjectScreen({
       const result = await enableProjectFunding(fundingProjectId, cents);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Funding enabled", "success");
+        toast(t("Funding enabled"), "success");
         setFundingProjectId(null);
         router.refresh();
       }
@@ -170,7 +172,7 @@ export function ProjectScreen({
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               {project.community && <Badge variant="outline">{project.community.name}</Badge>}
-              {project.funding_enabled && <Badge variant="brand">Funding</Badge>}
+              {project.funding_enabled && <Badge variant="brand">{t("Funding")}</Badge>}
               <span className="text-micro text-fg-muted">
                 {project.memberCount} member{project.memberCount === 1 ? "" : "s"}
                 {project.deadline
@@ -182,8 +184,8 @@ export function ProjectScreen({
             {project.funding_enabled && project.funding_goal_cents ? (
               <div className="space-y-1">
                 <div className="flex justify-between text-xs text-fg-muted">
-                  <span>Raised {formatCents(project.funding_raised_cents ?? 0)}</span>
-                  <span>Goal {formatCents(project.funding_goal_cents)}</span>
+                  <span>{t("Raised")}{" "}{formatCents(project.funding_raised_cents ?? 0)}</span>
+                  <span>{t("Goal")}{" "}{formatCents(project.funding_goal_cents)}</span>
                 </div>
                 <ProgressBar value={fundingProgress} animate={false} />
               </div>
@@ -199,7 +201,7 @@ export function ProjectScreen({
               disabled={isPending}
               onClick={() => handleJoin(project.id)}
             >
-              Join &amp; contribute
+              {t("Join & contribute")}
             </Button>
           ) : isOwner && !project.funding_enabled ? (
             <Button
@@ -209,7 +211,7 @@ export function ProjectScreen({
               disabled={isPending}
               onClick={() => setFundingProjectId(project.id)}
             >
-              Enable funding
+              {t("Enable funding")}
             </Button>
           ) : !isOwner && project.funding_enabled ? (
             <Button
@@ -220,7 +222,7 @@ export function ProjectScreen({
               onClick={() => setFundProject(project)}
             >
               <DollarSign className="h-3.5 w-3.5" aria-hidden />
-              Back project
+              {t("Back project")}
             </Button>
           ) : undefined
         }
@@ -231,21 +233,21 @@ export function ProjectScreen({
   return (
     <>
       <FeatureScreen
-        label="Projects"
-        title="Your projects"
-        description="Track and collaborate on what you are building within your communities."
+        label={t("Projects")}
+        title={t("Your projects")}
+        description={t("Track and collaborate on what you are building within your communities.")}
         action={
           <Button
             onClick={() => setCreateOpen(true)}
             disabled={communities.length === 0}
             title={
               communities.length === 0
-                ? "Join or create a community before starting a project"
+                ? t("Join or create a community before starting a project")
                 : undefined
             }
           >
             <Plus className="h-4 w-4" aria-hidden />
-            New project
+            {t("New project")}
           </Button>
         }
         toolbar={
@@ -253,9 +255,9 @@ export function ProjectScreen({
             <Tabs
               className="w-fit"
               tabs={[
-                { id: "mine-active", label: "Active", count: activeCount },
-                { id: "mine", label: "All mine", count: projects.length },
-                { id: "discover", label: "Discover", count: discoverFiltered.length },
+                { id: "mine-active", label: t("Active"), count: activeCount },
+                { id: "mine", label: t("All mine"), count: projects.length },
+                { id: "discover", label: t("Discover"), count: discoverFiltered.length },
               ]}
               active={tab}
               onChange={setTab}
@@ -263,8 +265,8 @@ export function ProjectScreen({
             <SearchField
               value={query}
               onChange={setQuery}
-              placeholder="Search projects..."
-              aria-label="Search projects"
+              placeholder={t("Search projects...")}
+              aria-label={t("Search projects")}
               className="w-full sm:max-w-xs"
             />
           </div>
@@ -273,9 +275,9 @@ export function ProjectScreen({
         {communities.length === 0 && (
           <EmptyState
             icon={FolderKanban}
-            title="Join a community first"
-            description="Projects belong to communities. Join or create a community before starting a project."
-            action={{ label: "Browse communities", href: "/community" }}
+            title={t("Join a community first")}
+            description={t("Projects belong to communities. Join or create a community before starting a project.")}
+            action={{ label: t("Browse communities"), href: "/community" }}
             className="mb-6"
           />
         )}
@@ -285,23 +287,23 @@ export function ProjectScreen({
             icon={FolderKanban}
             title={
               tab === "discover"
-                ? "No projects to discover"
+                ? t("No projects to discover")
                 : projects.length === 0
-                  ? "No projects yet"
-                  : "No matching projects"
+                  ? t("No projects yet")
+                  : t("No matching projects")
             }
             description={
               tab === "discover"
-                ? "Projects from your communities that you have not joined will appear here."
+                ? t("Projects from your communities that you have not joined will appear here.")
                 : projects.length === 0
-                  ? "Start your first project and invite collaborators to build together."
-                  : "Try a different search or tab."
+                  ? t("Start your first project and invite collaborators to build together.")
+                  : t("Try a different search or tab.")
             }
             action={
               tab !== "discover" && communities.length > 0
-                ? { label: "Create project", onClick: () => setCreateOpen(true) }
+                ? { label: t("Create project"), onClick: () => setCreateOpen(true) }
                 : tab === "discover"
-                  ? { label: "View your projects", onClick: () => setTab("mine-active") }
+                  ? { label: t("View your projects"), onClick: () => setTab("mine-active") }
                   : undefined
             }
           />
@@ -321,12 +323,12 @@ export function ProjectScreen({
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="New project"
-        description="Define what you are building within a community."
+        title={t("New project")}
+        description={t("Define what you are building within a community.")}
       >
         <form action={handleCreate} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="communityId">Community</Label>
+            <Label htmlFor="communityId">{t("Community")}</Label>
             <select
               id="communityId"
               name="communityId"
@@ -341,23 +343,23 @@ export function ProjectScreen({
             </select>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="name">Project name</Label>
-            <Input id="name" name="name" required placeholder="My project" />
+            <Label htmlFor="name">{t("Project name")}</Label>
+            <Input id="name" name="name" required placeholder={t("My project")} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
-            <Textarea id="description" name="description" placeholder="What are you building?" />
+            <Label htmlFor="description">{t("Description")}</Label>
+            <Textarea id="description" name="description" placeholder={t("What are you building?")} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="deadline">Deadline (optional)</Label>
+            <Label htmlFor="deadline">{t("Deadline (optional)")}</Label>
             <Input id="deadline" name="deadline" type="date" min={minDeadline} />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setCreateOpen(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" isLoading={isPending}>
-              Create project
+              {t("Create project")}
             </Button>
           </div>
         </form>
@@ -366,20 +368,20 @@ export function ProjectScreen({
       <Modal
         open={Boolean(fundingProjectId)}
         onClose={() => setFundingProjectId(null)}
-        title="Enable project funding"
-        description="Set a funding goal and accept contributions via Stripe."
+        title={t("Enable project funding")}
+        description={t("Set a funding goal and accept contributions via Stripe.")}
       >
         <form action={handleEnableFunding} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="goal">Funding goal (USD)</Label>
+            <Label htmlFor="goal">{t("Funding goal (USD)")}</Label>
             <Input id="goal" name="goal" type="number" min="5" step="1" required placeholder="1000" />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setFundingProjectId(null)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" variant="brand" isLoading={isPending}>
-              Enable
+              {t("Enable")}
             </Button>
           </div>
         </form>

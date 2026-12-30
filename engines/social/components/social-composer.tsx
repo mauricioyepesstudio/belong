@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import {
   createSocialPost,
   deleteSocialPostMedia,
@@ -48,6 +49,7 @@ export function SocialComposer({
   defaultContext?: SocialPublishingContext | null;
   onPublished?: () => void;
 }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -81,11 +83,11 @@ export function SocialComposer({
     if (!file) return;
     const classification = classifySocialMedia(file);
     if (!classification) {
-      toast("Unsupported image or video type", "error");
+      toast(t("Unsupported image or video type"), "error");
       return;
     }
     if (file.size > classification.maxBytes) {
-      toast(classification.type === "image" ? "Image must be under 5MB" : "Video must be under 50MB", "error");
+      toast(classification.type === "image" ? t("Image must be under 5MB") : t("Video must be under 50MB"), "error");
       return;
     }
 
@@ -102,7 +104,7 @@ export function SocialComposer({
         cacheControl: "3600",
       });
       if (error) {
-        toast("Could not upload media. Please try again.", "error");
+        toast(t("Could not upload media. Please try again."), "error");
         return;
       }
       const { data, error: signedUrlError } = await supabase.storage
@@ -110,7 +112,7 @@ export function SocialComposer({
         .createSignedUrl(path, 15 * 60);
       if (signedUrlError || !data?.signedUrl) {
         await supabase.storage.from("post-media").remove([path]);
-        toast("Could not prepare the uploaded media. Please try again.", "error");
+        toast(t("Could not prepare the uploaded media. Please try again."), "error");
         return;
       }
       setMedia({
@@ -121,7 +123,7 @@ export function SocialComposer({
         sizeBytes: file.size,
         name: file.name,
       });
-      toast("Media attached", "success");
+      toast(t("Media attached"), "success");
     } finally {
       setUploading(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -130,7 +132,7 @@ export function SocialComposer({
 
   const publish = () => {
     if (!body.trim() && !media) {
-      toast("Add something to share", "error");
+      toast(t("Add something to share"), "error");
       return;
     }
     const [contextType, contextId] = contextKey.split(":");
@@ -150,7 +152,7 @@ export function SocialComposer({
       setMedia(null);
       setType("TEXT");
       setExpanded(false);
-      toast("Your post is live", "success");
+      toast(t("Your post is live"), "success");
       onPublished?.();
       router.refresh();
     });
@@ -189,7 +191,7 @@ export function SocialComposer({
           onClick={() => setExpanded(true)}
           className="min-h-12 min-w-0 flex-1 rounded-2xl border border-white/8 bg-black/15 px-4 text-left text-sm text-fg-muted transition hover:border-brand/30 hover:text-fg-secondary"
         >
-          What&apos;s happening in your world?
+          {t("What's happening in your world?")}
         </button>
       </div>
 
@@ -199,20 +201,20 @@ export function SocialComposer({
             rows={4}
             value={body}
             onChange={(event) => setBody(event.target.value)}
-            placeholder="Share what matters, invite collaboration, or ask for support..."
+            placeholder={t("Share what matters, invite collaboration, or ask for support...")}
             className="min-h-28 resize-y"
           />
           {contexts.length > 0 && (
             <select
               value={contextKey}
               onChange={(event) => setContextKey(event.target.value)}
-              aria-label="Post destination"
+              aria-label={t("Post destination")}
               className="min-h-11 w-full rounded-xl border border-border-subtle bg-bg-surface px-3 text-sm text-fg-primary"
             >
-              <option value="">Your profile and BELONG feed</option>
+              <option value="">{t("Your profile and BELONG feed")}</option>
               {contexts.map((context) => (
                 <option key={`${context.type}:${context.id}`} value={`${context.type}:${context.id}`}>
-                  {context.type === "community" ? "Community" : "Project"} · {context.name}
+                  {context.type === "community" ? t("Community") : t("Project")} · {context.name}
                 </option>
               ))}
             </select>
@@ -238,7 +240,7 @@ export function SocialComposer({
                 <button
                   type="button"
                   onClick={removeMedia}
-                  aria-label="Remove attachment"
+                  aria-label={t("Remove attachment")}
                   className="absolute right-2 top-2 rounded-full bg-black/60 p-1.5 text-white transition hover:bg-black/80 focus-ring"
                 >
                   <X className="h-4 w-4" aria-hidden />
@@ -282,7 +284,7 @@ export function SocialComposer({
       {expanded && (
         <div className="mt-4 flex justify-end gap-2">
           <Button variant="ghost" onClick={cancel}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             variant="brand"
@@ -290,7 +292,7 @@ export function SocialComposer({
             isLoading={pending || uploading}
             onClick={publish}
           >
-            Publish
+            {t("Publish")}
           </Button>
         </div>
       )}

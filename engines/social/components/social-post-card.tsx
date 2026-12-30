@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { SocialPost } from "@/engines/social";
 import {
   createSocialPostComment,
@@ -36,6 +37,7 @@ export function SocialPostCard({
   currentUserId: string;
   highlighted?: boolean;
 }) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [local, setLocal] = useState(post);
@@ -72,7 +74,7 @@ export function SocialPostCard({
     startTransition(async () => {
       const result = await createSocialPostComment(local.id, body);
       if (result.error || !result.comment) {
-        toast(result.error ?? "Could not add comment", "error");
+        toast(result.error ?? t("Could not add comment"), "error");
         return;
       }
 
@@ -103,9 +105,9 @@ export function SocialPostCard({
     const url = `${window.location.origin}/feed?post=${local.id}`;
     try {
       await navigator.clipboard.writeText(url);
-      toast("Post link copied", "success");
+      toast(t("Post link copied"), "success");
     } catch {
-      toast("Could not copy the post link", "error");
+      toast(t("Could not copy the post link"), "error");
     }
   };
 
@@ -128,7 +130,7 @@ export function SocialPostCard({
         toast(result.error, "error");
         return;
       }
-      toast("Post deleted", "success");
+      toast(t("Post deleted"), "success");
       router.refresh();
     });
   };
@@ -147,7 +149,7 @@ export function SocialPostCard({
   const saveEdit = () => {
     const trimmed = draftBody.trim();
     if (!trimmed && !local.mediaUrl) {
-      toast("Post content or media is required", "error");
+      toast(t("Post content or media is required"), "error");
       return;
     }
     const previous = local;
@@ -163,7 +165,7 @@ export function SocialPostCard({
         toast(result.error, "error");
         return;
       }
-      toast("Post updated", "success");
+      toast(t("Post updated"), "success");
     });
   };
 
@@ -193,10 +195,10 @@ export function SocialPostCard({
                   href={`/people/${local.author.id}`}
                   className="block truncate font-semibold text-fg-primary transition-colors hover:text-brand focus-ring"
                 >
-                  {local.author.fullName || "BELONG builder"}
+                  {local.author.fullName || t("BELONG builder")}
                 </Link>
                 <p className="truncate text-xs text-fg-muted">
-                  {local.author.role || "Building with purpose"} ·{" "}
+                  {local.author.role || t("Building with purpose")} ·{" "}
                   {formatDistanceToNow(local.createdAt)}
                 </p>
               </div>
@@ -206,7 +208,7 @@ export function SocialPostCard({
                   <button
                     type="button"
                     className="rounded-xl p-2 text-fg-muted transition-colors hover:bg-white/5 hover:text-fg-primary focus-ring"
-                    aria-label="Post options"
+                    aria-label={t("Post options")}
                     aria-expanded={menuOpen}
                     onClick={() => setMenuOpen((value) => !value)}
                   >
@@ -220,7 +222,7 @@ export function SocialPostCard({
                         className="flex min-h-10 w-full items-center gap-2 px-3 py-2 text-sm text-fg-secondary transition-colors hover:bg-bg-hover focus-ring"
                       >
                         <Pencil className="h-4 w-4" aria-hidden />
-                        Edit
+                        {t("Edit")}
                       </button>
                       <button
                         type="button"
@@ -232,7 +234,7 @@ export function SocialPostCard({
                         className="flex min-h-10 w-full items-center gap-2 px-3 py-2 text-sm text-error transition-colors hover:bg-bg-hover focus-ring"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden />
-                        Delete
+                        {t("Delete")}
                       </button>
                     </div>
                   )}
@@ -262,7 +264,7 @@ export function SocialPostCard({
               rows={4}
               value={draftBody}
               onChange={(event) => setDraftBody(event.target.value)}
-              placeholder="Update your post..."
+              placeholder={t("Update your post...")}
               className="min-h-24 resize-y"
               autoFocus
             />
@@ -274,7 +276,7 @@ export function SocialPostCard({
                 disabled={pending}
                 onClick={cancelEdit}
               >
-                Cancel
+                {t("Cancel")}
               </Button>
               <Button
                 type="button"
@@ -282,7 +284,7 @@ export function SocialPostCard({
                 disabled={pending || (!draftBody.trim() && !local.mediaUrl)}
                 onClick={saveEdit}
               >
-                Save
+                {t("Save")}
               </Button>
             </div>
           </div>
@@ -329,7 +331,7 @@ export function SocialPostCard({
             )}
           >
             <HeartHandshake className="h-4 w-4" aria-hidden />
-            {local.supportCount > 0 ? local.supportCount : "Support"}
+            {local.supportCount > 0 ? local.supportCount : t("Support")}
           </Button>
           <Button
             type="button"
@@ -339,11 +341,11 @@ export function SocialPostCard({
             onClick={() => setCommentsOpen((value) => !value)}
           >
             <MessageCircle className="h-4 w-4" aria-hidden />
-            {local.commentCount > 0 ? local.commentCount : "Comment"}
+            {local.commentCount > 0 ? local.commentCount : t("Comment")}
           </Button>
           <Button type="button" variant="ghost" size="sm" onClick={share}>
             <Link2 className="h-4 w-4" aria-hidden />
-            Share
+            {t("Share")}
           </Button>
         </div>
 
@@ -355,7 +357,7 @@ export function SocialPostCard({
             className="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl text-xs font-medium text-fg-muted transition-colors hover:bg-white/5 hover:text-fg-primary focus-ring disabled:opacity-60"
           >
             <MessageSquare className="h-4 w-4" aria-hidden />
-            Message author
+            {t("Message author")}
           </button>
         )}
 
@@ -363,7 +365,7 @@ export function SocialPostCard({
           <div className="mt-3 space-y-3 border-t border-white/8 pt-3">
             {comments.length === 0 ? (
               <p className="py-1 text-xs text-fg-muted">
-                No comments yet. Start a constructive conversation.
+                {t("No comments yet. Start a constructive conversation.")}
               </p>
             ) : (
               <ul className="space-y-3">
@@ -389,7 +391,7 @@ export function SocialPostCard({
                               href={`/people/${item.author.id}`}
                               className="truncate text-xs font-semibold text-fg-primary hover:text-brand"
                             >
-                              {item.author.fullName || "Builder"}
+                              {item.author.fullName || t("Builder")}
                             </Link>
                             <span className="text-[10px] text-fg-faint">
                               {formatDistanceToNow(item.createdAt)}
@@ -405,7 +407,7 @@ export function SocialPostCard({
                             disabled={pending}
                             onClick={() => removeComment(item.id)}
                             className="shrink-0 rounded-lg p-1.5 text-fg-faint transition-colors hover:bg-error/10 hover:text-error focus-ring"
-                            aria-label="Delete your comment"
+                            aria-label={t("Delete your comment")}
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden />
                           </button>
@@ -427,8 +429,8 @@ export function SocialPostCard({
                     submitComment();
                   }
                 }}
-                placeholder="Add a thoughtful comment..."
-                aria-label="Comment"
+                placeholder={t("Add a thoughtful comment...")}
+                aria-label={t("Comment")}
                 disabled={pending}
                 className="min-w-0 flex-1"
               />
@@ -439,7 +441,7 @@ export function SocialPostCard({
                 onClick={submitComment}
                 className="shrink-0"
               >
-                Post
+                {t("Post")}
               </Button>
             </div>
           </div>

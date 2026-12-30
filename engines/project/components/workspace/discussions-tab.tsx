@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ProjectDiscussion } from "@/lib/core/project-workspace";
 import {
   createProjectDiscussion,
@@ -36,6 +37,7 @@ export function ProjectDiscussionsTab({
   currentUserName: string | null;
   onActivityCommitted?: () => void;
 }) {
+  const t = useT();
   const { toast } = useToast();
   const [discussions, setDiscussions] = useState(initial);
   const [title, setTitle] = useState("");
@@ -57,7 +59,7 @@ export function ProjectDiscussionsTab({
 
   const handleCreate = () => {
     if (!title.trim() || !content.trim()) {
-      toast("Add a title and message to start the discussion", "error");
+      toast(t("Add a title and message to start the discussion"), "error");
       return;
     }
     const draftTitle = title.trim();
@@ -69,7 +71,7 @@ export function ProjectDiscussionsTab({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Discussion started", "success");
+        toast(t("Discussion started"), "success");
         setTitle("");
         setContent("");
         if (result.discussionId) {
@@ -101,7 +103,7 @@ export function ProjectDiscussionsTab({
       const result = await replyToProjectDiscussion(discussionId, text);
       if (result.error) toast(result.error, "error");
       else {
-        toast("Reply posted", "success");
+        toast(t("Reply posted"), "success");
         setReplyDrafts((d) => ({ ...d, [discussionId]: "" }));
         setDiscussions((prev) =>
           prev.map((d) =>
@@ -135,8 +137,8 @@ export function ProjectDiscussionsTab({
     return (
       <EmptyState
         icon={MessageSquare}
-        title="Join to discuss"
-        description="Start threaded discussions with your project team."
+        title={t("Join to discuss")}
+        description={t("Start threaded discussions with your project team.")}
         className="mt-6 py-10"
       />
     );
@@ -147,19 +149,19 @@ export function ProjectDiscussionsTab({
       <Card>
         <CardContent className="space-y-3 pt-6">
           <div>
-            <Label htmlFor="disc-title">New discussion</Label>
+            <Label htmlFor="disc-title">{t("New discussion")}</Label>
             <Input
               id="disc-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Topic title"
+              placeholder={t("Topic title")}
               disabled={isPending}
             />
           </div>
           <Textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            placeholder="Start the conversation..."
+            placeholder={t("Start the conversation...")}
             rows={3}
             disabled={isPending}
           />
@@ -168,14 +170,14 @@ export function ProjectDiscussionsTab({
               disabled={isPending || !title.trim() || !content.trim()}
               onClick={handleCreate}
             >
-              Start discussion
+              {t("Start discussion")}
             </Button>
           </div>
         </CardContent>
       </Card>
 
       {discussions.length === 0 ? (
-        <EmptyState icon={MessageSquare} title="No discussions yet" description="Open a thread to align the team." />
+        <EmptyState icon={MessageSquare} title={t("No discussions yet")} description={t("Open a thread to align the team.")} />
       ) : (
         discussions.map((d) => (
           <Card key={d.id}>
@@ -221,7 +223,7 @@ export function ProjectDiscussionsTab({
                     setActiveDiscussionId(d.id);
                     broadcastTyping();
                   }}
-                  placeholder="Reply..."
+                  placeholder={t("Reply...")}
                   disabled={isPending}
                 />
                 <Button
@@ -230,7 +232,7 @@ export function ProjectDiscussionsTab({
                   disabled={isPending || !replyDrafts[d.id]?.trim()}
                   onClick={() => handleReply(d.id)}
                 >
-                  Reply
+                  {t("Reply")}
                 </Button>
               </div>
             </CardContent>

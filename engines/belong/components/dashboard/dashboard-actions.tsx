@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { joinCommunity } from "@/lib/actions/communities";
 import { createCustomDailyMission } from "@/lib/actions/mission-engine";
 import { createProject } from "@/lib/actions/projects";
@@ -43,6 +44,7 @@ export function DashboardActions({
   onCommunityOpenChange,
   showButtons = true,
 }: DashboardActionsProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
@@ -67,7 +69,7 @@ export function DashboardActions({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Mission created", "success");
+        toast(t("Mission created"), "success");
         onMissionOpenChange(false);
         router.refresh();
       }
@@ -84,7 +86,7 @@ export function DashboardActions({
       });
       if (result.error) toast(result.error, "error");
       else {
-        toast("Project created", "success");
+        toast(t("Project created"), "success");
         onProjectOpenChange(false);
         if (result.id) router.push(`/projects/${result.id}`);
         else router.refresh();
@@ -98,7 +100,7 @@ export function DashboardActions({
       if (result.error) toast(result.error, "error");
       else if (result.url) window.location.href = result.url;
       else {
-        toast("Joined community", "success");
+        toast(t("Joined community"), "success");
         onCommunityOpenChange(false);
         router.refresh();
       }
@@ -115,7 +117,7 @@ export function DashboardActions({
           onClick={() => onMissionOpenChange(true)}
         >
           <Plus className="h-4 w-4" aria-hidden />
-          New Mission
+          {t("New Mission")}
         </Button>
         <Button
           variant="outline"
@@ -124,7 +126,7 @@ export function DashboardActions({
           onClick={() => onProjectOpenChange(true)}
         >
           <FolderKanban className="h-4 w-4" aria-hidden />
-          New Project
+          {t("New Project")}
         </Button>
         <Button
           variant="outline"
@@ -132,47 +134,47 @@ export function DashboardActions({
           onClick={() => onCommunityOpenChange(true)}
         >
           <Compass className="h-4 w-4" aria-hidden />
-          Join Community
+          {t("Join Community")}
         </Button>
       </div>
       )}
 
-      <Modal open={missionOpen} onClose={() => onMissionOpenChange(false)} title="New mission">
+      <Modal open={missionOpen} onClose={() => onMissionOpenChange(false)} title={t("New mission")}>
         <form action={handleCreateMission} className="space-y-4">
           <div>
-            <Label htmlFor="mission-title">Title</Label>
-            <Input id="mission-title" name="title" required placeholder="What will you accomplish today?" />
+            <Label htmlFor="mission-title">{t("Title")}</Label>
+            <Input id="mission-title" name="title" required placeholder={t("What will you accomplish today?")} />
           </div>
           <div>
-            <Label htmlFor="mission-description">Description (optional)</Label>
+            <Label htmlFor="mission-description">{t("Description (optional)")}</Label>
             <Textarea
               id="mission-description"
               name="description"
-              placeholder="Add details about this mission"
+              placeholder={t("Add details about this mission")}
               rows={3}
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => onMissionOpenChange(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" variant="brand" disabled={isPending}>
               <Zap className="h-4 w-4" aria-hidden />
-              Create mission
+              {t("Create mission")}
             </Button>
           </div>
         </form>
       </Modal>
 
-      <Modal open={projectOpen} onClose={() => onProjectOpenChange(false)} title="New project">
+      <Modal open={projectOpen} onClose={() => onProjectOpenChange(false)} title={t("New project")}>
         {joinedCommunities.length === 0 ? (
           <div className="space-y-4">
             <EmptyState
               icon={FolderKanban}
-              title="Join a community first"
-              description="Projects belong to communities. Join a community before creating a project."
+              title={t("Join a community first")}
+              description={t("Projects belong to communities. Join a community before creating a project.")}
               action={{
-                label: "Browse communities",
+                label: t("Browse communities"),
                 onClick: () => {
                   onProjectOpenChange(false);
                   onCommunityOpenChange(true);
@@ -184,7 +186,7 @@ export function DashboardActions({
         ) : (
           <form action={handleCreateProject} className="space-y-4">
             <div>
-              <Label htmlFor="project-community">Community</Label>
+              <Label htmlFor="project-community">{t("Community")}</Label>
               <select
                 id="project-community"
                 name="communityId"
@@ -199,20 +201,20 @@ export function DashboardActions({
               </select>
             </div>
             <div>
-              <Label htmlFor="project-name">Name</Label>
-              <Input id="project-name" name="name" required placeholder="My project" />
+              <Label htmlFor="project-name">{t("Name")}</Label>
+              <Input id="project-name" name="name" required placeholder={t("My project")} />
             </div>
             <div>
-              <Label htmlFor="project-description">Description (optional)</Label>
+              <Label htmlFor="project-description">{t("Description (optional)")}</Label>
               <Textarea
                 id="project-description"
                 name="description"
-                placeholder="What are you building?"
+                placeholder={t("What are you building?")}
                 rows={3}
               />
             </div>
             <div>
-              <Label htmlFor="project-deadline">Deadline (optional)</Label>
+              <Label htmlFor="project-deadline">{t("Deadline (optional)")}</Label>
               <Input
                 id="project-deadline"
                 name="deadline"
@@ -222,10 +224,10 @@ export function DashboardActions({
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="ghost" onClick={() => onProjectOpenChange(false)}>
-                Cancel
+                {t("Cancel")}
               </Button>
               <Button type="submit" variant="brand" disabled={isPending}>
-                Create project
+                {t("Create project")}
               </Button>
             </div>
           </form>
@@ -235,29 +237,29 @@ export function DashboardActions({
       <Modal
         open={communityOpen}
         onClose={() => onCommunityOpenChange(false)}
-        title="Join community"
+        title={t("Join community")}
       >
         <div className="space-y-4">
           <SearchField
             value={communityQuery}
             onChange={setCommunityQuery}
-            placeholder="Search communities..."
-            aria-label="Search communities"
+            placeholder={t("Search communities...")}
+            aria-label={t("Search communities")}
           />
 
           {filteredCommunities.length === 0 ? (
             <EmptyState
               icon={Users}
-              title={discoverCommunities.length === 0 ? "No communities to join" : "No matches found"}
+              title={discoverCommunities.length === 0 ? t("No communities to join") : t("No matches found")}
               description={
                 discoverCommunities.length === 0
-                  ? "You have joined all available communities, or none exist yet. Create one from the Community page."
-                  : "Try a different search term."
+                  ? t("You have joined all available communities, or none exist yet. Create one from the Community page.")
+                  : t("Try a different search term.")
               }
               action={
                 discoverCommunities.length === 0
                   ? {
-                      label: "Create a community",
+                      label: t("Create a community"),
                       onClick: () => {
                         onCommunityOpenChange(false);
                         router.push("/community");
@@ -278,7 +280,7 @@ export function DashboardActions({
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-medium text-fg-primary">{community.name}</p>
                       {community.tag && <Badge variant="outline">{community.tag}</Badge>}
-                      {community.is_paid && <Badge variant="brand">Paid</Badge>}
+                      {community.is_paid && <Badge variant="brand">{t("Paid")}</Badge>}
                     </div>
                     {community.description && (
                       <p className="mt-1 text-caption line-clamp-2">{community.description}</p>
@@ -294,7 +296,7 @@ export function DashboardActions({
                     disabled={isPending}
                     onClick={() => handleJoinCommunity(community.id)}
                   >
-                    Join
+                    {t("Join")}
                   </Button>
                 </li>
               ))}

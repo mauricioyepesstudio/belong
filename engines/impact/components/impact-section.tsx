@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { ImpactScoreProfile } from "@/engines/impact";
 import { Badge, Button } from "@/systems/design-system";
 import { formatDistanceToNow } from "@/lib/format";
@@ -8,34 +9,35 @@ import { TrendingUp } from "lucide-react";
 import Link from "next/link";
 
 export function ImpactSection({ impact }: { impact: ImpactScoreProfile }) {
+  const t = useT();
   return (
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-3">
-        <ImpactStatCard label="Total score" value={impact.totalScore} />
-        <ImpactStatCard label="This week" value={impact.weeklyScore} />
-        <ImpactStatCard label="This month" value={impact.monthlyScore} />
+        <ImpactStatCard label={t("Total score")} value={impact.totalScore} />
+        <ImpactStatCard label={t("This week")} value={impact.weeklyScore} />
+        <ImpactStatCard label={t("This month")} value={impact.monthlyScore} />
       </div>
 
       <GlassCard className="divide-y divide-border-subtle">
         <div className="p-5">
           <div className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-brand" aria-hidden />
-            <h3 className="text-sm font-medium text-fg-primary">Recent impact events</h3>
+            <h3 className="text-sm font-medium text-fg-primary">{t("Recent impact events")}</h3>
           </div>
           <p className="mt-1 text-caption text-fg-muted">
-            Points earned from meaningful participation across BELONG.
+            {t("Points earned from meaningful participation across BELONG.")}
           </p>
         </div>
 
         {impact.recentEvents.length === 0 ? (
           <div className="px-5 py-8 text-center">
             <p className="text-sm text-fg-muted">
-              Join a community, complete a mission, or publish a post to start building impact.
+              {t("Join a community, complete a mission, or publish a post to start building impact.")}
             </p>
             <div className="mt-4">
               <Link href="/community">
                 <Button size="sm" variant="brand">
-                  Browse communities
+                  {t("Browse communities")}
                 </Button>
               </Link>
             </div>

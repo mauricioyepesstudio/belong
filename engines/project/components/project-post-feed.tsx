@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { ProjectPostCard } from "./project-post-card";
 import type { ProjectPostWithMeta } from "@/lib/core";
 import { Button, Card, CardContent, Label, Textarea } from "@/systems/design-system";
@@ -36,29 +37,30 @@ export function ProjectPostFeed({
   onPostUpdate,
   onPostDelete,
 }: ProjectPostFeedProps) {
+  const t = useT();
   return (
     <div className="space-y-4">
       {isMember && (
         <Card>
           <CardContent className="pt-6">
             <Label htmlFor="project-post-content" className="sr-only">
-              Write an update
+              {t("Write an update")}
             </Label>
             <Textarea
               id="project-post-content"
-              placeholder="Share a project update..."
+              placeholder={t("Share a project update...")}
               value={postBody}
               onChange={(e) => onPostBodyChange(e.target.value)}
               rows={3}
               disabled={isPending}
             />
             {postImageUrl && (
-              <p className="mt-2 text-xs text-brand">Image attached — will publish with your post</p>
+              <p className="mt-2 text-xs text-brand">{t("Image attached — will publish with your post")}</p>
             )}
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <Label htmlFor="project-post-image" className="sr-only">
-                  Attach image
+                  {t("Attach image")}
                 </Label>
                 <input
                   id="project-post-image"
@@ -71,7 +73,7 @@ export function ProjectPostFeed({
               </div>
               <Button disabled={isPending || !postBody.trim()} onClick={onPublish}>
                 <MessageSquarePlus className="h-4 w-4" aria-hidden />
-                Post
+                {t("Post")}
               </Button>
             </div>
           </CardContent>
@@ -83,7 +85,7 @@ export function ProjectPostFeed({
           id={`post-${post.id}`}
           tabIndex={-1}
           className="scroll-mt-24 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base"
-          aria-label={`Project update by ${post.author.fullName ?? "Builder"}`}
+          aria-label={`Project update by ${post.author.fullName ?? t("Builder")}`}
         >
           <ProjectPostCard
             post={post}

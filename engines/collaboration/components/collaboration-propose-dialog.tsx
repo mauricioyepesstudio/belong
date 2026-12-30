@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { proposeCollaboration } from "@/lib/actions/collaboration";
 import { Button, Label, Modal, Textarea, useToast } from "@/systems/design-system";
 import { useRouter } from "next/navigation";
@@ -18,6 +19,7 @@ export function CollaborationProposeDialog({
   partnerId,
   partnerName,
 }: CollaborationProposeDialogProps) {
+  const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [summary, setSummary] = useState("");
@@ -32,7 +34,7 @@ export function CollaborationProposeDialog({
     event.preventDefault();
     const trimmed = summary.trim();
     if (!trimmed) {
-      toast("A short summary is required", "error");
+      toast(t("A short summary is required"), "error");
       return;
     }
 
@@ -53,12 +55,12 @@ export function CollaborationProposeDialog({
     <Modal
       open={open}
       onClose={handleClose}
-      title="Propose a collaboration"
+      title={t("Propose a collaboration")}
       description={`Describe what you and ${partnerName} worked on together. Once ${partnerName} confirms, it will be added to both of your impact passports.`}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="collaboration-summary">Summary</Label>
+          <Label htmlFor="collaboration-summary">{t("Summary")}</Label>
           <Textarea
             id="collaboration-summary"
             name="summary"
@@ -72,10 +74,10 @@ export function CollaborationProposeDialog({
         </div>
         <div className="flex justify-end gap-2 pt-2">
           <Button type="button" variant="ghost" onClick={handleClose} disabled={isPending}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" variant="brand" isLoading={isPending} disabled={isPending}>
-            Send proposal
+            {t("Send proposal")}
           </Button>
         </div>
       </form>

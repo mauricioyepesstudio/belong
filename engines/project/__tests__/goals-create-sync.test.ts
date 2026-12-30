@@ -9,6 +9,7 @@ const harness = vi.hoisted(() => ({
   pending: undefined as Promise<void> | undefined,
   creatingRef: { current: false }, progressRef: { current: new Set<string>() },
 }));
+vi.mock("@/components/i18n/language", () => ({ useT: () => (text: string) => text }));
 vi.mock("react", async (importOriginal) => ({
   ...await importOriginal<typeof import("react")>(),
   useState: (initial: unknown) => Array.isArray(initial)

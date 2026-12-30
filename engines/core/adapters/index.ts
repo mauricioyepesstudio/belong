@@ -1,3 +1,4 @@
+import { isDemoCommunity } from "@/lib/core/test-content";
 import { aiService } from "@/engines/ai/service";
 import type { AIContext } from "@/engines/ai/types";
 import { fetchImpactEngineData } from "@/engines/impact/data";
@@ -87,7 +88,7 @@ export function createCommunityEngineAdapter(): CommunityEngineAdapter {
 
       const joinedIds = new Set(joined.map((c) => c.id));
       const discoverBase = (discoverAll ?? [])
-        .filter((c) => !joinedIds.has(c.id))
+        .filter((c) => !joinedIds.has(c.id) && !isDemoCommunity(c))
         .slice(0, limit);
 
       const discoverCounts = new Map<string, number>();

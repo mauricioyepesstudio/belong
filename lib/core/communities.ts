@@ -1,3 +1,4 @@
+import { isDemoCommunity } from "@/lib/core/test-content";
 import type {
   Community,
   CommunityMemberRole,
@@ -110,8 +111,9 @@ export async function fetchDiscoverCommunities(
     query = query.or(`name.ilike.%${search}%,description.ilike.%${search}%,tag.ilike.%${search}%`);
   }
 
-  const { data: communities } = await query;
-  if (!communities?.length) return [];
+  const { data } = await query;
+  const communities = (data ?? []).filter((c) => !isDemoCommunity(c));
+  if (!communities.length) return [];
 
   const ids = communities.map((c) => c.id);
   const { data: members } = await supabase

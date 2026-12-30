@@ -1,3 +1,4 @@
+import { isDemoCommunity } from "@/lib/core/test-content";
 import type { SupabaseServerClient } from "@/lib/core/types";
 import type { DiscoverCommunity } from "@/engines/core/types";
 import type { EventWithMeta } from "@/lib/core/events";
@@ -34,6 +35,7 @@ export async function fetchTrendingConversations(
   }
 
   return posts
+    .filter((post) => !isDemoCommunity(communityMap.get(post.community_id) ?? {}))
     .map((post) => {
       const community = communityMap.get(post.community_id);
       return {

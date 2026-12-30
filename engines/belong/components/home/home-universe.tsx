@@ -404,9 +404,9 @@ export function HomeUniverse({
                 <span>Build it. Together.</span>
               </span>
               <span className={styles.mobileOnly}>
-                Este es tu mundo.
+                This is your world.
                 <br />
-                <span>Constrúyelo. Juntos.</span>
+                <span>Build it. Together.</span>
               </span>
             </h1>
             <p className={styles.heroSubtitle}>

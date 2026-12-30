@@ -1,3 +1,4 @@
+import { isTestBio } from "@/lib/core/test-content";
 import { fetchDiscoverCommunities } from "@/lib/core/communities";
 import { fetchDiscoverOrganizations } from "@/lib/core/organizations";
 import type { SupabaseServerClient } from "@/lib/core/types";
@@ -133,6 +134,7 @@ export async function fetchPeopleCandidates(
 
   return (users ?? [])
     .filter((user) => !isNonDiscoverableAccount(user))
+    .filter((user) => !isTestBio(user.bio))
     .filter((user) => options.includeExistingRelationships || !excluded.has(user.id))
     .map((user) => ({
       id: user.id,

@@ -1,3 +1,5 @@
+"use client";
+
 import { useT } from "@/components/i18n/language";
 import { cn } from "@/lib/utils";
 import { ArrowRight, CheckCircle2, Circle } from "lucide-react";

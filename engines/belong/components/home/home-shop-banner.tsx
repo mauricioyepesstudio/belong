@@ -1,3 +1,5 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 
 const PIECES = ["a1", "a2", "a3", "a4"];

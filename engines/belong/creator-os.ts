@@ -1,3 +1,4 @@
+import { isDemoCommunity } from "@/lib/core/test-content";
 import type { SupabaseServerClient } from "@/lib/core/types";
 import type { ProjectWithMemberCount, UserCommunity, UserStats } from "@/lib/core";
 import type { ConnectionSuggestion } from "@/engines/ai/coach-types";
@@ -56,9 +57,10 @@ export async function fetchCommunityPulse(
   userId: string,
   joinedCommunities: UserCommunity[]
 ): Promise<DashboardTimeline["communityPulse"]> {
-  if (!joinedCommunities.length) return null;
+  const realCommunities = joinedCommunities.filter((c) => !isDemoCommunity(c));
+  if (!realCommunities.length) return null;
 
-  const communityIds = joinedCommunities.map((c) => c.id);
+  const communityIds = realCommunities.map((c) => c.id);
   const slugMap = new Map(joinedCommunities.map((c) => [c.id, c.slug]));
   const nameMap = new Map(joinedCommunities.map((c) => [c.id, c.name]));
 

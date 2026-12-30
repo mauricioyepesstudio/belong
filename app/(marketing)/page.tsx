@@ -1,3 +1,4 @@
+import { WorldJourney } from "@/components/marketing/world-journey";
 import { siteConfig } from "@/config/site";
 import { HUMAN_NEEDS } from "@/engines/belong/purpose";
 import { PLATFORM_TIERS } from "@/engines/billing/config";
@@ -14,7 +15,6 @@ import {
   Target,
   Users,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -87,41 +87,7 @@ const features = [
 export default function LandingPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden px-4 pb-20 pt-20 md:px-6 md:pb-28 md:pt-28">
-        <Image
-          src="/images/home-world.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover opacity-45"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-bg-base/40 via-bg-base/70 to-bg-base"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-4xl text-center">
-          <p className="text-label text-brand">{siteConfig.tagline}</p>
-          <h1 className="mt-4 text-display text-fg-primary md:text-5xl lg:text-6xl">
-            Build your future.
-            <br />
-            Help build the future of others.
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-fg-secondary">
-            BELONG is where people with purpose meet, build projects together and track the real
-            impact they create. Less scrolling. More building.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/register" className={ctaBrand}>
-              Join BELONG free
-            </Link>
-            <Link href="#how-it-works" className={ctaSecondary}>
-              See how it works
-            </Link>
-          </div>
-          <p className="mt-4 text-sm text-fg-muted">Free plan. No credit card needed.</p>
-        </div>
-      </section>
+      <WorldJourney />
 
       <section id="why" className="border-t border-border-subtle px-4 py-20 md:px-6">
         <div className="mx-auto max-w-6xl">

@@ -1,3 +1,4 @@
+import { useT } from "@/components/i18n/language";
 import { cn } from "@/lib/utils";
 import { ArrowRight, CheckCircle2, Circle } from "lucide-react";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { FIRST_WEEK_DAYS, type FirstWeekPlan } from "../first-week";
  * Renders nothing once the first week is over or every step is done.
  */
 export function FirstWeekGuide({ plan, className }: { plan: FirstWeekPlan; className?: string }) {
+  const t = useT();
   if (!plan.visible || !plan.next || plan.day === null) return null;
 
   return (
@@ -18,10 +20,10 @@ export function FirstWeekGuide({ plan, className }: { plan: FirstWeekPlan; class
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="first-week-heading" className="text-sm font-semibold text-fg-primary">
-          Your first week
+          {t("Your first week")}
         </h2>
         <p className="text-xs text-fg-muted">
-          Day {plan.day} of {FIRST_WEEK_DAYS} · {plan.completed} of {plan.total} done
+          {t("Day")}{" "}{plan.day} of {FIRST_WEEK_DAYS} · {plan.completed} of {plan.total} done
         </p>
       </div>
 
@@ -45,10 +47,10 @@ export function FirstWeekGuide({ plan, className }: { plan: FirstWeekPlan; class
                     step.done ? "text-fg-muted line-through" : "font-medium text-fg-primary"
                   )}
                 >
-                  {step.title}
-                  <span className="sr-only">{step.done ? " (done)" : ""}</span>
+                  {t(step.title)}
+                  <span className="sr-only">{step.done ? ` ${t("(done)")}` : ""}</span>
                 </p>
-                {isNext && <p className="mt-0.5 text-xs text-fg-muted">{step.description}</p>}
+                {isNext && <p className="mt-0.5 text-xs text-fg-muted">{t(step.description)}</p>}
               </div>
             </li>
           );
@@ -59,7 +61,7 @@ export function FirstWeekGuide({ plan, className }: { plan: FirstWeekPlan; class
         href={plan.next.href}
         className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline"
       >
-        Next: {plan.next.title} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+        {t("Next:")}{" "}{t(plan.next.title)} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
       </Link>
     </section>
   );

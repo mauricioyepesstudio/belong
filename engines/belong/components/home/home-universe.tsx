@@ -324,7 +324,7 @@ export function HomeUniverse({
         <aside className={`grid content-start gap-4 md:grid-cols-3 xl:grid-cols-1 ${styles.asideContext}`} aria-label={t("Your day and momentum")}>
           <Panel eyebrow={t(formatGreeting())} title={`${firstName} 👋`} icon={Orbit}>
             <p className="text-xs leading-5 text-white/55">
-              {t("You're in the")}{" "}{journeyChapter}{" "}{t("chapter of your journey.")}
+              {t("You're in the {name} chapter of your journey.", { name: t(journeyChapter) })}
             </p>
             <Link href="/profile?tab=missions" className={styles.panelLink}>{t("View my journey")}{" "}<span aria-hidden>→</span></Link>
           </Panel>
@@ -712,13 +712,13 @@ export function HomeUniverse({
           <div className={styles.mobileJourneyHeader}>
             <div>
               <p className={styles.mobileJourneyGreeting}>{mobileGreeting}, {firstName}</p>
-              <p className={styles.mobileJourneyChapter}>{t("You are in the")}{" "}{journeyChapter} stage</p>
+              <p className={styles.mobileJourneyChapter}>{t("You are in the {name} stage", { name: t(journeyChapter) })}</p>
             </div>
           </div>
           <div className={styles.mobileJourneyStats}>
             <span><strong>{energyScore}%</strong>{" "}{t("Momentum")}</span>
             <span>{activeProjectsCount}{" "}{t("active projects")}</span>
-            <span>{data.recentNotifications.length} notifications</span>
+            <span>{data.recentNotifications.length} {t("notifications")}</span>
           </div>
           <div className={styles.mobileJourneyNext}>
             <span>{t("Next step")}</span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { HomeActivity, HomeActivityType } from "@/engines/belong/home/types";
 import { Avatar } from "@/systems/design-system";
 import { formatInitials } from "@/lib/format";
@@ -104,18 +105,19 @@ function activityProgress(activity: HomeActivity): number | null {
 }
 
 export function HomeLiveBuilders({ activities }: { activities: HomeActivity[] }) {
+  const t = useT();
   const items = activities.slice(0, 8);
 
   return (
-    <section aria-label="Live builders">
+    <section aria-label={t("Live builders")}>
       <div className="hidden sm:block">
         <SectionHeader
-          label="Live builders"
-          title="People building right now — jump in, support, collaborate."
+          label={t("Live builders")}
+          title={t("People building right now — jump in, support, collaborate.")}
           icon={UsersRound}
           action={
             <Link href="/feed" className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
-              View all <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              {t("View all")}{" "}<ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
           }
         />
@@ -123,14 +125,14 @@ export function HomeLiveBuilders({ activities }: { activities: HomeActivity[] })
       <div className="mb-3 flex items-end justify-between gap-3 sm:hidden">
         <div className="min-w-0">
           <p className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-primary">
-            Live builders
+            {t("Live builders")}
           </p>
           <p className="mt-1 text-[11px] leading-4 text-fg-muted">
-            People building now.
+            {t("People building now.")}
           </p>
         </div>
         <Link href="/feed" className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand">
-          View all <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          {t("View all")}{" "}<ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
       </div>
 
@@ -138,11 +140,10 @@ export function HomeLiveBuilders({ activities }: { activities: HomeActivity[] })
         <GlassCard className="px-6 py-10 text-center">
           <Sparkles className="mx-auto h-8 w-8 text-brand" aria-hidden />
           <p className="mt-3 text-body text-fg-secondary">
-            Real activity from your world will show up here as builders post updates, ship projects, and ask for
-            help.
+            {t("Real activity from your world will show up here as builders post updates, ship projects, and ask for help.")}
           </p>
           <Link href="/community" className="mt-4 inline-flex text-sm font-medium text-brand hover:underline">
-            Explore the community
+            {t("Explore the community")}
           </Link>
         </GlassCard>
       ) : (
@@ -181,7 +182,7 @@ export function HomeLiveBuilders({ activities }: { activities: HomeActivity[] })
                   )}
 
                   <span className={cn(styles.badge, "inline-flex items-center rounded-full border px-2.5 py-1 text-micro font-semibold uppercase tracking-wide backdrop-blur", status.badgeClassName)}>
-                    {status.label}
+                    {t(status.label)}
                   </span>
 
                   <div className={styles.scrim} aria-hidden />
@@ -217,7 +218,7 @@ export function HomeLiveBuilders({ activities }: { activities: HomeActivity[] })
                         </span>
                       </div>
                       <Link href={activity.href} className={styles.cta}>
-                        <span>{status.cta}</span>
+                        <span>{t(status.cta)}</span>
                         <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
                       </Link>
                     </div>

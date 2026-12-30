@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/components/i18n/language";
 import { cn } from "@/lib/utils";
 import { Flame, Sparkles, Trophy } from "lucide-react";
 
@@ -21,6 +24,7 @@ export function StreakBadge({
   usedGraceThisWeek,
   className,
 }: StreakBadgeProps) {
+  const t = useT();
   const isActive = currentStreak > 0;
   const isRecord = isActive && currentStreak >= longestStreak && longestStreak > 1;
 
@@ -51,7 +55,7 @@ export function StreakBadge({
           <Flame
             className={cn(
               "h-7 w-7",
-              isActive && "animate-pulse motion-reduce:animate-none"
+              isActive && t("animate-pulse motion-reduce:animate-none")
             )}
             strokeWidth={isActive ? 2 : 1.5}
             aria-hidden
@@ -66,28 +70,28 @@ export function StreakBadge({
                   {currentStreak}
                 </span>
                 <span className="text-sm font-medium text-fg-secondary">
-                  day momentum streak
+                  {t("day momentum streak")}
                 </span>
               </div>
               <p className="mt-1 text-xs text-fg-muted">
                 {isRecord
-                  ? "Your longest streak yet — keep it going."
-                  : `Best: ${longestStreak} day${longestStreak === 1 ? "" : "s"}`}
+                  ? t("Your longest streak yet — keep it going.")
+                  : t(longestStreak === 1 ? "Best: {n} day" : "Best: {n} days", { n: longestStreak })}
               </p>
               {usedGraceThisWeek && (
                 <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-warning/20 bg-warning/10 px-2 py-0.5 text-[11px] font-medium text-warning">
                   <Sparkles className="h-3 w-3" aria-hidden />
-                  Grace day used this week
+                  {t("Grace day used this week")}
                 </span>
               )}
             </>
           ) : (
             <>
               <p className="text-sm font-semibold text-fg-primary">
-                Start your momentum streak
+                {t("Start your momentum streak")}
               </p>
               <p className="mt-1 text-xs text-fg-muted">
-                Share something in your feed today to begin building consistency.
+                {t("Share something in your feed today to begin building consistency.")}
               </p>
             </>
           )}

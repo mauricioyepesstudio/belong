@@ -327,7 +327,7 @@ export function CommunityDetailScreen({
                     )}
                   </div>
                   <p className="mt-2 text-caption text-fg-muted">
-                    {memberCount} member{memberCount === 1 ? "" : "s"}
+                    {memberCount} {t(memberCount === 1 ? "member" : "members")}
                     {owner && <>{" "}{t("· Led by")}{" "}{owner.full_name ?? t("Builder")}</>}
                   </p>
                 </div>

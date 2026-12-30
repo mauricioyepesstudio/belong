@@ -461,7 +461,7 @@ export function CommunityScreen({
                     <div className="flex flex-wrap items-center gap-2">
                       {c.tag && <Badge variant="outline">{c.tag}</Badge>}
                       <span className="text-micro text-fg-muted">
-                        {c.memberCount} member{c.memberCount === 1 ? "" : "s"}
+                        {c.memberCount} {t(c.memberCount === 1 ? "member" : "members")}
                       </span>
                     </div>
                   }

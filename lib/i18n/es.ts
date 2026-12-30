@@ -1148,4 +1148,11 @@ export const es: Record<string, string> = {
   "Connect with people aligned with your goals,\nvalues, skills, and interests.": "Conecta con personas afines a tus metas,\nvalores, habilidades e intereses.",
   "Join the project to like posts": "Únete al proyecto para dar me gusta",
   "Join the project to comment": "Únete al proyecto para comentar",
+  "member": "miembro",
+  "members": "miembros",
+  "planning": "planeación",
+  "active": "activo",
+  "completed": "completado",
+  "archived": "archivado",
+  "Explore": "Explorar",
 };

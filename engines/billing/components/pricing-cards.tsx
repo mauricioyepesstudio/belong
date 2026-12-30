@@ -51,13 +51,13 @@ export function PricingCards({ currentTier = "free" }: PricingCardsProps) {
                 </div>
               </div>
 
-              <p className="mt-4 text-sm text-fg-muted">{tier.description}</p>
+              <p className="mt-4 text-sm text-fg-muted">{t(tier.description)}</p>
 
               <ul className="mt-6 flex-1 space-y-3">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 text-sm text-fg-secondary">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
-                    {feature}
+                    {t(feature)}
                   </li>
                 ))}
               </ul>

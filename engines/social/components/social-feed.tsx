@@ -189,7 +189,7 @@ export function SocialFeed({
                   {t("Loading...")}
                 </>
               ) : (
-                "Load more"
+                t("Load more")
               )}
             </Button>
           ) : (

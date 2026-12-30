@@ -467,7 +467,7 @@ export function ProjectDetailScreen({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={statusVariant[status]} className="capitalize">
-                      {status}
+                      {t(status)}
                     </Badge>
                     {membership && (
                       <Badge
@@ -484,7 +484,7 @@ export function ProjectDetailScreen({
                     </Link>
                   </div>
                   <p className="mt-2 text-caption text-fg-muted">
-                    {memberCount} member{memberCount === 1 ? "" : "s"}
+                    {memberCount} {t(memberCount === 1 ? "member" : "members")}
                     {owner && <>{" "}{t("· Owned by")}{" "}{owner.full_name ?? t("Builder")}</>}
                     {project.deadline && (
                       <>{" "}{t("· Due")}{" "}{new Date(project.deadline).toLocaleDateString()}</>

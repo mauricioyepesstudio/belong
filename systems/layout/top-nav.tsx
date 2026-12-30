@@ -63,14 +63,14 @@ export function AppTopNav({
                         : "text-fg-muted hover:bg-bg-hover hover:text-fg-primary"
                     }`}
                   >
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 );
               })}
             </nav>
           ) : (
             <div className="hidden min-w-0 lg:block">
-              <p className="truncate text-sm font-semibold text-fg-primary">{title}</p>
+              <p className="truncate text-sm font-semibold text-fg-primary">{t(title)}</p>
             </div>
           )}
         </div>

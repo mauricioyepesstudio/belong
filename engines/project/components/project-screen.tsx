@@ -165,7 +165,7 @@ export function ProjectScreen({
         href={`/projects/${project.id}`}
         badges={
           <Badge variant={statusVariant[project.status] ?? "outline"} className="capitalize">
-            {project.status}
+            {t(project.status)}
           </Badge>
         }
         meta={
@@ -174,7 +174,7 @@ export function ProjectScreen({
               {project.community && <Badge variant="outline">{project.community.name}</Badge>}
               {project.funding_enabled && <Badge variant="brand">{t("Funding")}</Badge>}
               <span className="text-micro text-fg-muted">
-                {project.memberCount} member{project.memberCount === 1 ? "" : "s"}
+                {project.memberCount} {t(project.memberCount === 1 ? "member" : "members")}
                 {project.deadline
                   ? ` · Due ${new Date(project.deadline).toLocaleDateString()}`
                   : ""}

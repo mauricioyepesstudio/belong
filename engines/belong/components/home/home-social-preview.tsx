@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, MessageCircle, ThumbsUp, Video } from "lucide-react";
@@ -21,6 +22,7 @@ const PREVIEW_LIMIT = 3;
  * not specifically authored social posts.
  */
 export function HomeSocialPreview() {
+  const t = useT();
   const [posts, setPosts] = useState<SocialPost[] | null>(null);
 
   useEffect(() => {
@@ -40,26 +42,26 @@ export function HomeSocialPreview() {
   if (posts !== null && posts.length === 0) return null;
 
   return (
-    <section aria-label="Recent posts from the BELONG feed">
+    <section aria-label={t("Recent posts from the BELONG feed")}>
       <div className="hidden sm:block">
         <SectionHeader
-          label="Social feed"
-          title="Real posts from the BELONG community."
+          label={t("Social feed")}
+          title={t("Real posts from the BELONG community.")}
           icon={MessageCircle}
           action={
             <Link href="/feed" className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
-              View Feed <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              {t("View Feed")}{" "}<ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
           }
         />
       </div>
       <div className="mb-3 flex items-end justify-between gap-3 sm:hidden">
         <div className="min-w-0">
-          <p className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-primary">Social feed</p>
-          <p className="mt-1 text-[11px] leading-4 text-fg-muted">Recent posts from the community.</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.08em] text-fg-primary">{t("Social feed")}</p>
+          <p className="mt-1 text-[11px] leading-4 text-fg-muted">{t("Recent posts from the community.")}</p>
         </div>
         <Link href="/feed" className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand">
-          View feed <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          {t("View feed")}{" "}<ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
       </div>
 
@@ -67,7 +69,7 @@ export function HomeSocialPreview() {
         <div className="grid gap-3 sm:grid-cols-3">
           {[0, 1, 2].map((i) => (
             <GlassCard key={i} className="h-[152px] animate-pulse">
-              <span className="sr-only">Loading recent posts…</span>
+              <span className="sr-only">{t("Loading recent posts…")}</span>
             </GlassCard>
           ))}
         </div>
@@ -107,7 +109,7 @@ export function HomeSocialPreview() {
                   {post.mediaUrl && post.mediaType === "video" && (
                     <div className="mt-2 flex h-24 w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] text-[11px] text-fg-muted">
                       <Video className="h-3.5 w-3.5" aria-hidden />
-                      Video
+                      {t("Video")}
                     </div>
                   )}
                 </Link>

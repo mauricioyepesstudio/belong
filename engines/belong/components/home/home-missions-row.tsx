@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { WeeklyGoal } from "@/engines/mission/types";
 import { ArrowRight, Palette, Plus, Rocket, Target, TrendingUp, UsersRound } from "lucide-react";
 import Link from "next/link";
@@ -43,16 +44,17 @@ export function HomeMissionsRow({
   goals: WeeklyGoal[];
   onCreateMission: () => void;
 }) {
+  const t = useT();
   const cards = goals.slice(0, 4);
   return (
     <section id={FIRST_WEEK_MISSIONS_ANCHOR} aria-labelledby="missions-row-heading" className="scroll-mt-24">
       <SectionHeader
-        label="Your missions"
-        title="Your path. Your pace. We're with you."
+        label={t("Your missions")}
+        title={t("Your path. Your pace. We're with you.")}
         icon={Target}
         action={
           <Link href="/profile?tab=missions" className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
-            View all missions <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            {t("View all missions")}{" "}<ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         }
       />
@@ -80,7 +82,7 @@ export function HomeMissionsRow({
                 <div className={styles.body}>
                   <div className={styles.progressText}>
                     <span>
-                      {goal.current_count} / {goal.target_count} steps completed
+                      {goal.current_count} / {goal.target_count}{" "}{t("steps completed")}
                     </span>
                     <span>{percent}%</span>
                   </div>
@@ -88,7 +90,7 @@ export function HomeMissionsRow({
                     <div className={styles.progressFill} style={{ width: `${percent}%` }} />
                   </div>
                   {goal.description && (
-                    <p className={styles.nextStep}>Next step: {goal.description}</p>
+                    <p className={styles.nextStep}>{t("Next step:")}{" "}{goal.description}</p>
                   )}
                 </div>
               </GlassCard>
@@ -105,15 +107,15 @@ export function HomeMissionsRow({
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/10 text-brand">
               <Plus className="h-4 w-4" aria-hidden />
             </span>
-            <p className="text-sm font-semibold text-fg-primary">Create New Mission</p>
-            <p className="text-micro text-fg-muted">Define what you want to achieve</p>
+            <p className="text-sm font-semibold text-fg-primary">{t("Create New Mission")}</p>
+            <p className="text-micro text-fg-muted">{t("Define what you want to achieve")}</p>
           </GlassCard>
         </button>
       </div>
 
       {cards.length === 0 && (
         <p className="mt-3 text-caption text-fg-muted">
-          You don&apos;t have any active weekly goals yet — create a mission to start tracking progress.
+          {t("You don't have any active weekly goals yet — create a mission to start tracking progress.")}
         </p>
       )}
     </section>

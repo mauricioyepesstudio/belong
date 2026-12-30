@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import type { HomeActivity } from "@/engines/belong/home/types";
 import type { ImpactEngineData } from "@/engines/impact/types";
 import type { UserProfile } from "@/types/database.types";
@@ -40,34 +41,33 @@ export function HomeImpactRipple({
   latestImpact: HomeActivity | null;
   profile: Pick<UserProfile, "full_name" | "avatar_url">;
 }) {
+  const t = useT();
   const { weeklyImpact, ripple } = impactEngine;
   const count = ripple.length;
 
   return (
     <section aria-labelledby="impact-ripple-heading">
       <SectionHeader
-        label="Your impact ripple"
-        title="Every action creates a ripple. You're changing more lives than you think."
+        label={t("Your impact ripple")}
+        title={t("Every action creates a ripple. You're changing more lives than you think.")}
         icon={Heart}
       />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(220px,0.75fr)_minmax(380px,2fr)_minmax(220px,0.75fr)] lg:items-stretch">
         <GlassCard className="order-2 p-5 lg:order-none lg:p-6" glow>
           <div className="flex items-center justify-between gap-3">
-            <p className="text-label">This week</p>
+            <p className="text-label">{t("This week")}</p>
             <span className={styles.cardIcon} aria-hidden>
               <TrendingUp className="h-3.5 w-3.5" />
             </span>
           </div>
           <p className="mt-2 text-3xl font-semibold tabular-nums text-fg-primary">{weeklyImpact.points}</p>
-          <p className="text-caption text-fg-muted">impact points earned</p>
+          <p className="text-caption text-fg-muted">{t("impact points earned")}</p>
           <p className="mt-3 text-caption text-fg-muted">
-            From {weeklyImpact.contributionsLogged} logged action{weeklyImpact.contributionsLogged === 1 ? "" : "s"},{" "}
-            {weeklyImpact.missionsCompleted} mission{weeklyImpact.missionsCompleted === 1 ? "" : "s"} and{" "}
-            {weeklyImpact.goalsCompleted} goal{weeklyImpact.goalsCompleted === 1 ? "" : "s"} completed.
+            {t("Actions: {a} · Missions and goals completed: {g}", { a: weeklyImpact.contributionsLogged, g: weeklyImpact.missionsCompleted + weeklyImpact.goalsCompleted })}
           </p>
           <Link href="/profile?tab=impact" className="mt-4 inline-flex text-sm font-medium text-brand hover:underline">
-            View my full impact →
+            {t("View my full impact →")}
           </Link>
         </GlassCard>
 
@@ -135,7 +135,7 @@ export function HomeImpactRipple({
 
         <GlassCard className="order-3 p-5 lg:order-none lg:p-6" glow>
           <div className="flex items-center justify-between gap-3">
-            <p className="text-label">Latest impact</p>
+            <p className="text-label">{t("Latest impact")}</p>
             <span className={styles.cardIcon} aria-hidden>
               <Sparkles className="h-3.5 w-3.5" />
             </span>
@@ -145,12 +145,12 @@ export function HomeImpactRipple({
               <p className="mt-2 text-sm leading-6 text-fg-secondary">{latestImpact.title}</p>
               <p className="mt-2 text-micro text-fg-faint">{formatDistanceToNow(latestImpact.createdAt)}</p>
               <Link href={latestImpact.href} className="mt-4 inline-flex text-sm font-medium text-brand hover:underline">
-                See more →
+                {t("See more →")}
               </Link>
             </>
           ) : (
             <p className="mt-2 text-sm leading-6 text-fg-muted">
-              Your next contribution will show up here — your ripple keeps growing.
+              {t("Your next contribution will show up here — your ripple keeps growing.")}
             </p>
           )}
         </GlassCard>

@@ -722,7 +722,7 @@ export function HomeUniverse({
           </div>
           <div className={styles.mobileJourneyNext}>
             <span>{t("Next step")}</span>
-            <strong>{data.primaryRecommendation.actionLabel}</strong>
+            <strong>{t(data.primaryRecommendation.actionLabel)}</strong>
           </div>
           <Link href="/profile?tab=missions" className={styles.mobileJourneyLink}>
             {t("View my journey")}{" "}<span aria-hidden>→</span>

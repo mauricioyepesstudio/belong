@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/components/i18n/language";
 import type { HomeImpactMetrics } from "@/engines/belong/home/types";
 import { Activity, FolderKanban, HandHeart, Trophy, Users } from "lucide-react";
 import { GlassCard, SectionHeader } from "../dashboard/primitives";
@@ -19,12 +22,13 @@ export function HomeNumbers({
   metrics: HomeImpactMetrics;
   variant?: "section" | "compact";
 }) {
+  const t = useT();
   const tiles = TILES(metrics);
 
   if (variant === "compact") {
     return (
       <GlassCard className="flex h-full flex-col gap-3 p-4">
-        <p className={styles.compactHeading}>Belong in numbers</p>
+        <p className={styles.compactHeading}>{t("Belong in numbers")}</p>
         <div className={styles.compactList}>
           {tiles.map(({ label, value, icon: Icon, tone }) => (
             <div key={label} className={styles.compactRow}>
@@ -33,7 +37,7 @@ export function HomeNumbers({
               </span>
               <span className={styles.compactText}>
                 <span className={styles.compactValue}>{value.toLocaleString()}</span>
-                <span className={styles.compactLabel}>{label}</span>
+                <span className={styles.compactLabel}>{t(label)}</span>
               </span>
             </div>
           ))}
@@ -44,13 +48,13 @@ export function HomeNumbers({
 
   return (
     <section aria-labelledby="belong-numbers-heading">
-      <SectionHeader label="BELONG in numbers" title="What you're building, together." icon={Activity} />
+      <SectionHeader label={t("BELONG in numbers")} title={t("What you're building, together.")} icon={Activity} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {tiles.map(({ label, value, icon: Icon }) => (
           <GlassCard key={label} className="p-4">
             <Icon className="h-4 w-4 text-brand" aria-hidden />
             <p className="mt-3 text-2xl font-semibold tabular-nums text-fg-primary">{value.toLocaleString()}</p>
-            <p className="mt-1 text-micro text-fg-faint">{label}</p>
+            <p className="mt-1 text-micro text-fg-faint">{t(label)}</p>
           </GlassCard>
         ))}
       </div>

@@ -5,6 +5,7 @@
   width: 100%;
   height: 440px;
   isolation: isolate;
+  overflow-x: clip;
 }
 
 /* tri-tone ambient wash — cyan (network), violet (build), green (growth) */

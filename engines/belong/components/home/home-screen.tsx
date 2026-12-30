@@ -16,6 +16,7 @@ import { HomeSocialPreview } from "./home-social-preview";
 import { HomeMissionsRow } from "./home-missions-row";
 import { HomeImpactRipple } from "./home-impact-ripple";
 import { HomeSpotlight } from "./home-spotlight";
+import { HomeShopBanner } from "./home-shop-banner";
 
 export function HomeScreen(data: HomeEngineData) {
   const searchParams = useSearchParams();
@@ -58,6 +59,8 @@ export function HomeScreen(data: HomeEngineData) {
           onPostUpdate={() => setComposerOpen(true)}
           onStartMission={() => setMissionOpen(true)}
         />
+
+        <HomeShopBanner />
 
         <HomeSuggestionsCarousel people={data.suggestedPeople} />
 

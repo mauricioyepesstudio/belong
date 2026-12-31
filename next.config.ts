@@ -3,7 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // /drop is a self-contained static storefront in public/drop.
   async rewrites() {
-    return [{ source: "/drop", destination: "/drop/index.html" }];
+    return [
+      { source: "/drop", destination: "/drop/index.html" },
+      { source: "/stories", destination: "/stories/index.html" },
+    ];
   },
   async redirects() {
     return [{ source: "/shop", destination: "/drop", permanent: false }];

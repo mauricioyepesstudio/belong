@@ -2,6 +2,7 @@
 export const es: Record<string, string> = {
   "Join BELONG free": "Únete gratis a BELONG",
   "See how it works": "Mira cómo funciona",
+  "Meet example profiles": "Conoce perfiles de ejemplo",
   "Example project": "Proyecto de ejemplo",
   "Build a life that matters.": "Construye una vida que importe.",
   "Build your future. Help build the future of others.": "Construye tu futuro. Ayuda a construir el de otros.",

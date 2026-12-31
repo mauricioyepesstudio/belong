@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BELONG — Stories</title><meta name="description" content="People, projects and needs. Discover how BELONG connects them.">
+<meta property="og:image" content="https://belongasone.com/stories/a2.webp">
+<style>
+@font-face{font-family:Manrope;font-weight:100 500;font-display:swap;src:url(/stories/manrope-latin-400-normal.woff2)}@font-face{font-family:Manrope;font-weight:600 900;font-display:swap;src:url(/stories/manrope-latin-800-normal.woff2)}
+:root{--bg:#0b0b10;--card:#11111a;--line:#2a2840;--v:#7c3aed;--t:#818cf8;--o:#a78bfa;--p:#c084fc;--fg:#f6f3ff;--mut:#b3a9cf}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}.wrap{overflow-x:clip}
+body{font-family:Manrope,Arial,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,#3b1d8055,transparent),radial-gradient(900px 600px at -10% 40%,#4f46e533,transparent),var(--bg);color:var(--fg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px 0;flex-wrap:wrap}
+nav b{letter-spacing:.3em}.navr{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:600;font-size:14px;min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+.pill.on,.cta{background:var(--v);border-color:var(--v)}
+h1{font-size:clamp(34px,5.6vw,68px);line-height:1.02;font-weight:900;letter-spacing:-.03em}
+h2{font-size:clamp(26px,4vw,44px);font-weight:900;letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--mut);line-height:1.6;max-width:560px}.kick{color:#c4b5fd;font-weight:800;font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:12px}
+section{padding:56px 0}
+.hero{display:grid;gap:32px;grid-template-columns:1fr;align-items:start;padding-top:20px}
+@media(min-width:980px){.hero{grid-template-columns:.9fr 400px 1fr}}
+.deck{position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:9/16}
+.card{position:absolute;inset:0;border-radius:30px;overflow:hidden;border:1px solid var(--c);box-shadow:0 0 60px -12px var(--c);background:var(--card);touch-action:pan-y;user-select:none;transition:transform .35s,opacity .35s}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#07040f88,transparent 22%,transparent 38%,#07040ff2 78%)}
+.bars{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:4px}.bars i{height:3px;flex:1;background:#ffffff40;border-radius:3px}.bars i.on{background:#fff}
+.tag{position:absolute;top:28px;left:16px;font-size:11px;font-weight:800;background:#000a;border:1px solid #fff5;border-radius:99px;padding:5px 10px}
+.info{position:absolute;left:20px;right:20px;bottom:100px}.info h3{font-size:30px;font-weight:900}
+.info .step{color:var(--c);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.info p{line-height:1.5;margin-top:8px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.chips span{font-size:12px;border:1px solid #fff4;border-radius:99px;padding:5px 10px}
+.tap{position:absolute;top:50px;bottom:230px;width:50%}.tap.l{left:0}.tap.r{right:0}
+.act{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:22px}
+.act button{width:62px;height:62px;border-radius:50%;background:#000b;border:1px solid #fff4;font-size:24px}.act .go{background:var(--c);border-color:var(--c);color:#0b0616}
+.parts{display:flex;flex-direction:column;gap:8px}
+.part{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#130d24cc;border-radius:16px;padding:8px 8px 8px 14px}
+.part.on{border-color:var(--c);box-shadow:0 0 24px -10px var(--c)}.part em{font-style:normal;font-weight:900;color:var(--c);width:14px}
+.part b{display:block;font-size:14px}.part small{color:var(--mut)}.part img{margin-left:auto;width:56px;height:46px;object-fit:cover;border-radius:10px}
+.people{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}@media(min-width:800px){.people{grid-template-columns:repeat(4,1fr)}}
+.per{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;border:1px solid var(--line);text-align:left;transition:transform .25s}.per:hover{transform:translateY(-6px);border-color:var(--c)}
+.per img{width:100%;height:100%;object-fit:cover}.per div{position:absolute;inset:auto 0 0;padding:40px 14px 14px;background:linear-gradient(transparent,#07040f)}.per b{display:block}.per small{color:var(--c);font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.box{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.box img{width:100%;height:170px;object-fit:cover}.box div{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.box .lab{font-size:11px;font-weight:800;letter-spacing:.12em;color:#0b0616;background:var(--c);border-radius:8px;padding:4px 8px;align-self:flex-start}
+.box h3{font-size:19px}.box p{color:var(--mut);font-size:14px;flex:1}.box a{background:var(--c);color:#0b0616;font-weight:800}
+.world{position:relative;width:min(560px,76vw);aspect-ratio:1;margin:12vw auto}@media(min-width:760px){.world{margin:80px auto}}
+.hero>*{min-width:0}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed #8b5cf666;animation:spin 60s linear infinite}
+.ring.b{inset:18%;animation-duration:40s;animation-direction:reverse}
+.ring img{position:absolute;width:19%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--c);animation:spin 60s linear infinite reverse}
+.ring.b img{width:25%;animation:spin 40s linear infinite}
+.core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#8b5cf6,#2e1065 60%,transparent 72%);display:grid;place-items:center;font-weight:900;font-size:clamp(18px,4vw,30px);letter-spacing:.2em}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.art{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.art img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:1px solid var(--line)}
+dialog{margin:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:22px;padding:22px;width:min(360px,92vw)}dialog::backdrop{background:#000a}
+dialog a,dialog button{display:flex;width:100%;margin-top:8px}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center}
+</style></head><body>
+<div class="wrap">
+<nav><a href="/" style="display:flex;gap:10px;align-items:center"><img src="/icon-192.png" alt="" width="36" height="36" style="border-radius:9px"><b>BELONG</b></a><div class="navr"><a class="pill" href="/drop" data-t="shop"></a><button class="pill" id="lang"></button><a class="pill cta" href="/register" data-t="join"></a></div></nav>
+<section class="hero" id="deck">
+ <div><p class="kick" data-t="kick"></p><h1 data-t="h1"></h1><p class="sub" style="margin-top:16px" data-t="lead"></p><p class="note" data-t="how"></p></div>
+ <div class="deck" id="stage"></div>
+ <div class="parts" id="parts"></div>
+</section>
+<section><h2 data-t="ppl"></h2><p class="sub" data-t="pplS"></p><div class="people" id="people" style="margin-top:20px"></div></section>
+<section style="text-align:center"><h2 data-t="world"></h2><p class="sub" style="margin:0 auto" data-t="worldS"></p><div class="world" id="world"></div></section>
+<section><h2 data-t="more"></h2><p class="sub" data-t="moreS"></p><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<section><h2 data-t="believe"></h2><div class="art" style="margin-top:20px"><img src="/stories/a2.webp" alt="Belonging is a verb" loading="lazy"><img src="/stories/a1.webp" alt="Reach gets you seen. Trust gets you heard. Impact makes it matter." loading="lazy"><img src="/stories/a3.webp" alt="You are more than your metrics" loading="lazy"></div></section>
+<section style="text-align:center"><h2 data-t="end"></h2><p style="margin-top:18px"><a class="pill cta" href="/register" data-t="create"></a></p></section>
+<footer><p class="note" data-t="legal"></p></footer>
+</div>
+<dialog id="dlg"><b id="dt"></b><p class="note" data-t="dnote"></p><div id="di"></div><button class="pill" onclick="dlg.close()" data-t="cancel"></button></dialog>
+<script>
+const L=(es,en)=>({es,en});
+const T={shop:L("Tienda","Shop"),join:L("Unirme","Join"),kick:L("Descubre personas","People discovery"),h1:L("Historias que se vuelven proyectos.","Stories that become projects."),
+lead:L("Conoce a alguien en 7 partes: quién es, qué construye, qué le importa y cómo pueden hacer algo juntos.","Meet someone in 7 parts: who they are, what they build, what they care about and how you can make something together."),
+how:L("Toca a la derecha o izquierda para avanzar. Desliza o usa ✕ y ♥.","Tap right or left to move. Swipe or use ✕ and ♥."),
+ppl:L("Gente con algo entre manos","People with something in motion"),pplS:L("Elige un perfil y recorre su historia.","Pick a profile and walk through the story."),
+world:L("Tu mundo. Constrúyanlo juntos.","Your world. Build it together."),worldS:L("Personas, proyectos y causas girando alrededor de lo que te importa.","People, projects and causes orbiting what matters to you."),
+more:L("Más que personas","More than people"),moreS:L("Así se ven las necesidades, proyectos y eventos.","This is what needs, projects and events look like."),
+believe:L("En lo que creemos","What we believe"),end:L("Tu historia puede ser la siguiente.","Your story can be next."),create:L("Crear mi perfil","Create my profile"),
+legal:L("Los perfiles, proyectos y eventos de esta página son ejemplos ilustrativos, no usuarios reales. Las imágenes son generadas con IA.","Profiles, projects and events on this page are illustrative examples, not real users. Images are AI-generated."),
+ex:L("Perfil de ejemplo","Example profile"),exs:L("EJEMPLO","EXAMPLE"),cancel:L("Cancelar","Cancel"),dnote:L("Es un perfil de ejemplo. Crea tu cuenta para conectar con personas reales.","This is an example profile. Create your account to connect with real people."),pass:L("Pasar","Pass"),con:L("Conectar","Connect"),prev:L("Anterior","Previous"),next:L("Siguiente","Next")};
+const STEPS=[L("Soy yo","This is me"),L("Lo que hago","What I do"),L("Lo que construyo","What I'm building"),L("Lo que me importa","What I care about"),L("Mi trabajo","My work"),L("El impacto que busco","The impact I want"),L("Construyamos","Let's build together")];
+const P=[
+{n:"Marie",c:"#8b5cf6",img:"p1",w:"w1",r:L("Notaria · Miami","Notary · Miami"),chips:L(["Trámites","Comunidad"],["Paperwork","Community"]),
+s:[L("Hago más simples los momentos importantes.","I make important moments simpler."),L("Notaría móvil para familias y negocios pequeños.","Mobile notary for families and small businesses."),L("Jornadas de documentos en mi barrio.","Document days in my neighborhood."),L("Que nadie pierda una oportunidad por un papel.","No one should lose an opportunity over a document."),L("Cada firma abre algo nuevo.","Every signature opens something new."),L("Acompañar a familias con sus primeros trámites.","Walk families through their first paperwork."),L("Busco voluntarios que traduzcan.","I'm looking for volunteer translators.")]},
+{n:"Mateo",c:"#a78bfa",img:"p2",w:"w2",r:L("Artista y mentor · Miami","Artist & mentor · Miami"),chips:L(["Murales","Jóvenes"],["Murals","Youth"]),
+s:[L("Pinto con la gente, no solo para la gente.","I paint with people, not just for people."),L("Murales y talleres de color.","Murals and color workshops."),L("Un mural hecho por todo el vecindario.","A mural made by the whole neighborhood."),L("Que el arte junte a quienes no se hablan.","Art that brings strangers together."),L("Paredes grises que hoy cuentan historias.","Grey walls that now tell stories."),L("Que cada joven firme algo suyo.","Every young person signing something of their own."),L("Busco una pared y manos.","I need a wall and some hands.")]},
+{n:"Aisha",c:"#818cf8",img:"p3",w:"w3",r:L("Profesora de código · Atlanta","Coding teacher · Atlanta"),chips:L(["Educación","Tecnología"],["Education","Tech"]),
+s:[L("Enseño para que creen, no solo para que usen.","I teach people to create, not just consume."),L("Clases de programación en la comunidad.","Community coding classes."),L("Un laboratorio abierto los sábados.","An open lab on Saturdays."),L("Acceso a tecnología para quien empieza de cero.","Tech access for true beginners."),L("Primeras páginas web hechas por mis alumnos.","First websites built by my students."),L("Un primer proyecto terminado por cada persona.","One finished first project per person."),L("Busco mentores y laptops.","I'm looking for mentors and laptops.")]},
+{n:"Daniel",c:"#c084fc",img:"p4",w:"w4",r:L("Huertas comunitarias · New York","Community gardens · New York"),chips:L(["Comida","Vecinos"],["Food","Neighbors"]),
+s:[L("Siembro donde antes había un lote vacío.","I plant where there was an empty lot."),L("Organizo huertas y entregas.","I organize gardens and deliveries."),L("Una red de cosecha compartida.","A shared harvest network."),L("Comida fresca cerca de casa.","Fresh food close to home."),L("Camas de cultivo hechas entre vecinos.","Garden beds built by neighbors."),L("Menos desperdicio, más mesa compartida.","Less waste, more shared tables."),L("Busco manos para este sábado.","I need hands this Saturday.")]}];
+const MORE={
+[0]:{t:L("Necesidades","Needs"),c:"#818cf8",b:L("Puedo ayudar","I can help"),items:[["w4",L("Manos para repartir alimentos","Hands to share food"),L("Sábado en la mañana. Dos horas bastan.","Saturday morning. Two hours is enough.")],["w1",L("Traductores para trámites","Translators for paperwork"),L("Español e inglés, una tarde al mes.","Spanish and English, one afternoon a month.")],["w3",L("Laptops para el laboratorio","Laptops for the lab"),L("Usadas y funcionando.","Used and working.")]]},
+[1]:{t:L("Proyectos","Projects"),c:"#a78bfa",b:L("Colaborar","Collaborate"),items:[["w2",L("Mural del barrio","Neighborhood mural"),L("Necesita: diseño, pintura y permisos.","Needs: design, paint and permits.")],["w3",L("Código los sábados","Saturday code lab"),L("Necesita: mentores.","Needs: mentors.")],["w4",L("Cosecha compartida","Shared harvest"),L("Necesita: transporte.","Needs: transport.")]]},
+[2]:{t:L("Eventos","Events"),c:"#a78bfa",b:L("Quiero ir","Count me in"),items:[["w2",L("Pintada abierta","Open paint day"),L("Trae ropa que se pueda manchar.","Bring clothes you can stain.")],["w1",L("Jornada de documentos","Document day"),L("Orientación sobre qué papeles llevar.","Guidance on what papers to bring.")],["w4",L("Mesa larga","Long table"),L("Cena con lo cosechado.","Dinner with the harvest.")]]}};
+let lang=localStorage.getItem("belong_lang")||((document.cookie.match(/locale=(es|en)/i)||[])[1])||(navigator.language.startsWith("es")?"es":"en"),who=0,step=0,tab=0;
+const t=o=>o[lang],src=k=>"/stories/"+k+".webp",$=id=>document.getElementById(id);
+const shot=(p,i)=>src([p.img,p.w,p.w,p.img,p.w,p.w,p.img][i]);
+function deck(){const p=P[who];document.body.style.setProperty("--c",p.c);
+$("stage").innerHTML=`<article class="card" id="card"><img src="${shot(p,step)}" alt="${p.n}"><div class="shade"></div><div class="bars">${STEPS.map((_,i)=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div><span class="tag">${t(T.ex)}</span>
+<button class="tap l" aria-label="${t(T.prev)}"></button><button class="tap r" aria-label="${t(T.next)}"></button>
+<div class="info"><div class="step">${step+1}/7 · ${t(STEPS[step])}</div><h3>${p.n}</h3><small>${t(p.r)}</small><p>${t(p.s[step])}</p><div class="chips">${t(p.chips).map(c=>`<span>${c}</span>`).join("")}</div></div>
+<div class="act"><button id="no" aria-label="${t(T.pass)}">✕</button><button class="go" id="yes" aria-label="${t(T.con)}">♥</button></div></article>`;
+const card=$("card");card.querySelector(".tap.l").onclick=()=>go(-1);card.querySelector(".tap.r").onclick=()=>go(1);$("no").onclick=pass;$("yes").onclick=connect;
+let x=null;card.onpointerdown=e=>x=e.clientX;card.onpointerup=e=>{if(x===null)return;const d=e.clientX-x;x=null;if(d>90)connect();else if(d<-90)pass()};
+$("parts").innerHTML=STEPS.map((s,i)=>`<button class="part ${i===step?"on":""}" data-i="${i}" aria-current="${i===step}"><em>${i+1}</em><span><b>${t(s)}</b><small>${t(p.s[i]).slice(0,40)}…</small></span><img src="${shot(p,i)}" alt=""></button>`).join("");
+$("parts").querySelectorAll("button").forEach(b=>b.onclick=()=>{step=+b.dataset.i;deck()});}
+function go(d){step=Math.min(6,Math.max(0,step+d));deck()}
+function pass(){const c=$("card");c.style.transform="translateX(-120%) rotate(-12deg)";c.style.opacity=0;setTimeout(()=>{who=(who+1)%P.length;step=0;deck()},300)}
+function connect(){$("dt").textContent=t(T.con)+" · "+P[who].n;$("di").innerHTML=[L("Conectar","Connect"),L("Colaborar","Collaborate"),L("Puedo ayudar","I can help"),L("Enviar mensaje","Message")].map(o=>`<a class="pill cta" href="/register">${t(o)}</a>`).join("");$("dlg").showModal()}
+function render(){document.documentElement.lang=lang;$("lang").textContent=lang==="es"?"EN":"ES";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(T[e.dataset.t]));
+$("people").innerHTML=P.map((p,i)=>`<button class="per" style="--c:${p.c}" data-i="${i}"><img src="${src(p.img)}" alt="${p.n}" loading="lazy"><div><small>${t(T.ex)}</small><b>${p.n}</b><span>${t(p.r)}</span></div></button>`).join("");
+$("people").querySelectorAll("button").forEach(b=>b.onclick=()=>{who=+b.dataset.i;step=0;deck();$("deck").scrollIntoView()});
+const pos=(i,n)=>{const a=i/n*2*Math.PI;return `left:calc(50% + ${50*Math.cos(a)}% - var(--h));top:calc(50% + ${50*Math.sin(a)}% - var(--h))`};
+$("world").innerHTML=`<div class="ring" style="--h:9.5%">${["p1","w2","p3","w4","p2","w3"].map((k,i)=>`<img src="${src(k)}" alt="" style="--c:${P[i%4].c};${pos(i,6)}">`).join("")}</div><div class="ring b" style="--h:12.5%">${["p4","w1","a2"].map((k,i)=>`<img src="${src(k)}" alt="" style="--c:${P[(i+1)%4].c};${pos(i,3)}">`).join("")}</div><div class="core">BELONG</div>`;
+$("tabs").innerHTML=Object.values(MORE).map((m,i)=>`<button class="pill ${i===tab?"on":""}" data-i="${i}" aria-pressed="${i===tab}">${t(m.t)}</button>`).join("");
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=+b.dataset.i;render()});
+const m=MORE[tab];$("grid").innerHTML=m.items.map(([k,h,d])=>`<article class="box" style="--c:${m.c}"><img src="${src(k)}" alt="" loading="lazy"><div><span class="lab">${t(T.exs)}</span><h3>${t(h)}</h3><p>${t(d)}</p><a class="pill" href="/register">${t(m.b)}</a></div></article>`).join("");
+deck()}
+$("lang").onclick=()=>{lang=lang==="es"?"en":"es";localStorage.setItem("belong_lang",lang);render()};
+addEventListener("keydown",e=>{if($("dlg").open)return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+render();
+</script></body></html>

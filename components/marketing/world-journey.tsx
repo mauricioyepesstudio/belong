@@ -82,9 +82,6 @@ function Actions() {
       <Link href="#how-it-works" className={ghost}>
         {t("See how it works")}
       </Link>
-      <Link href="/stories" className={ghost}>
-        {t("Meet example profiles")}
-      </Link>
     </div>
   );
 }
